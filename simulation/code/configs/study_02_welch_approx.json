@@ -1,0 +1,16 @@
+{
+  "study": "welch_original_and_skewness_corrected",
+  "equal_groups": {
+    "grid": "grids/welch_equal_grid.json",
+    "seed": 20261129,
+    "n_conditions": 100,
+    "replications": 10000
+  },
+  "full_design": {
+    "grid": "grids/welch_full_grid.json",
+    "seed": 20261125,
+    "n_conditions": 200,
+    "replications": 10000
+  },
+  "wilson_level": 0.99
+}

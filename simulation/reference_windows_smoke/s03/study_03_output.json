@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "study": "calibration_formula",
+    "conditions": 2,
+    "wall_seconds": 0.40310029999818653
+  },
+  "rows": [
+    {
+      "ordinal": 0,
+      "full_grid_id": 90,
+      "analytic": {
+        "D_s": -0.06630597448544825,
+        "D_u": 0.08691338886426371,
+        "K": 0.10146375808689294,
+        "original": 0.1010501772695748,
+        "corrected": 0.106050471476655,
+        "pooled": 0.10176434863709151,
+        "signed_error": 1.3877787807814457e-17,
+        "quadrature_error": 3.686273508662907e-12,
+        "eligible": true,
+        "errors": {},
+        "nodes": 64
+      },
+      "counts": {
+        "Welch": 4,
+        "pooled": 3,
+        "zero_equal": 0,
+        "zero_unequal": 0,
+        "R": 100
+      },
+      "comparison": {
+        "interval": [
+          0.011978197180822152,
+          0.12526483551773498
+        ],
+        "informative": false,
+        "consistent": null,
+        "mc": 0.04
+      }
+    },
+    {
+      "ordinal": 1,
+      "full_grid_id": 180,
+      "analytic": {
+        "D_s": 0.09192282906264747,
+        "D_u": 0.10787069209943001,
+        "K": 0.09914090337224471,
+        "original": 0.09914007509957816,
+        "corrected": 0.09925495259311821,
+        "pooled": 0.0991409033722443,
+        "signed_error": 3.885780586188048e-16,
+        "quadrature_error": 4.163336342344337e-17,
+        "eligible": true,
+        "errors": {},
+        "nodes": 128
+      },
+      "counts": {
+        "Welch": 12,
+        "pooled": 12,
+        "zero_equal": 0,
+        "zero_unequal": 0,
+        "R": 100
+      },
+      "comparison": {
+        "interval": [
+          0.059207276835253536,
+          0.22808044582877188
+        ],
+        "informative": false,
+        "consistent": null,
+        "mc": 0.12
+      }
+    }
+  ]
+}

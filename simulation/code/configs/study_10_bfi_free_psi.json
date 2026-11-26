@@ -1,0 +1,14 @@
+{
+  "study": "bfi_free_focal_latent_variance_sensitivity",
+  "scales": [
+    "A",
+    "C",
+    "E",
+    "N",
+    "O"
+  ],
+  "n_starts": 10,
+  "start_seed": 20261161,
+  "mc_seed": 20261701,
+  "mc_replications": 10000
+}

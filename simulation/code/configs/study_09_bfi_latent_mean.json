@@ -1,0 +1,17 @@
+{
+  "study": "bfi_latent_mean_comparison",
+  "scales": [
+    "A",
+    "C",
+    "E",
+    "N",
+    "O"
+  ],
+  "models": [
+    "M1",
+    "M0"
+  ],
+  "random_seed": 20261221,
+  "random_starts": 10,
+  "start_seed_free": 20261161
+}

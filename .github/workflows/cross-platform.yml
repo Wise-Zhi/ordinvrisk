@@ -1,0 +1,598 @@
+name: Cross-Platform Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  NUMEXPR_NUM_THREADS: "1"
+  VECLIB_MAXIMUM_THREADS: "1"
+
+jobs:
+  python:
+    name: Python (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify SHA256SUMS
+        id: verify_sha
+        shell: bash
+        run: |
+          mkdir -p results
+          python - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          status_path = Path("results/status_${{ matrix.os }}_python.json")
+          status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+          code = 0
+          mismatches = []
+          for line in Path("SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              expected, rel = line.split("  ", 1)
+              p = Path(rel)
+              if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != expected:
+                  mismatches.append(rel)
+                  code = 2
+          status["verify_sha"] = code
+          status["sha_mismatches"] = mismatches
+          status_path.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+          sys.exit(code)
+          PY
+
+      - name: Install Python dependencies and ordinvrisk-app
+        id: install
+        shell: bash
+        run: |
+          set +e
+          python -m pip install --upgrade pip
+          python -m pip install -c constraints.txt ./ordinvrisk-app pytest
+          pip_code=$?
+          ver_code=0
+          if [ $pip_code -eq 0 ]; then
+            python - <<'PY'
+          import json, sys, numpy, scipy, pandas
+          expected = {"numpy": "2.3.5", "scipy": "1.18.1", "pandas": "3.0.1"}
+          actual = {"numpy": numpy.__version__, "scipy": scipy.__version__, "pandas": pandas.__version__}
+          env_info = {
+              "python": sys.version,
+              "numpy": {"version": numpy.__version__, "file": getattr(numpy, "__file__", "")},
+              "scipy": {"version": scipy.__version__, "file": getattr(scipy, "__file__", "")},
+              "pandas": {"version": pandas.__version__, "file": getattr(pandas, "__file__", "")},
+          }
+          with open("results/env_${{ matrix.os }}_python.json", "w", encoding="utf-8") as fh:
+              json.dump(env_info, fh, indent=2)
+          if actual != expected:
+              print("Version mismatch:", actual, "vs", expected)
+              sys.exit(2)
+          PY
+            ver_code=$?
+          fi
+          final_code=$pip_code
+          if [ $final_code -eq 0 ]; then final_code=$ver_code; fi
+          python - <<PY
+          import json
+          from pathlib import Path
+          p = Path("results/status_${{ matrix.os }}_python.json")
+          s = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          s["install"] = int($final_code)
+          p.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
+          PY
+          exit $final_code
+
+      - name: Run pytest on release tests
+        id: pytest
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          python -m pytest ordinvrisk-app/tests/test_release.py -v --junitxml="results/pytest_${{ matrix.os }}.xml" > "results/pytest_${{ matrix.os }}.log" 2>&1
+          code=$?
+          cat "results/pytest_${{ matrix.os }}.log"
+          python - <<PY
+          import json
+          from pathlib import Path
+          p = Path("results/status_${{ matrix.os }}_python.json")
+          s = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          s["pytest"] = int($code)
+          p.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
+          PY
+          exit 0
+
+      - name: Compare against Windows Python reference
+        id: compare
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          python check_reference.py --inputs reference_inputs.json --fit-csv fit_input.csv --reference reference_windows_python.json --out "results/compare_${{ matrix.os }}_python.json" --work-dir "results/work_python"
+          code=$?
+          python - <<PY
+          import json
+          from pathlib import Path
+          p = Path("results/status_${{ matrix.os }}_python.json")
+          s = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+          s["compare"] = int($code)
+          p.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
+          PY
+          exit 0
+
+      - name: Summarize Python result and decide exit code
+        id: summary
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, sys, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          status_path = Path("results/status_${{ matrix.os }}_python.json")
+          s = json.loads(status_path.read_text(encoding="utf-8")) if status_path.exists() else {}
+          sha_code = s.get("verify_sha", 2)
+          inst_code = s.get("install", 2)
+          pytest_code = s.get("pytest", 2)
+          cmp_code = s.get("compare", 2)
+
+          note = "not_applicable"
+          exact_eq_max_diff = "not_applicable"
+          xml_path = Path("results/pytest_${{ matrix.os }}.xml")
+          if pytest_code != 0 and xml_path.is_file():
+              tree = ET.parse(xml_path)
+              failed = []
+              for tc in tree.findall(".//testcase"):
+                  if tc.find("failure") is not None or tc.find("error") is not None:
+                      failed.append(tc.attrib.get("name", ""))
+              eq_tests = ("test_documented_parameter_risk", "test_documented_csv_risk")
+              if failed and all(any(name.startswith(t) for t in eq_tests) for name in failed):
+                  note = "exact_equality_only"
+                  cmp_path = Path("results/compare_${{ matrix.os }}_python.json")
+                  if cmp_path.is_file():
+                      cmp_data = json.loads(cmp_path.read_text(encoding="utf-8"))
+                      details = cmp_data.get("formula_details", {})
+                      diffs = []
+                      for cid in ("examples_parameters_json", "readme_parameters"):
+                          for v in details.get(cid, {}).values():
+                              if isinstance(v, dict) and v.get("abs_diff") is not None:
+                                  diffs.append(float(v["abs_diff"]))
+                      if diffs:
+                          exact_eq_max_diff = max(diffs)
+
+          if sha_code != 0 or inst_code != 0 or cmp_code == 2 or "compare" not in s:
+              label = "not_run"
+              exit_code = 2
+          elif cmp_code == 1:
+              label = "formula_inconsistent"
+              exit_code = 1
+          elif pytest_code != 0:
+              label = "tests_failed"
+              exit_code = 1
+          else:
+              label = "formula_consistent"
+              exit_code = 0
+
+          summary = {
+              "os": "${{ matrix.os }}",
+              "language": "python",
+              "label": label,
+              "exit_code": exit_code,
+              "step_codes": s,
+              "note": note,
+              "exact_equality_only_max_diff": exact_eq_max_diff,
+          }
+          Path("results/summary_${{ matrix.os }}_python.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(summary, indent=2))
+          sys.exit(exit_code)
+          PY
+
+      - name: Upload Python results artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.os }}-python
+          path: results/
+
+  r:
+    name: R (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up R 4.6.2
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+
+      - name: Verify SHA256SUMS
+        id: verify_sha
+        shell: bash
+        run: |
+          mkdir -p results
+          set +e
+          if command -v sha256sum >/dev/null 2>&1; then
+            sha256sum -c SHA256SUMS.txt > "results/sha_${{ matrix.os }}_r.log" 2>&1
+            code=$?
+          else
+            shasum -a 256 -c SHA256SUMS.txt > "results/sha_${{ matrix.os }}_r.log" 2>&1
+            code=$?
+          fi
+          if [ $code -ne 0 ]; then code=2; fi
+          cat "results/sha_${{ matrix.os }}_r.log"
+          Rscript -e "
+            p <- 'results/status_${{ matrix.os }}_r.json'
+            writeLines(sprintf('{\n  \"verify_sha\": %d\n}', $code), p)
+          "
+          exit $code
+
+      - name: Install ordinvrisk-R into default library
+        id: install_r
+        shell: bash
+        run: |
+          set +e
+          R CMD INSTALL ordinvrisk-R > "results/install_${{ matrix.os }}_r.log" 2>&1
+          code=$?
+          cat "results/install_${{ matrix.os }}_r.log"
+          Rscript -e "
+            cat('R_VERSION:', R.version.string, '\n')
+            cat('LIBPATHS:', paste(.libPaths(), collapse = '; '), '\n')
+          " > "results/env_${{ matrix.os }}_r.txt"
+          echo "install_r=$code" >> "results/status_${{ matrix.os }}_r.kv"
+          exit $code
+
+      - name: Build and check ordinvrisk-R without lavaan
+        id: check_nolavaan
+        if: always()
+        shell: bash
+        env:
+          _R_CHECK_FORCE_SUGGESTS_: "false"
+        run: |
+          set +e
+          mkdir -p results/rcheck_nolavaan
+          R CMD build ordinvrisk-R > "results/rcheck_nolavaan/build.log" 2>&1
+          build_code=$?
+          check_code=2
+          if [ $build_code -eq 0 ]; then
+            tarball=$(ls -1 ordinvrisk_*.tar.gz | head -n 1)
+            R CMD check --no-manual -o results/rcheck_nolavaan "$tarball" > "results/rcheck_nolavaan/check.log" 2>&1
+            check_code=$?
+          fi
+          echo "build_nolavaan=$build_code" >> "results/status_${{ matrix.os }}_r.kv"
+          echo "check_nolavaan=$check_code" >> "results/status_${{ matrix.os }}_r.kv"
+          exit 0
+
+      - name: Compare against Windows R reference without lavaan
+        id: compare_nolavaan
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          Rscript check_reference.R --inputs reference_inputs.json --reference reference_windows_r.json --lavaan-reference reference_windows_r_lavaan.json --out "results/compare_${{ matrix.os }}_r_nolavaan.json"
+          code=$?
+          echo "compare_nolavaan=$code" >> "results/status_${{ matrix.os }}_r.kv"
+          exit 0
+
+      - name: Install lavaan 0.7-3 (optional)
+        id: install_lavaan
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          Rscript -e '
+            options(repos = c(CRAN = "https://cloud.r-project.org"))
+            try(install.packages("lavaan"), silent = TRUE)
+            if (!requireNamespace("lavaan", quietly = TRUE) || as.character(packageVersion("lavaan")) != "0.7.3") {
+              try(install.packages(c("mnormt", "numDeriv", "pbivnorm", "quadprog")), silent = TRUE)
+              try(install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source"), silent = TRUE)
+            }
+            avail <- requireNamespace("lavaan", quietly = TRUE)
+            ver <- if (avail) as.character(packageVersion("lavaan")) else "not_applicable"
+            cat("LAVAAN_AVAILABLE:", avail, "\nLAVAAN_VERSION:", ver, "\n")
+          ' > "results/install_lavaan_${{ matrix.os }}.log" 2>&1
+          cat "results/install_lavaan_${{ matrix.os }}.log"
+          exit 0
+
+      - name: Check ordinvrisk-R with lavaan (optional)
+        id: check_lavaan
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          has_lav=$(Rscript -e 'cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")')
+          if [ "$has_lav" = "1" ]; then
+            mkdir -p results/rcheck_lavaan
+            tarball=$(ls -1 ordinvrisk_*.tar.gz | head -n 1)
+            if [ -z "$tarball" ]; then
+              R CMD build ordinvrisk-R > "results/rcheck_lavaan/build.log" 2>&1
+              tarball=$(ls -1 ordinvrisk_*.tar.gz | head -n 1)
+            fi
+            R CMD check --no-manual -o results/rcheck_lavaan "$tarball" > "results/rcheck_lavaan/check.log" 2>&1
+            code=$?
+            echo "check_lavaan=$code" >> "results/status_${{ matrix.os }}_r.kv"
+          else
+            echo "check_lavaan=not_run" >> "results/status_${{ matrix.os }}_r.kv"
+          fi
+          exit 0
+
+      - name: Compare against Windows R reference with lavaan (optional)
+        id: compare_lavaan
+        if: always()
+        shell: bash
+        run: |
+          set +e
+          has_lav=$(Rscript -e 'cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")')
+          if [ "$has_lav" = "1" ]; then
+            Rscript check_reference.R --inputs reference_inputs.json --reference reference_windows_r.json --lavaan-reference reference_windows_r_lavaan.json --out "results/compare_${{ matrix.os }}_r_lavaan.json"
+            code=$?
+            echo "compare_lavaan=$code" >> "results/status_${{ matrix.os }}_r.kv"
+          else
+            echo "compare_lavaan=not_run" >> "results/status_${{ matrix.os }}_r.kv"
+          fi
+          exit 0
+
+      - name: Summarize R result and decide exit code
+        id: summary_r
+        if: always()
+        shell: bash
+        run: |
+          Rscript - <<'RS'
+          read_kv <- function(path) {
+            out <- list()
+            if (!file.exists(path)) return(out)
+            for (ln in readLines(path, warn = FALSE)) {
+              parts <- strsplit(ln, "=", fixed = TRUE)[[1]]
+              if (length(parts) == 2L) out[[parts[1]]] <- parts[2]
+            }
+            out
+          }
+          parse_check_log <- function(path) {
+            if (!file.exists(path)) return(list(status = "not_run", errors = NA_integer_, warnings = NA_integer_, notes = NA_integer_, status_line = "not_applicable"))
+            lines <- readLines(path, warn = FALSE)
+            st_lines <- grep("^Status:", lines, value = TRUE)
+            st_line <- if (length(st_lines)) tail(st_lines, 1) else "not_applicable"
+            err <- length(grep("ERROR", st_line))
+            wrn <- length(grep("WARNING", st_line))
+            nts <- length(grep("NOTE", st_line))
+            list(status = "ran", has_error = err > 0L, has_warning = wrn > 0L, has_note = nts > 0L, status_line = st_line)
+          }
+
+          os_name <- "${{ matrix.os }}"
+          kv <- read_kv(sprintf("results/status_%s_r.kv", os_name))
+          sha_json_path <- sprintf("results/status_%s_r.json", os_name)
+          sha_code <- 2L
+          if (file.exists(sha_json_path)) {
+            txt <- paste(readLines(sha_json_path, warn = FALSE), collapse = " ")
+            m <- regmatches(txt, regexpr("[0-9]+", txt))
+            if (length(m)) sha_code <- as.integer(m)
+          }
+          inst_code <- if (!is.null(kv$install_r)) as.integer(kv$install_r) else 2L
+          cmp_nl <- if (!is.null(kv$compare_nolavaan)) as.integer(kv$compare_nolavaan) else 2L
+          cmp_lv_raw <- if (!is.null(kv$compare_lavaan)) kv$compare_lavaan else "not_run"
+          cmp_lv <- if (cmp_lv_raw == "not_run") NA_integer_ else as.integer(cmp_lv_raw)
+
+          chk_nl <- parse_check_log("results/rcheck_nolavaan/ordinvrisk.Rcheck/00check.log")
+          chk_lv <- parse_check_log("results/rcheck_lavaan/ordinvrisk.Rcheck/00check.log")
+
+          # Write combined status JSON
+          status_lines <- c(
+            "{",
+            sprintf('  "verify_sha": %d,', sha_code),
+            sprintf('  "install_r": %d,', inst_code),
+            sprintf('  "build_nolavaan": "%s",', ifelse(is.null(kv$build_nolavaan), "not_run", kv$build_nolavaan)),
+            sprintf('  "check_nolavaan": "%s",', ifelse(is.null(kv$check_nolavaan), "not_run", kv$check_nolavaan)),
+            sprintf('  "compare_nolavaan": %d,', cmp_nl),
+            sprintf('  "check_lavaan": "%s",', ifelse(is.null(kv$check_lavaan), "not_run", kv$check_lavaan)),
+            sprintf('  "compare_lavaan": "%s"', cmp_lv_raw),
+            "}"
+          )
+          writeLines(status_lines, sha_json_path)
+
+          has_err <- isTRUE(chk_nl$has_error) || isTRUE(chk_lv$has_error)
+          if (sha_code != 0L || inst_code != 0L || cmp_nl == 2L || identical(cmp_lv, 2L)) {
+            label <- "not_run"
+            exit_code <- 2L
+          } else if (cmp_nl == 1L || identical(cmp_lv, 1L)) {
+            label <- "formula_inconsistent"
+            exit_code <- 1L
+          } else if (has_err) {
+            label <- "tests_failed"
+            exit_code <- 1L
+          } else {
+            label <- "formula_consistent"
+            exit_code <- 0L
+          }
+
+          lav_ver <- if (requireNamespace("lavaan", quietly = TRUE)) as.character(packageVersion("lavaan")) else "not_applicable"
+          esc <- function(s) gsub('"', '\\"', s, fixed = TRUE)
+          summary_lines <- c(
+            "{",
+            sprintf('  "os": "%s",', os_name),
+            '  "language": "r",',
+            sprintf('  "label": "%s",', label),
+            sprintf('  "exit_code": %d,', exit_code),
+            sprintf('  "lavaan_version": "%s",', lav_ver),
+            sprintf('  "check_nolavaan_status": "%s",', esc(chk_nl$status_line)),
+            sprintf('  "check_lavaan_status": "%s"', esc(chk_lv$status_line)),
+            "}"
+          )
+          out_path <- sprintf("results/summary_%s_r.json", os_name)
+          writeLines(summary_lines, out_path)
+          cat(paste(summary_lines, collapse = "\n"), "\n")
+          quit(save = "no", status = exit_code)
+          RS
+
+      - name: Upload R results artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.os }}-r
+          path: results/
+
+  summary:
+    name: Cross-Language Summary
+    needs: [python, r]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download platform artifacts
+        uses: actions/download-artifact@v7
+        continue-on-error: true
+        with:
+          path: downloaded_artifacts
+
+      - name: Compare Python and R formula results per platform
+        id: cross_lang
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results_summary
+          overall=0
+          for os_name in windows-latest macos-latest ubuntu-latest; do
+            py_json="downloaded_artifacts/results-${os_name}-python/compare_${os_name}_python.json"
+            r_json="downloaded_artifacts/results-${os_name}-r/compare_${os_name}_r_nolavaan.json"
+            set +e
+            python compare_cross_lang.py --python-json "$py_json" --r-json "$r_json" --out "results_summary/cross_lang_${os_name}.json"
+            code=$?
+            set -e
+            echo "${os_name}: exit=${code}"
+            if [ $code -ne 0 ] && [ $overall -eq 0 ]; then
+              overall=$code
+            fi
+          done
+          exit $overall
+
+      - name: Upload cross-language summary artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-cross-language-summary
+          path: results_summary/
+
+  reproduction:
+    name: Reproduction (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install reproduction dependencies
+        id: install_repro
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c ci/constraints-py312.txt numpy scipy pandas matplotlib
+
+      - name: Recompute paper numbers and figures
+        id: run_repro
+        shell: bash
+        run: |
+          mkdir -p results_repro
+          (cd reproduction && python -B reproduce/reproduce_paper.py)
+
+      - name: Compare reproduced numbers against Windows reference
+        id: compare_numbers
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results_repro
+          python -B ci/compare_numbers.py --reference reproduction/reference_windows_numbers.csv --actual reproduction/output/numbers.csv --out "results_repro/compare_numbers_${{ matrix.os }}.json"
+
+      - name: Upload reproduction results artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.os }}-reproduction
+          path: results_repro/
+
+  simulation-smoke:
+    name: Simulation Smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install simulation dependencies
+        id: install_sim
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -c ci/constraints-py312.txt numpy scipy pandas matplotlib
+
+      - name: Run simulation smoke commands (studies 02, 03, 04, 06)
+        id: run_smoke
+        shell: bash
+        run: |
+          mkdir -p results_smoke/smoke_out
+          (cd simulation && python -B code/studies/study_02_welch_approx.py --out ../results_smoke/smoke_out/s02 --max-conditions 2 --replications 100)
+          (cd simulation && python -B code/studies/study_03_calibration.py --out ../results_smoke/smoke_out/s03 --max-conditions 2 --replications 100)
+          (cd simulation && python -B code/studies/study_04_pooled_t.py --out ../results_smoke/smoke_out/s04 --max-conditions 2 --replications 100)
+          (cd simulation && python -B code/studies/study_06_robustness_local_dep.py --out ../results_smoke/smoke_out/s06 --max-conditions 2 --replications 100)
+
+      - name: Compare simulation smoke outputs against Windows reference
+        id: compare_smoke
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results_smoke
+          python -B ci/compare_smoke.py --reference-dir simulation/reference_windows_smoke --actual-dir results_smoke/smoke_out --out "results_smoke/compare_smoke_${{ matrix.os }}.json"
+
+      - name: Upload simulation smoke results artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.os }}-simulation-smoke
+          path: results_smoke/

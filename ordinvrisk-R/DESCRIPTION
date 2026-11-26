@@ -1,0 +1,15 @@
+Package: ordinvrisk
+Type: Package
+Title: Ordinal Total Score Noninvariance Risk
+Version: 0.1.0
+Authors@R: person("Jeehun", "Son", email = "Wise-Zhi@users.noreply.github.com", role = c("aut", "cre"))
+Description: Computes probit-normal ordinal total-score moments and approximations
+    to two-sided Welch rejection under equal latent means. Supports residual
+    variance differences, calibration, Monte Carlo checks, and optional extraction
+    from constrained two-group lavaan models. Does not fit its own models.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats
+Suggests: lavaan
+NeedsCompilation: no

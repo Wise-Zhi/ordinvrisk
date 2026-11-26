@@ -1,0 +1,9 @@
+{
+  "study": "pooled_variance_t_approximation",
+  "grid": "grids/pooled_grid.json",
+  "seed": 20261603,
+  "n_conditions": 200,
+  "replications": 10000,
+  "selected_candidate": "ii",
+  "wilson_level": 0.99
+}

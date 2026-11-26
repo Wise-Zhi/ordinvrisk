@@ -1,0 +1,11 @@
+{
+  "study": "plugin_risk_accuracy_and_ci_coverage",
+  "conditions_file": "grids/plugin_coverage_conditions.json",
+  "replication_root": 20261711,
+  "mc_root": 20261713,
+  "replications": 500,
+  "mc_blocks": 1000,
+  "mc_block_size": 1000,
+  "mc_draw_batch_size": 20,
+  "n_starts": 10
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or reproducibility archive, please cite it as below."
+title: ordinvrisk
+type: software
+authors:
+  - family-names: Son
+    given-names: Jeehun
+license: MIT
+# doi: pending Zenodo archive after GitHub release

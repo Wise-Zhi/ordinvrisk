@@ -1,0 +1,13 @@
+{
+  "study": "robustness_local_dependence",
+  "grid": "grids/robustness_local_dep_grid.json",
+  "rhos": [
+    0.0,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "seed": 20261213,
+  "n_conditions": 100,
+  "replications": 10000
+}

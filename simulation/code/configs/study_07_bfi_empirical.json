@@ -1,0 +1,19 @@
+{
+  "study": "bfi_empirical_estimation_and_mc",
+  "scales": [
+    "A",
+    "C",
+    "E",
+    "N",
+    "O"
+  ],
+  "models": [
+    "M0",
+    "M1",
+    "M2"
+  ],
+  "n_starts": 10,
+  "start_seed": 20261161,
+  "mc_seed": 20261167,
+  "mc_replications": 10000
+}

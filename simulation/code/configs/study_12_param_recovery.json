@@ -1,0 +1,8 @@
+{
+  "study": "general_jc_parameter_recovery",
+  "shapes_file": "grids/recovery_shapes.json",
+  "seed_root": 20261191,
+  "total_shapes_in_design": 96,
+  "replications_per_shape": 100,
+  "n_starts": 10
+}

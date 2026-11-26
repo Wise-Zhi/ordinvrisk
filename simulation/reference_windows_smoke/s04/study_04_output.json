@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "study": "pooled_variance_t_approximation",
+    "conditions": 2,
+    "wall_seconds": 0.4889060999266803
+  },
+  "rows": [
+    {
+      "ordinal": 0,
+      "full_grid_id": 143,
+      "selected_rate": 0.7955219615722648,
+      "original_pooled_rate": 0.798677609318258,
+      "counts": {
+        "Welch": 80,
+        "pooled": 80,
+        "zero_equal": 0,
+        "zero_unequal": 0,
+        "R": 100
+      },
+      "comparison": {
+        "interval": [
+          0.6798264673845551,
+          0.8828411199859512
+        ],
+        "inside": true,
+        "difference": -0.004478038427735198,
+        "invalid": false
+      }
+    },
+    {
+      "ordinal": 1,
+      "full_grid_id": 541,
+      "selected_rate": 0.9578432543895544,
+      "original_pooled_rate": 0.9580874471915559,
+      "counts": {
+        "Welch": 94,
+        "pooled": 94,
+        "zero_equal": 0,
+        "zero_unequal": 0,
+        "R": 100
+      },
+      "comparison": {
+        "interval": [
+          0.8473637790102304,
+          0.9778820157998453
+        ],
+        "inside": true,
+        "difference": 0.017843254389554475,
+        "invalid": false
+      }
+    }
+  ]
+}

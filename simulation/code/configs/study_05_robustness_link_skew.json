@@ -1,0 +1,20 @@
+{
+  "study": "robustness_logit_and_skewed_latent",
+  "models": [
+    "L",
+    "S",
+    "LS"
+  ],
+  "grids": {
+    "L": "grids/robustness_logit_grid.json",
+    "S": "grids/robustness_skew_grid.json",
+    "LS": "grids/robustness_logit_skew_grid.json"
+  },
+  "seeds": {
+    "L": 20261147,
+    "S": 20261148,
+    "LS": 20261149
+  },
+  "n_conditions_per_model": 100,
+  "replications": 10000
+}

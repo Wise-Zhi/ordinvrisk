@@ -1,0 +1,165 @@
+{
+  "summary": {
+    "study": "robustness_local_dependence",
+    "conditions": 2,
+    "wall_seconds": 0.35512609989382327
+  },
+  "rows": [
+    {
+      "ordinal": 0,
+      "full_grid_id": 258,
+      "by_rho": {
+        "0.0": {
+          "corrected_rate": 0.050000000000000065,
+          "counts": {
+            "Welch": 3,
+            "pooled": 3,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.007612169301778597,
+              0.11087527715109499
+            ],
+            "inside": true,
+            "difference": 0.020000000000000066
+          }
+        },
+        "0.1": {
+          "corrected_rate": 0.04999999999999997,
+          "counts": {
+            "Welch": 3,
+            "pooled": 3,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.007612169301778597,
+              0.11087527715109499
+            ],
+            "inside": true,
+            "difference": 0.01999999999999997
+          }
+        },
+        "0.2": {
+          "corrected_rate": 0.05000000000000001,
+          "counts": {
+            "Welch": 3,
+            "pooled": 3,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.007612169301778597,
+              0.11087527715109499
+            ],
+            "inside": true,
+            "difference": 0.02000000000000001
+          }
+        },
+        "0.3": {
+          "corrected_rate": 0.04999999999999995,
+          "counts": {
+            "Welch": 3,
+            "pooled": 3,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.007612169301778597,
+              0.11087527715109499
+            ],
+            "inside": true,
+            "difference": 0.01999999999999995
+          }
+        }
+      }
+    },
+    {
+      "ordinal": 1,
+      "full_grid_id": 316,
+      "by_rho": {
+        "0.0": {
+          "corrected_rate": 0.15990099647106887,
+          "counts": {
+            "Welch": 16,
+            "pooled": 16,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.08729345550149695,
+              0.27501661214526263
+            ],
+            "inside": true,
+            "difference": -9.900352893113529e-05
+          }
+        },
+        "0.1": {
+          "corrected_rate": 0.15896247508230954,
+          "counts": {
+            "Welch": 19,
+            "pooled": 19,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.10954972098608753,
+              0.3090271053977227
+            ],
+            "inside": true,
+            "difference": -0.031037524917690462
+          }
+        },
+        "0.2": {
+          "corrected_rate": 0.15797920257238712,
+          "counts": {
+            "Welch": 16,
+            "pooled": 16,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.08729345550149695,
+              0.27501661214526263
+            ],
+            "inside": true,
+            "difference": -0.0020207974276128804
+          }
+        },
+        "0.3": {
+          "corrected_rate": 0.1569449115394195,
+          "counts": {
+            "Welch": 16,
+            "pooled": 16,
+            "zero_equal": 0,
+            "zero_unequal": 0,
+            "R": 100
+          },
+          "comparison": {
+            "interval": [
+              0.08729345550149695,
+              0.27501661214526263
+            ],
+            "inside": true,
+            "difference": -0.0030550884605805018
+          }
+        }
+      }
+    }
+  ]
+}

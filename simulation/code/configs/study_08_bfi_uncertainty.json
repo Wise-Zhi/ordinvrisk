@@ -1,0 +1,15 @@
+{
+  "study": "bfi_delta_and_parametric_bootstrap",
+  "scales": [
+    "A",
+    "C",
+    "E",
+    "N",
+    "O"
+  ],
+  "n_starts": 10,
+  "start_seed": 20261161,
+  "bootstrap_seed": 20261171,
+  "bootstrap_replications": 500,
+  "run_bootstrap": true
+}

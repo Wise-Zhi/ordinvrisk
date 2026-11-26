@@ -1,0 +1,267 @@
+{
+  "frozen_utc": "2026-11-26T04:43:12.871622+00:00",
+  "file_count": 65,
+  "total_bytes": 514385,
+  "files": {
+    "code/configs/grids/calibration_grid.json": {
+      "sha256": "f58654ff0c86a790c51dcb816ca74ac8f25548e6e6c574c9ebe16a8fef25ba00",
+      "bytes": 52730
+    },
+    "code/configs/grids/plugin_coverage_conditions.json": {
+      "sha256": "7efd8c37efbfb6387069177eac2ff7e9d73f5e80426d4582a308c7837bffe6b3",
+      "bytes": 4396
+    },
+    "code/configs/grids/pooled_grid.json": {
+      "sha256": "03cd76ad6505fceffbadea55a0415ac4c0ad2b9c8a11ad27cef84f78ce399782",
+      "bytes": 52746
+    },
+    "code/configs/grids/recovery_shapes.json": {
+      "sha256": "7ad920c808b3cb6222640f429d9cc0f2312e661128a0af92d5f3406a5b4391f8",
+      "bytes": 6085
+    },
+    "code/configs/grids/robustness_local_dep_grid.json": {
+      "sha256": "01cda6047ba196210f2913cc199edeff542964b97d176e0446744cc209b179f6",
+      "bytes": 26311
+    },
+    "code/configs/grids/robustness_logit_grid.json": {
+      "sha256": "0a2c30acdb763554e2eaa59337cd138df82d889a1ef6b049673010e726f11879",
+      "bytes": 26301
+    },
+    "code/configs/grids/robustness_logit_skew_grid.json": {
+      "sha256": "efcbcb0fba07393aedc47887be312a71bb67495da83f6912a25575761b4dfab1",
+      "bytes": 26350
+    },
+    "code/configs/grids/robustness_skew_grid.json": {
+      "sha256": "ec2c6b407492fb124af07c6497212c8e6f1a10db0e07ae7c4b1efa87694b8a16",
+      "bytes": 26311
+    },
+    "code/configs/grids/welch_equal_grid.json": {
+      "sha256": "b3236c92a589dcf4126c66685f92dc62e0fe1eafbafe8b8d86094e22ac1fbe28",
+      "bytes": 26414
+    },
+    "code/configs/grids/welch_full_grid.json": {
+      "sha256": "fa4892437a2f5cbb4dede9c4b85d1bac80da4223671a7e3b53d442079e15d073",
+      "bytes": 52759
+    },
+    "code/configs/grids/worst_case_mc_grid.json": {
+      "sha256": "6aab8a58384f3a8a0f025e455a2b697f42941bcbd3bfb95aa76d11a1aa165807",
+      "bytes": 52789
+    },
+    "code/configs/study_01_worst_case.json": {
+      "sha256": "c58adb20e180acf6a20c9f828299829b7fe5932f8b5c322762e38593b750fc8d",
+      "bytes": 605
+    },
+    "code/configs/study_02_welch_approx.json": {
+      "sha256": "0ea80e7618007e0fc8837fe9da6678cb31b2497b2c2f264fd5336d1dec846094",
+      "bytes": 359
+    },
+    "code/configs/study_03_calibration.json": {
+      "sha256": "2af2c7d02ba92276806f95ec3778e0c17d7f2f2b6e6f0f7506abcb0b401a0199",
+      "bytes": 195
+    },
+    "code/configs/study_04_pooled_t.json": {
+      "sha256": "7b07c62e383c92de258d41e93338b9539486628456078a637fc9e01528d31776",
+      "bytes": 207
+    },
+    "code/configs/study_05_robustness_link_skew.json": {
+      "sha256": "3f670cfc1e76a0bacb8cb35c9a885254355603bfe6dbfbf54915fc0e1246c9d6",
+      "bytes": 388
+    },
+    "code/configs/study_06_robustness_local_dep.json": {
+      "sha256": "7ef464ca2ed531a5f37be057085a5b141723faff6ac652347fda98b0a8cdd5cf",
+      "bytes": 215
+    },
+    "code/configs/study_07_bfi_empirical.json": {
+      "sha256": "17eb0c6455d12577dcd43555593aef3fa2d648558e05c3eb5f7c298f2671b068",
+      "bytes": 255
+    },
+    "code/configs/study_08_bfi_uncertainty.json": {
+      "sha256": "a6730fe4106764c0f425c849231d0cdcb999aabe41d7048ff8d7c1bedee0ad3e",
+      "bytes": 247
+    },
+    "code/configs/study_09_bfi_latent_mean.json": {
+      "sha256": "3f4b6f6bf4af89cc27bc8829c69787cd44cf5499d94785cb13bb0784dbd65679",
+      "bytes": 226
+    },
+    "code/configs/study_10_bfi_free_psi.json": {
+      "sha256": "80e1235d7c73f074944f0ba62870068f71eb7e720a758a7102f84fffc65de0ea",
+      "bytes": 218
+    },
+    "code/configs/study_11_plugin_coverage.json": {
+      "sha256": "980557cb37b98fc7e442f02d751277ccc47a1089bf5020de5eaedc63b2a4eaf9",
+      "bytes": 286
+    },
+    "code/configs/study_12_param_recovery.json": {
+      "sha256": "5addc61c8eff48118797e91873c1defebf814ac9115602b7f02eba0e45d9585c",
+      "bytes": 202
+    },
+    "code/ordinvrisk_sim/__init__.py": {
+      "sha256": "f7f54059eb498788b204fa6bd8a182d17e3593b16c9c303239b44f839b3e1a0e",
+      "bytes": 1031
+    },
+    "code/ordinvrisk_sim/adaptive.py": {
+      "sha256": "eb8a8e3808bfe75982381f857a24a08fb94843fe165ebe4a61437b6dd6678cea",
+      "bytes": 4441
+    },
+    "code/ordinvrisk_sim/bfi_data.py": {
+      "sha256": "c2312a4e39799a30b9d10b74cc63a4c1aa2758c5597c4ea210c50eb459b38ea4",
+      "bytes": 882
+    },
+    "code/ordinvrisk_sim/calibration.py": {
+      "sha256": "2fb8a3d968013c557530ca40192150f8f3ea2040b9d4f55cb142a25bb567b9e9",
+      "bytes": 2140
+    },
+    "code/ordinvrisk_sim/constrained.py": {
+      "sha256": "2be7e4bbf1b31afcf4914861b71371f11962d95f0e4be8f6299d0f08ea7ef6c1",
+      "bytes": 3069
+    },
+    "code/ordinvrisk_sim/core.py": {
+      "sha256": "11c6a1078ccbb300a0b1cef3afb0e579a9138d5b14ea015c22ee5f98c61c312d",
+      "bytes": 6649
+    },
+    "code/ordinvrisk_sim/corrected.py": {
+      "sha256": "796083a7c44cd01bc1f70db2359779bc6ad22a35f5eb8aa0d20764d2e0788ddb",
+      "bytes": 2067
+    },
+    "code/ordinvrisk_sim/cumulants.py": {
+      "sha256": "ff7b0187c971db838447fa04c68308565f99d56d12a7dbb3ac64d8012b61d760",
+      "bytes": 2342
+    },
+    "code/ordinvrisk_sim/cumulants_dep.py": {
+      "sha256": "f005c92a282d8bda54a8fb0b24526159a86c63a4fb41232725ae0b68ecf7c502",
+      "bytes": 4522
+    },
+    "code/ordinvrisk_sim/cumulants_general.py": {
+      "sha256": "9f6846841f50405f97dcfe10b9db21a08e1a419b52f5bdd6fde747d36ea5ca8c",
+      "bytes": 3476
+    },
+    "code/ordinvrisk_sim/estimation_bfi.py": {
+      "sha256": "3662fa9c5ce0c3cc066ecc6afccd6aada89f148ff7509f89260399cc8f3ca98a",
+      "bytes": 7498
+    },
+    "code/ordinvrisk_sim/estimation_general.py": {
+      "sha256": "8dc27ce51c7f0772a53d1e11ed6b99166ae50a2ca035502f34a7528888922d20",
+      "bytes": 11142
+    },
+    "code/ordinvrisk_sim/generator.py": {
+      "sha256": "eac29a087c92b2aaa88404c7eda16de7aee33d59d1cd6fe7d79ec56bae2cea00",
+      "bytes": 578
+    },
+    "code/ordinvrisk_sim/generator_dep.py": {
+      "sha256": "afc41afc6e6bfe0f35b70dee15ea57f1ade22084f681dff447b8cec6302aed90",
+      "bytes": 1361
+    },
+    "code/ordinvrisk_sim/generator_general.py": {
+      "sha256": "2643e55f3ef6944e8d6264b7e451967a59184532bc6ddef53e23c01f3e8f8cc3",
+      "bytes": 1973
+    },
+    "code/ordinvrisk_sim/intervals.py": {
+      "sha256": "47a3dd008dae6db2d6d41a4e6f0a7558eaeae1d3e5bdfa136bf1172bd4032661",
+      "bytes": 2627
+    },
+    "code/ordinvrisk_sim/numerical_bfi.py": {
+      "sha256": "157b7ae88071ed415656824425b17e7928d8f77cad63701b72c7fd716b5b6aea",
+      "bytes": 6203
+    },
+    "code/ordinvrisk_sim/numerical_general.py": {
+      "sha256": "d305e1cf8b76ca47d3cb9cd712dd388ab8dd692c1e9ee398e338af993350f142",
+      "bytes": 6420
+    },
+    "code/ordinvrisk_sim/plugin_coverage.py": {
+      "sha256": "4ca84dc9c68afb6152a2e6b1135df40f92798aa57e233638247e36cd8f96c0bc",
+      "bytes": 5801
+    },
+    "code/ordinvrisk_sim/pooled.py": {
+      "sha256": "ccafc7701fb729ef1c3616a6a9219f6bde853c71d7bebcd6d3ea4fa75c6c75d3",
+      "bytes": 14179
+    },
+    "code/ordinvrisk_sim/pooled_api.py": {
+      "sha256": "bb7f80de815675581bfdaf4f03cff67d1d2a77a38f68da5d70092ff014a6b264",
+      "bytes": 4480
+    },
+    "code/ordinvrisk_sim/rate.py": {
+      "sha256": "9da523ba1a82c65715991778add685e35fcb2a42d9b922cfef72b3f5609a06a3",
+      "bytes": 1340
+    },
+    "code/ordinvrisk_sim/recovery_protocol.py": {
+      "sha256": "ebc6815f08bfdbd3615e1c789ef80a04a119a54e355eb08759656ac3d6fef98e",
+      "bytes": 747
+    },
+    "code/ordinvrisk_sim/recovery_support.py": {
+      "sha256": "5500a407a67a3813e724aafada3f5ced6965f245abcda540ed3f3f16f5668af8",
+      "bytes": 558
+    },
+    "code/ordinvrisk_sim/risk.py": {
+      "sha256": "960720378ddf2a6284b9832555bb09082e2e05da55253e3868431a5601d7208f",
+      "bytes": 1824
+    },
+    "code/ordinvrisk_sim/science.py": {
+      "sha256": "800abd6b90be80141a69da7314490dff2f47f6e5cbf98909e656ed2842ff58e8",
+      "bytes": 12145
+    },
+    "code/ordinvrisk_sim/seeds.py": {
+      "sha256": "cbb51c0254c1359941d0572e6975b0ab0b46a74fb458302c0fca1221d54981a1",
+      "bytes": 1599
+    },
+    "code/ordinvrisk_sim/statistics.py": {
+      "sha256": "e50dc2ddf68f12847ef6aebb57f7b646f33afae818ef4699ec8b2cd0d0d8980e",
+      "bytes": 1347
+    },
+    "code/ordinvrisk_sim/wrapper_psi.py": {
+      "sha256": "3bda3188ef00e351b2e43fa0d237523150090b2ba077d2751defd17e25568bdf",
+      "bytes": 2152
+    },
+    "code/studies/study_01_worst_case.py": {
+      "sha256": "fff9394f6baadf296d9b34afe5772203cf2f966776b5dbb1bf1ac85fffb61da8",
+      "bytes": 4130
+    },
+    "code/studies/study_02_welch_approx.py": {
+      "sha256": "58ff3510d5fced680bea1a9634a20667e9c0b76e6fe0716c8217af776826c329",
+      "bytes": 2989
+    },
+    "code/studies/study_03_calibration.py": {
+      "sha256": "20c3142ce4f93a6d59ea4415be855f0f1907de8ee9cc5fdecb3ebd5efc6bcfa4",
+      "bytes": 2416
+    },
+    "code/studies/study_04_pooled_t.py": {
+      "sha256": "99a9d24ed65edb213f697ff074f5fcf69b63aa0c3fe1ec02b544142285810917",
+      "bytes": 2514
+    },
+    "code/studies/study_05_robustness_link_skew.py": {
+      "sha256": "8ce0364f4a2c7931e39dba338a8c387efdfe25b8d75afe3b3d4981a0786435c1",
+      "bytes": 2828
+    },
+    "code/studies/study_06_robustness_local_dep.py": {
+      "sha256": "383f37b14f870d724d7d90637412afac2cd682c76d4d7360c4b86d96deb3aae1",
+      "bytes": 2659
+    },
+    "code/studies/study_07_bfi_empirical.py": {
+      "sha256": "9fa4a89d214abb3196980fd3a7b77a97c83a85fd24aba0ca2106b5e232f12381",
+      "bytes": 3739
+    },
+    "code/studies/study_08_bfi_uncertainty.py": {
+      "sha256": "a8f13a8ef0d9b782664de80aaefe63c57d5e69226a6d98c389b135a0fa1d7b35",
+      "bytes": 3685
+    },
+    "code/studies/study_09_bfi_latent_mean.py": {
+      "sha256": "df8b410710515ea4961e218e27e9c1f77e4e04e0a469a69ac2d72031ce304fd1",
+      "bytes": 2951
+    },
+    "code/studies/study_10_bfi_free_psi.py": {
+      "sha256": "b6238d9a6d827e9de64e4d4a88649f47c7f1e1911b8c4f3cefd5ffd1946bca2d",
+      "bytes": 2969
+    },
+    "code/studies/study_11_plugin_coverage.py": {
+      "sha256": "5681b4b5e75dcd21eacf959a2041a92816832cd427db9a438e0234bc527e48d4",
+      "bytes": 3472
+    },
+    "code/studies/study_12_param_recovery.py": {
+      "sha256": "b3f3ab6ccb4216b860939dfcf52eb24b753fc460dc5e0c77ad3627a68703cee9",
+      "bytes": 3972
+    },
+    "README.md": {
+      "sha256": "fa461794364c1c67108bdc68492898e1f816d06eb60ce480cf5aaa76d40d876c",
+      "bytes": 7861
+    }
+  }
+}

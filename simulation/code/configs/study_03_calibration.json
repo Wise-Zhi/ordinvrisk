@@ -1,0 +1,9 @@
+{
+  "study": "calibration_formula",
+  "grid": "grids/calibration_grid.json",
+  "seed": 20261137,
+  "n_conditions": 200,
+  "replications": 10000,
+  "risk_threshold": 0.1,
+  "wilson_level": 0.99
+}
