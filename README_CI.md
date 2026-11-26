@@ -34,7 +34,7 @@ Each language job receives the first matching label in priority order:
 3. `tests_failed`: `pytest` failed or `R CMD check` produced an `ERROR`. (`R CMD check` `WARNING`/`NOTE` messages are recorded verbatim and do not change the label; optional `lavaan` unavailability is marked `not_run` and does not change the label.)
 4. `formula_consistent`: none of the above.
 
-A platform's combined label is the higher-priority (earlier in the list) of its Python and R labels. If `pytest` fails only on bitwise float-equality assertions (`test_documented_parameter_risk` or `test_documented_csv_risk`), the summary annotates `exact_equality_only` together with the maximum numerical difference.
+A platform's combined label is the higher-priority (earlier in the list) of its Python and R labels. Both documented risk tests (`test_documented_parameter_risk` and `test_documented_csv_risk`) use floating-point tolerance comparison (`abs <= 1e-12` or `rel <= 1e-10`); if `pytest` fails only on those two tests, the summary annotates `exact_equality_only` together with the maximum numerical difference.
 
 ## Notes and Caveats
 

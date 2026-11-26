@@ -88,6 +88,41 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import math
+
+
+def risk_dicts_close(actual, expected, abs_tol=1e-12, rel_tol=1e-10):
+    if not isinstance(actual, dict) or not isinstance(expected, dict):
+        return False
+    if set(actual.keys()) != set(expected.keys()):
+        return False
+    for key in expected:
+        x = actual[key]
+        r = expected[key]
+        if isinstance(x, bool) or isinstance(r, bool):
+            if type(x) is not type(r) or x != r:
+                return False
+            continue
+        if isinstance(x, str) or isinstance(r, str):
+            if type(x) is not type(r) or x != r:
+                return False
+            continue
+        if not isinstance(x, (int, float)) or not isinstance(r, (int, float)):
+            return False
+        xf = float(x)
+        rf = float(r)
+        if math.isnan(xf) or math.isnan(rf):
+            if not (math.isnan(xf) and math.isnan(rf)):
+                return False
+            continue
+        if math.isinf(xf) or math.isinf(rf):
+            if not (math.isinf(xf) and math.isinf(rf) and xf == rf):
+                return False
+            continue
+        diff = abs(xf - rf)
+        if not (diff <= abs_tol or diff <= rel_tol * abs(rf)):
+            return False
+    return True
 
 
 EXPECTED = {'parameters_json': {'D_s': 0.0013863407906315238, 'D_u': 0.00712253480206204, 'K': 0.05000724397349061, 'original': 0.05000720843610977, 'corrected': 0.05001830173991732, 'D_tol': 0.11372821615968147}, 'readme_parameters': {'D_s': 0.0013863407906315238, 'D_u': 0.00712253480206204, 'K': 0.05000724397349061, 'original': 0.05000720843610977, 'corrected': 0.05001830173991732, 'D_tol': 0.11372821615968147}}
@@ -102,7 +137,7 @@ def test_documented_parameter_risk(example, params):
         path = Path(__file__).resolve().parents[1] / 'examples' / 'parameters.json'
         wrapped = json.loads(path.read_text(encoding='utf-8'))
         params, nr, nf = wrapped['params'], wrapped['n_r'], wrapped['n_f']
-    assert evaluate(params, nr, nf) == EXPECTED[example]
+    assert risk_dicts_close(evaluate(params, nr, nf), EXPECTED[example])
 
 
 def test_documented_csv_risk(tmp_path):
@@ -115,4 +150,4 @@ def test_documented_csv_risk(tmp_path):
     data = pd.read_csv(inputs['bfi.csv'], index_col=0)
     fit = fit_m1(data, ['A1', 'A2', 'A3', 'A4', 'A5'], 'gender',
                  reference=1, keying=inputs['bfi_dictionary.csv'], work_dir=tmp_path)
-    assert fit['risk'] == EXPECTED_CSV_RISK
+    assert risk_dicts_close(fit['risk'], EXPECTED_CSV_RISK)

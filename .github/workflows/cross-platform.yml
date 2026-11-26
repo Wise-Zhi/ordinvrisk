@@ -165,6 +165,7 @@ jobs:
                       failed.append(tc.attrib.get("name", ""))
               eq_tests = ("test_documented_parameter_risk", "test_documented_csv_risk")
               if failed and all(any(name.startswith(t) for t in eq_tests) for name in failed):
+                  # Documented risk tests now use tolerance (abs <= 1e-12 or rel <= 1e-10); retained for legacy annotation if only those two tests fail.
                   note = "exact_equality_only"
                   cmp_path = Path("results/compare_${{ matrix.os }}_python.json")
                   if cmp_path.is_file():
@@ -244,10 +245,11 @@ jobs:
           fi
           if [ $code -ne 0 ]; then code=2; fi
           cat "results/sha_${{ matrix.os }}_r.log"
-          Rscript -e "
-            p <- 'results/status_${{ matrix.os }}_r.json'
-            writeLines(sprintf('{\n  \"verify_sha\": %d\n}', $code), p)
-          "
+          STATUS_PATH="results/status_${{ matrix.os }}_r.json" SHA_CODE="$code" Rscript - <<'RS'
+          p <- Sys.getenv("STATUS_PATH")
+          code <- as.integer(Sys.getenv("SHA_CODE"))
+          writeLines(sprintf('{\n  "verify_sha": %d\n}', code), p)
+          RS
           exit $code
 
       - name: Install ordinvrisk-R into default library
@@ -258,10 +260,10 @@ jobs:
           R CMD INSTALL ordinvrisk-R > "results/install_${{ matrix.os }}_r.log" 2>&1
           code=$?
           cat "results/install_${{ matrix.os }}_r.log"
-          Rscript -e "
-            cat('R_VERSION:', R.version.string, '\n')
-            cat('LIBPATHS:', paste(.libPaths(), collapse = '; '), '\n')
-          " > "results/env_${{ matrix.os }}_r.txt"
+          Rscript - <<'RS' > "results/env_${{ matrix.os }}_r.txt"
+          cat("R_VERSION:", R.version.string, "\n")
+          cat("LIBPATHS:", paste(.libPaths(), collapse = "; "), "\n")
+          RS
           echo "install_r=$code" >> "results/status_${{ matrix.os }}_r.kv"
           exit $code
 
@@ -303,17 +305,17 @@ jobs:
         shell: bash
         run: |
           set +e
-          Rscript -e '
-            options(repos = c(CRAN = "https://cloud.r-project.org"))
-            try(install.packages("lavaan"), silent = TRUE)
-            if (!requireNamespace("lavaan", quietly = TRUE) || as.character(packageVersion("lavaan")) != "0.7.3") {
-              try(install.packages(c("mnormt", "numDeriv", "pbivnorm", "quadprog")), silent = TRUE)
-              try(install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source"), silent = TRUE)
-            }
-            avail <- requireNamespace("lavaan", quietly = TRUE)
-            ver <- if (avail) as.character(packageVersion("lavaan")) else "not_applicable"
-            cat("LAVAAN_AVAILABLE:", avail, "\nLAVAAN_VERSION:", ver, "\n")
-          ' > "results/install_lavaan_${{ matrix.os }}.log" 2>&1
+          Rscript - <<'RS' > "results/install_lavaan_${{ matrix.os }}.log" 2>&1
+          options(repos = c(CRAN = "https://cloud.r-project.org"))
+          try(install.packages("lavaan"), silent = TRUE)
+          if (!requireNamespace("lavaan", quietly = TRUE) || as.character(packageVersion("lavaan")) != "0.7.3") {
+            try(install.packages(c("mnormt", "numDeriv", "pbivnorm", "quadprog")), silent = TRUE)
+            try(install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source"), silent = TRUE)
+          }
+          avail <- requireNamespace("lavaan", quietly = TRUE)
+          ver <- if (avail) as.character(packageVersion("lavaan")) else "not_applicable"
+          cat("LAVAAN_AVAILABLE:", avail, "\nLAVAAN_VERSION:", ver, "\n")
+          RS
           cat "results/install_lavaan_${{ matrix.os }}.log"
           exit 0
 
@@ -323,7 +325,10 @@ jobs:
         shell: bash
         run: |
           set +e
-          has_lav=$(Rscript -e 'cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")')
+          has_lav=$(Rscript - <<'RS'
+          cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")
+          RS
+          )
           if [ "$has_lav" = "1" ]; then
             mkdir -p results/rcheck_lavaan
             tarball=$(ls -1 ordinvrisk_*.tar.gz | head -n 1)
@@ -345,7 +350,10 @@ jobs:
         shell: bash
         run: |
           set +e
-          has_lav=$(Rscript -e 'cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")')
+          has_lav=$(Rscript - <<'RS'
+          cat(if (requireNamespace("lavaan", quietly = TRUE)) "1" else "0")
+          RS
+          )
           if [ "$has_lav" = "1" ]; then
             Rscript check_reference.R --inputs reference_inputs.json --reference reference_windows_r.json --lavaan-reference reference_windows_r_lavaan.json --out "results/compare_${{ matrix.os }}_r_lavaan.json"
             code=$?

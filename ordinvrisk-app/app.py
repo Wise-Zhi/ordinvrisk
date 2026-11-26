@@ -213,7 +213,7 @@ def curve_svg(nr,nf):
     return ui.TagList(ui.HTML(svg),ui.tags.details(ui.tags.summary('View curve values'),ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(x) for x in ['Reference group size (n_r)','Focal group size (n_f)','Tolerable impact (D_tol)']])),ui.tags.tbody(*[ui.tags.tr(ui.tags.td(n),ui.tags.td(max(2,round(n*nf/nr))),ui.tags.td(f'{v:.6g}')) for n,v in zip(ns,values)])),class_='table-scroll')))
 
 def interpretation(nr,nf,risk):
-    return f'With {nr} people in the reference group and {nf} in the focal group: if the two groups had the same latent (true) mean, the model-based approximate probability that a two-sided Welch t test on the observed sum scores (α = .05) reports a significant difference is {risk*100:.3g}% (nominal: 5%).'
+    return f'With {nr} people in the reference group and {nf} in the focal group: if the two groups had the same latent (true) mean, the model-based approximate probability that a two-sided Welch t test on the observed sum scores at the 5% level reports a significant difference is {risk*100:.3g}% (nominal: 5%).'
 
 def server(input,output,session):
     state=reactive.Value(None); message=reactive.Value('Enter your inputs, then click Calculate.'); mc=reactive.Value(None)
