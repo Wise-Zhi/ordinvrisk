@@ -7,7 +7,7 @@ Public repository accompanying the manuscript on observed-score Type I error ris
 This repository combines three components corresponding to the manuscript:
 
 1. **Software packages** (Section 6 of the manuscript):
-   - `ordinvrisk-app/`: Python package (`ordinvrisk`) and local Shiny web application (`app.py`) for computing signed/unsigned score impact (`D_s`, `D_u`), calibrated risk (`K`), original and skewness-corrected Welch rejection probabilities, tolerable signed impact (`D_tol`), two-group M1 fitting (`fit_m1`), delta-method intervals, and Monte Carlo checks.
+   - `ordinvrisk-app/`: Python package (`ordinvrisk`) and local Shiny web application (`app.py`) for computing signed/unsigned score impact (`D_s`, `D_u`), calibrated risk (`K`), original and skewness-corrected Welch rejection probabilities, tolerable signed impact (`D_tol`), a built-in demonstration fitter for raw data (`fit_m1`; five items, six options), delta-method intervals, and Monte Carlo checks.
    - `ordinvrisk-R/`: R package (`ordinvrisk`) implementing the same analytic quantities, Monte Carlo checks, and `lavaan` integration (`params_from_lavaan`, `risk_from_lavaan`).
    - Root-level cross-platform check scripts (`check_reference.py`, `check_reference.R`, `compare_cross_lang.py`, `README_CI.md`) and `.github/workflows/cross-platform.yml`.
 2. **Results and paper recomputation (`reproduction/`)** (Sections 3–6 and Appendix C):
@@ -24,8 +24,8 @@ This repository combines three components corresponding to the manuscript:
 #### PowerShell (Windows)
 
 ```powershell
-# Install Python package and run release tests
-python -m pip install -c constraints.txt ./ordinvrisk-app pytest
+# Install Python package (with Shiny web app) and run release tests
+python -m pip install -c constraints.txt "./ordinvrisk-app[app]" pytest
 python -m pytest ordinvrisk-app/tests/test_release.py -v
 
 # Launch the local Shiny web application
@@ -40,8 +40,8 @@ R CMD check --no-manual ordinvrisk_0.1.0.tar.gz
 #### bash (macOS / Linux)
 
 ```bash
-# Install Python package and run release tests
-python3 -m pip install -c constraints.txt ./ordinvrisk-app pytest
+# Install Python package (with Shiny web app) and run release tests
+python3 -m pip install -c constraints.txt "./ordinvrisk-app[app]" pytest
 python3 -m pytest ordinvrisk-app/tests/test_release.py -v
 
 # Launch the local Shiny web application
@@ -54,6 +54,20 @@ R CMD check --no-manual ordinvrisk_0.1.0.tar.gz
 ```
 
 See `ordinvrisk-app/README.md`, `ordinvrisk-R/README.md`, and `README_CI.md` for detailed usage and cross-platform CI instructions.
+
+#### Installing Reproduction Dependencies
+
+PowerShell (Windows):
+
+```powershell
+python -m pip install -c ci/constraints-py312.txt numpy==2.3.5 scipy==1.18.1 pandas==3.0.1 matplotlib==3.11.2
+```
+
+bash (macOS / Linux):
+
+```bash
+python3 -m pip install -c ci/constraints-py312.txt numpy==2.3.5 scipy==1.18.1 pandas==3.0.1 matplotlib==3.11.2
+```
 
 ### 2. Recomputing Paper Numbers and Figures (`reproduction/`)
 
@@ -103,7 +117,7 @@ See `simulation/README.md` for all twelve study scripts and full-scale execution
 
 ## Tested platforms
 
-Windows 11 (local runs). macOS and Linux: pending the GitHub Actions run; this section will be updated from the workflow artifacts.
+Tested with GitHub Actions on windows-latest, ubuntu-latest and macos-latest runners (Python 3.12, R 4.6.2), using the workflow in .github/workflows/cross-platform.yml: the Python package tests, R CMD check of the R package with and without lavaan, exact replay of all reported numbers (236 of 236 within 1e-9), a reduced-scale smoke run of the simulation code, and a Python–R cross-language comparison. Closed-form results agree with the Windows reference to within 2e-13 (relative) on all three platforms. The built-in model fitter uses numerical optimization, so its estimates differ slightly across platforms (parameters by up to 3e-7, the resulting risk by up to 5e-9). The full-scale simulations and the web application interface were run on Windows 11 only.
 
 ## License
 

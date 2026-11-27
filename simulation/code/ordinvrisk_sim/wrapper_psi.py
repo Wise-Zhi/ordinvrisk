@@ -6,8 +6,8 @@ import numpy as np
 
 
 def risk(modules, parameters, nr, nf):
-    core = modules['t07_core']
-    cumulants = modules['t07_cumulants']
+    core = modules['core']
+    cumulants = modules['cumulants']
     lam = np.asarray(parameters['lambda'])
     tau = np.asarray(parameters['tau'])
     theta_r = np.ones(len(lam))
@@ -24,12 +24,12 @@ def risk(modules, parameters, nr, nf):
     mr, vr = r['mean'], r['variance']
     mf, vf = f['mean'], f['variance']
     original = core.rates_from_moments(mr, vr, mf, vf, nr, nf)
-    corrected = modules['t07_corrected'].tails(
+    corrected = modules['corrected'].tails(
         core, mr, vr, r['k3'], mf, vf, f['k3'], nr, nf
     )
     delta = mf - mr
     ds = delta / math.sqrt((vr + vf) / 2)
-    k = modules['t07_calibration'].K(core._rate, ds, nr, nf)
+    k = modules['calibration'].K(core._rate, ds, nr, nf)
     r['mean'] += len(lam)
     f['mean'] += len(lam)
     return dict(r=r, f=f, delta=delta, D_s=ds, K=k, corrected=corrected['rate'],

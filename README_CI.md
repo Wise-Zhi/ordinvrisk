@@ -10,6 +10,8 @@ This repository packages the release snapshots of `ordinvrisk-app` (Python) and 
    - `results-windows-latest-python`, `results-macos-latest-python`, `results-ubuntu-latest-python`
    - `results-windows-latest-r`, `results-macos-latest-r`, `results-ubuntu-latest-r`
    - `results-cross-language-summary` (per-platform Python vs. R formula comparison; outputs `not_compared` with exit code `0` if either artifact is absent)
+   - `results-windows-latest-reproduction`, `results-macos-latest-reproduction`, `results-ubuntu-latest-reproduction` (from the `reproduction` job, which runs `reproduction/reproduce/reproduce_paper.py` and compares `reproduction/output/numbers.csv` against `reproduction/reference_windows_numbers.csv`, producing `compare_numbers_<os>.json`)
+   - `results-windows-latest-simulation-smoke`, `results-macos-latest-simulation-smoke`, `results-ubuntu-latest-simulation-smoke` (from the `simulation-smoke` job, which runs reduced-scale smoke checks for studies 02, 03, 04, and 06 and compares them against `simulation/reference_windows_smoke/`, producing `compare_smoke_<os>.json` and `smoke_out/`)
 4. Inside each artifact, inspect:
    - `summary_<os>_<lang>.json`: final label, step exit codes, and notes (e.g. `exact_equality_only` or R `WARNING`/`NOTE` entries).
    - `compare_<os>_python.json` or `compare_<os>_r_nolavaan.json` / `compare_<os>_r_lavaan.json`: per-case formula diffs and fitting-class diffs.

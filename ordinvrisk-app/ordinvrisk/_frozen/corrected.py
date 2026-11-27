@@ -1,7 +1,7 @@
 """Candidate i: nct baseline plus first-order Welch Edgeworth correction.
 
 Local alternatives (fixed noncentrality); no random-df correction.
-No fitted constants. See derivation.md. Inputs are population cumulants.
+No fitted constants. Inputs are population cumulants.
 """
 import math
 from scipy.stats import norm, t

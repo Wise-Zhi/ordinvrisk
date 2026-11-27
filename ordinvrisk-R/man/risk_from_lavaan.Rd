@@ -7,7 +7,7 @@
 \item{fit}{A fitted model meeting every \code{params_from_lavaan} admission condition.}
 \item{reference}{The reference group's label or index (1 or 2).}}
 \value{The \code{evaluate} list: D_s (signed discrepancy), D_u (unsigned discrepancy), K (calibration probability), original and corrected (Welch rejection approximations), and D_tol (calibration boundary at probability .10). Risks use equal latent means regardless of fitted alpha.}
-\details{The optional lavaan package is required. Group sizes come from lavaan's nobs. These plug-in approximations ignore estimation uncertainty and misspecification. WLSMV fitting differs from the Python M1 estimator.}
+\details{The optional lavaan package is required. Group sizes come from lavaan's nobs. These plug-in approximations ignore estimation uncertainty and misspecification. WLSMV fitting differs from the Python built-in fitter (marginal maximum likelihood).}
 \examples{
 if (requireNamespace("lavaan", quietly = TRUE)) {
   data <- read.csv(system.file("extdata", "example.csv", package = "ordinvrisk"))

@@ -53,11 +53,11 @@ def run(config: dict, config_dir: Path, out_dir: Path, max_conditions: int | Non
     # dMACS correlation grid
     dmacs_rows = []
     if config.get("run_dmacs_grid", True):
-        grid_h4 = science.h4_grid()
+        grid_worst = science.worst_case_grid()
         if max_conditions is not None:
-            grid_h4 = grid_h4[:max_conditions]
-        for cond in grid_h4:
-            dmacs_rows.append(science.h4_condition(core, cond))
+            grid_worst = grid_worst[:max_conditions]
+        for cond in grid_worst:
+            dmacs_rows.append(science.worst_case_condition(core, cond))
     result["dmacs_count"] = len(dmacs_rows)
 
     # Sealed MC conditions

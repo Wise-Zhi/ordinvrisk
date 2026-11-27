@@ -110,7 +110,7 @@ def fit_start(data,model,index,deadline=None,heartbeat=None):
     # 61 versus 121 first, then 121 versus 242, etc.; refit at refined nodes.
     while True:
         def callback(_):
-            if deadline is not None and time.time()>deadline: raise TimeoutError('development wall deadline')
+            if deadline is not None and time.time()>deadline: raise TimeoutError('time limit exceeded')
             if heartbeat: heartbeat()
         opt=minimize(objective,x,args=(pats,model,nodes),jac=True,method='L-BFGS-B',
             callback=callback,options=dict(maxiter=3000,maxls=50,ftol=2e-15,gtol=1e-7,maxcor=20))
@@ -197,7 +197,7 @@ def adaptive_start(data,model,x,history,deadline=None,heartbeat=None):
     for k in [11,21,41]:
         nodes={'adaptive':k}; high={'adaptive':2*k-1}
         def callback(_):
-            if deadline is not None and time.time()>deadline: raise TimeoutError('development wall deadline')
+            if deadline is not None and time.time()>deadline: raise TimeoutError('time limit exceeded')
             if heartbeat: heartbeat()
         try:
             opt=minimize(objective,x,args=(pats,model,nodes),jac=True,method='L-BFGS-B',

@@ -1,6 +1,6 @@
 # Parameter conversion and planning
 
-Tested only on Windows 11 (Python 3.12, R 4.6.2)
+R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub Actions runners, R 4.6.2).
 
 Read the README first. These calculations describe total-score testing under
 equal latent means and unequal residual variances. They assume invariant
@@ -29,7 +29,7 @@ thresholds, with endpoints minus and plus infinity.
 `params_from_lavaan` preserves the fitted focal latent mean. In contrast,
 `risk_from_lavaan` evaluates residual-variance risk at alpha=0, with group sizes
 from the fitted model. These are different questions. WLSMV estimates and the
-Python package's full-information M1 estimates need not agree.
+Python package's full-information estimates from the built-in fitter need not agree.
 
 ## Plan a calibration boundary
 
@@ -83,7 +83,7 @@ matrices `totals$r` and `totals$f` (one repetition per row), p values, and
 rejection decisions for independent verification. An optional `heartbeat`
 function receives completed and total repeat counts.
 
-The web tool and Python also offer M1 estimation and delta intervals; R only
+The web tool and Python also offer estimation with the built-in fitter and delta intervals; R only
 extracts a constrained lavaan fit. No delta, bootstrap, or custom fitting
 procedure is provided. Approximation error, model misspecification, unvalidated
 designs, and plug-in uncertainty have the same limitations as in the README.

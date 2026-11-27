@@ -38,7 +38,7 @@ def main() -> int:
     n_starts = cfg["n_starts"] if args.n_starts is None else args.n_starts
     r_total = cfg["mc_replications"]
     r_run = r_total if args.replications is None else args.replications
-    mods = {"t07_core": core, "t07_cumulants": cumulants, "t07_corrected": corrected, "t07_calibration": calibration}
+    mods = {"core": core, "cumulants": cumulants, "corrected": corrected, "calibration": calibration}
     results = {}
     for scale in scales:
         data = bfi_data.load_bfi_scale(args.data_dir, scale)

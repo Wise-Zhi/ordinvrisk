@@ -9,10 +9,10 @@ theory.plugin_cov_mcse,Section 5 (Accuracy of estimated risk),0.0097467943448089
 equal_groups.completed,"Table 1 / Section 4 (Original approximation, equal groups)",100
 equal_groups.original.inside,"Section 4 (Original approximation, equal groups)",98
 equal_groups.original.max_diff,"Section 4 (Original approximation, equal groups)",0.015501863804025517
-full_design.completed,Abstract / Table 1 / Section 4 / Figure 3 caption,200
-full_design.corrected.inside,Abstract / Section 4 / Figure 3 caption,194
+full_design.completed,Abstract / Table 1 / Section 4 / Figure 4 caption,200
+full_design.corrected.inside,Abstract / Section 4 / Figure 4 caption,194
 full_design.corrected.max_diff,Abstract / Section 4 / Section 7.1,0.01438186219267118
-full_design.original.inside,Section 4 / Figure 3 caption,174
+full_design.original.inside,Section 4 / Figure 4 caption,174
 full_design.original.max_diff,Section 4 (Skewness-corrected approximation),0.0726138410862304
 full_design.small_unbalanced.count,Section 4 (Skewness-corrected approximation),25
 full_design.small_unbalanced.corrected.inside,Section 4 (Skewness-corrected approximation),23
@@ -230,8 +230,8 @@ sec6_2.lavaan.K,Section 6.2,0.05168687
 sec6_2.lavaan.corrected,Section 6.2,0.05168733
 sec6_3.bfi.D_tol,Section 6.3,0.0266496682334649
 fig1.expected_diff,Figure 1 caption,0.11549549337062603
-fig4.D_tol_300_1_010,Section 7.2,0.05335045949862729
-fig4.D_tol_count,Figure 4 caption,36
-fig4.nr_count,Figure 4 caption,9
-fig4.nr_min,Figure 4 caption,30
-fig4.nr_max,Figure 4 caption,3000
+fig3.D_tol_300_1_010,Section 7.2,0.05335045949862729
+fig3.D_tol_count,Figure 3 caption,36
+fig3.nr_count,Figure 3 caption,9
+fig3.nr_min,Figure 3 caption,30
+fig3.nr_max,Figure 3 caption,3000

@@ -1,18 +1,32 @@
 """Validation and public adapters; numerical formulas remain in _frozen."""
 from collections.abc import Mapping
+import math
 from threading import RLock
 import numpy as np
-from ._frozen import risk, core, cumulants_general, calibration, rate, generator
+from ._frozen import (
+    risk, core, cumulants, corrected, cumulants_general,
+    calibration, rate, generator, pooled as pooled_mod,
+)
 
 _lock = RLock()  # Frozen rate.PATHS stores the most recent tail diagnostics.
+_D_U_NOTE = 'D_u is not uniquely defined when focal latent variance psi != 1.'
 
 def validate_params(params):
     if not isinstance(params, Mapping):
         raise ValueError('Parameters must be a JSON object.')
     if params.get('link', 'probit') != 'probit':
         raise ValueError('Only the probit link is supported.')
-    if params.get('distribution', 'normal') != 'normal' or params.get('psi', 1.) != 1.:
-        raise ValueError('The latent distribution must be normal with variance one.')
+    if params.get('distribution', 'normal') != 'normal':
+        raise ValueError('The latent distribution must be normal.')
+    psi_raw = params.get('psi', 1.)
+    if isinstance(psi_raw, (bool, np.bool_)):
+        raise ValueError('psi must be a finite positive scalar.')
+    try:
+        psi = np.asarray(psi_raw, dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise ValueError('psi must be a finite positive scalar.') from exc
+    if psi.ndim != 0 or not np.isfinite(psi) or float(psi) <= 0.:
+        raise ValueError('psi must be a finite positive scalar.')
     try:
         lam=np.asarray(params['lambda'],dtype=float)
         tau=np.asarray(params['tau'],dtype=float)
@@ -36,7 +50,7 @@ def validate_params(params):
     if np.any(np.diff(tau,axis=1)<=0):
         raise ValueError('Thresholds must be strictly increasing within each item.')
     return {'lambda':lam.tolist(),'tau':tau.tolist(),'theta_r':tr.tolist(),
-            'theta_f':tf.tolist(),'alpha':float(alpha),'C':tau.shape[1]+1}
+            'theta_f':tf.tolist(),'alpha':float(alpha),'psi':float(psi),'C':tau.shape[1]+1}
 
 def sample_size(n, name):
     try:
@@ -53,34 +67,119 @@ def _arrays(p):
 def total_score_moments(params, group):
     """Exact quadrature mean, variance and third cumulant for scores 1..C.
 
-    group='r' or 'f'; focal moments use supplied alpha (unlike risk functions).
+    group='r' or 'f'; focal moments use supplied alpha (unlike risk functions)
+    and optional focal latent variance psi (default 1).
     """
     p=validate_params(params)
     if group not in ['r','f']:
         raise ValueError("group must be 'r' or 'f'")
     lam,tau,tr,tf=_arrays(p)
-    result=cumulants_general.group(core,lam,tau,tr if group=='r' else tf,0. if group=='r' else p['alpha'],'PN')
+    if group=='r' or p['psi']==1.:
+        result=cumulants_general.group(core,lam,tau,tr if group=='r' else tf,0. if group=='r' else p['alpha'],'PN')
+    else:
+        s=math.sqrt(p['psi'])
+        result=cumulants_general.group(core,lam*s,tau,tf,p['alpha']/s,'PN')
     return dict(mean=result['mean']+len(lam),variance=result['variance'],k3=result['k3'])
 
 def evaluate(params,n_r,n_f):
-    """Risk under alpha=0; supplied alpha is retained only by moment/fit APIs."""
+    """Risk under alpha=0; supplied alpha is retained only by moment/fit APIs.
+
+    Accepts optional focal latent variance params['psi'] > 0 (default 1).
+    When psi != 1, focal loadings are scaled by sqrt(psi), D_u is None, and
+    D_u_note explains that D_u has no unique definition.
+    """
     p=validate_params(params)
     nr=sample_size(n_r,'n_r'); nf=sample_size(n_f,'n_f')
+    if p['psi']==1.:
+        with _lock:
+            raw=risk.evaluate_arrays(*_arrays(p),nr,nf,0.)
+        return {k:raw[k] for k in ['D_s','D_u','K','original','corrected','D_tol']}
+    lam,tau,tr,tf=_arrays(p)
+    lam_f=lam*math.sqrt(p['psi'])
     with _lock:
-        raw=risk.evaluate_arrays(*_arrays(p),nr,nf,0.)
-    return {k:raw[k] for k in ['D_s','D_u','K','original','corrected','D_tol']}
+        try:
+            mr,vr,_,_=core.group_moments(lam,tau,tr,0.)
+            mf,vf,_,_=core.group_moments(lam_f,tau,tf,0.)
+            kr=cumulants.group(core,lam,tau,tr,0.,order=3)['k3']
+            kf=cumulants.group(core,lam_f,tau,tf,0.,order=3)['k3']
+            orig=core.rates_from_moments(mr,vr,mf,vf,nr,nf)
+            corr=corrected.tails(core,mr,vr,kr,mf,vf,kf,nr,nf)
+            ds=(mf-mr)/math.sqrt((vr+vf)/2.)
+            k_val=calibration.K(rate,ds,nr,nf)
+            d_tol=calibration.D_tol(rate,nr,nf,.10)
+        finally:
+            core._rate.PATHS.clear()
+    return {
+        'D_s':ds,
+        'D_u':None,
+        'D_u_note':_D_U_NOTE,
+        'K':k_val,
+        'original':orig['rates']['Welch'],
+        'corrected':corr['rate'],
+        'D_tol':d_tol,
+    }
 
 def rejection_rate(params,n_r,n_f,method='corrected'):
     if method not in ['original','corrected']:
         raise ValueError('method must be original or corrected')
     return evaluate(params,n_r,n_f)[method]
 
+def pooled_risk(params,n_r,n_f):
+    """Approximate two-sided .05 pooled-variance t rejection rate.
+
+    Returns a dictionary with keys:
+      - original: equal-variance noncentral-t approximation;
+      - rescaled: variance-rescaled Satterthwaite normal approximation
+        (recommended);
+      - edgeworth: rescaled approximation plus Q_1 and Q_2 Edgeworth terms
+        (for reference only);
+      - h: variance scale factor sqrt(v_p / v);
+      - df_effective: Satterthwaite effective degrees of freedom.
+
+    Accepts optional focal latent variance params['psi'] > 0 (default 1).
+    """
+    p=validate_params(params)
+    nr=sample_size(n_r,'n_r'); nf=sample_size(n_f,'n_f')
+    lam,tau,tr,tf=_arrays(p)
+    alpha=p['alpha']
+    if p['psi']==1.:
+        lam_f=lam
+        alpha_f=alpha
+    else:
+        s=math.sqrt(p['psi'])
+        lam_f=lam*s
+        alpha_f=alpha/s
+    with _lock:
+        try:
+            mr,vr,_,_=core.group_moments(lam,tau,tr,0.)
+            mf,vf,_,_=core.group_moments(lam_f,tau,tf,alpha_f)
+            r_m4=pooled_mod.std_cumulants_group(core,lam,tau,tr,0.,vr)
+            f_m4=pooled_mod.std_cumulants_group(core,lam_f,tau,tf,alpha_f,vf)
+            ev=pooled_mod.evaluate_from_cumulants(
+                core,mr,vr,r_m4['k3'],r_m4['k4'],
+                mf,vf,f_m4['k3'],f_m4['k4'],nr,nf,candidate='ii')
+            return {
+                'original':float(ev['original_rate']),
+                'rescaled':float(ev['normal_rate']),
+                'edgeworth':float(ev['rate']),
+                'h':float(ev['k']),
+                'df_effective':float(ev['df_eff']),
+            }
+        finally:
+            core._rate.PATHS.clear()
+
 def dmacs_scale(params):
     p=validate_params(params)
-    adapter=risk.ArrayCore(*_arrays(p))
-    with _lock:
-        raw=risk.science.dmacs(adapter,dict(alpha=0.,nr=30,ratio=1.))
-    return dict(D_s=raw['signed_integral'],D_u=raw['unsigned'])
+    if p['psi']==1.:
+        adapter=risk.ArrayCore(*_arrays(p))
+        with _lock:
+            raw=risk.science.dmacs(adapter,dict(alpha=0.,nr=30,ratio=1.))
+        return dict(D_s=raw['signed_integral'],D_u=raw['unsigned'])
+    lam,tau,tr,tf=_arrays(p)
+    lam_f=lam*math.sqrt(p['psi'])
+    mr,vr,_,_=core.group_moments(lam,tau,tr,0.)
+    mf,vf,_,_=core.group_moments(lam_f,tau,tf,0.)
+    return dict(D_s=(mf-mr)/math.sqrt((vr+vf)/2.),D_u=None,D_u_note=_D_U_NOTE)
 
 def calibration_K(D_s,n_r,n_f):
     nr=sample_size(n_r,'n_r'); nf=sample_size(n_f,'n_f')
@@ -101,6 +200,7 @@ def mc_check(params,n_r,n_f,R,seed,*,heartbeat=None):
 
     Integer/SeedSequence: spawn R independent repeats. A sequence of exactly
     R SeedSequences can reproduce a frozen subtree or a shard of it.
+    Accepts optional focal latent variance params['psi'] > 0 (default 1).
     """
     p=validate_params(params); nr=sample_size(n_r,'n_r'); nf=sample_size(n_f,'n_f')
     if isinstance(R,bool) or not isinstance(R,(int,np.integer)) or R<1:
@@ -115,7 +215,7 @@ def mc_check(params,n_r,n_f,R,seed,*,heartbeat=None):
     # Residual-unit normalization expresses arbitrary theta_r through frozen draw.
     lam,tau,tr,tf=_arrays(p)
     normalized={'lambda':lam/np.sqrt(tr),'tau':tau/np.sqrt(tr)[:,None],
-                'theta_f':tf/tr,'alpha':0.,'psi':1.}
+                'theta_f':tf/tr,'alpha':0.,'psi':p['psi']}
     rejected=0
     for start in range(0,R,50):
         block=seeds[start:start+50]

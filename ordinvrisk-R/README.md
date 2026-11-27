@@ -19,7 +19,7 @@ provide delta intervals.
 
 The calculations accept these inputs.
 
-Tested only on Windows 11 (Python 3.12, R 4.6.2)
+R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub Actions runners, R 4.6.2).
 
 ## Install a local source archive
 
@@ -32,7 +32,7 @@ PowerShell
 [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; R.exe CMD INSTALL ordinvrisk_0.1.0.tar.gz
 ```
 
-bash (untested)
+bash (macOS / Linux; tested on windows-latest, macos-latest, and ubuntu-latest in `.github/workflows/cross-platform.yml`)
 
 ```bash
 R CMD build ordinvrisk-R
@@ -98,6 +98,40 @@ The MC result gives the number of rejections (`rejected`), number of repeats
 error of that fraction. R uses Mersenne-Twister with inversion normal draws;
 its draws are reproducible with an R seed but are different from Python draws.
 
+## Pooled-variance t risk and focal latent variance (`psi`)
+
+`pooled_risk(params, n_r, n_f)` approximates the two-sided .05 rejection rate
+of a pooled-variance two-sample *t* test. It returns five elements:
+
+- `original`: equal-variance noncentral-*t* approximation.
+- `rescaled`: variance-rescaled Satterthwaite normal approximation (**recommended**).
+- `edgeworth`: `rescaled` plus first- and second-order non-normal cumulant terms (for reference only).
+- `h`: variance scale factor `sqrt(v_p / v)`.
+- `df_effective`: Satterthwaite effective degrees of freedom.
+
+`evaluate`, `total_score_moments`, `mc_check`, and `pooled_risk` also accept an
+optional positive finite `params$psi` for the focal-group latent variance
+(default `1`, while the reference latent variance remains `1`). When
+`psi != 1`, focal loadings are scaled by `sqrt(psi)`, `D_u` is returned as
+`NA_real_`, and `D_u_note` states that `D_u` has no unique definition under
+unequal latent variances.
+
+The companion web application computes Welch risk with `psi = 1` only.
+
+```r
+library(ordinvrisk)
+params_psi <- list(
+  lambda = rep(.7, 10),
+  tau = matrix(rep(c(-1.6, -.8, 0, .9), each = 10), 10, 4),
+  theta_r = rep(1, 10),
+  theta_f = c(rep(1.6, 3), rep(1, 7)),
+  alpha = 0,
+  psi = 1.2
+)
+pooled_risk(params_psi, n_r = 250, n_f = 180)  # use $rescaled as the recommended value
+evaluate(params_psi, n_r = 250, n_f = 180)     # D_u is NA_real_ with D_u_note when psi != 1
+```
+
 ## Quick start B: from a constrained lavaan fit (any number of items and response options)
 
 The example uses five items with four options; any number of items works, provided every item has the same number of options and the model is identified.
@@ -153,7 +187,7 @@ The focal latent mean is returned as `alpha`; risk still uses zero.
 The sealed calculation grid covered C in {2,3,5,7}, J in {5,10,20}, constant
 loadings .6 or arithmetic .4–.8, reference residual variance .64 or 1, selected
 variance ratios .25–4, threshold shifts 0, .5, 1, -1, reference n in
-{30,100,300,1000}, and group-size ratios .5 or 1. The Python bfi M1 work separately
+{30,100,300,1000}, and group-size ratios .5 or 1. The Python built-in fitter separately
 covered 5 items and 6 categories. Arbitrary arrays are supported for calculation
 but are not thereby validated. Small unequal groups merit the corrected
 approximation and a design-specific MC check.
@@ -165,11 +199,11 @@ or unequal loadings/thresholds fall outside the model. The calculations neither
 diagnose nor correct misspecification. Plug-in estimates ignore parameter
 uncertainty and numerical agreement alone does not validate a model.
 
-The Python package also has a specific M1 fitting workflow and delta intervals.
+The Python package also has a built-in fitter (fit_m1, five items with six options) and delta intervals.
 Those intervals concern parameter-estimation uncertainty of an approximation,
 excluding approximation error and model misspecification. Neither that fitter
-nor those intervals nor the unstable bootstrap procedure is included here.
-lavaan WLSMV fitting is a different estimator from the Python M1 estimator.
+nor those intervals nor the parametric bootstrap reported in the manuscript is included here.
+lavaan WLSMV fitting is a different estimator from the Python built-in fitter (marginal maximum likelihood).
 
 ## Common errors
 
@@ -188,4 +222,4 @@ package for parameter conversion and planning examples.
 
 ## License
 
-MIT (code); CC BY 4.0 (documentation and screenshots); see LICENSE.md
+MIT (code); CC BY 4.0 (documentation); see LICENSE

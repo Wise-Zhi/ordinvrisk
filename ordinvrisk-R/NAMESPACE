@@ -1,6 +1,7 @@
 export(validate_params)
 export(total_score_moments)
 export(evaluate)
+export(pooled_risk)
 export(rejection_rate)
 export(dmacs_scale)
 export(calibration_K)

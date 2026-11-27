@@ -64,7 +64,7 @@ def prepare_data(data,items,group,*,reference=None,reverse=(),keying=None,catego
 def _fit_all(data,*,workers=None,work_dir=None,heartbeat=None,deadline=None):
     """Independent hidden subprocesses; no multiprocessing queues or pipes."""
     workers=min(10,os.cpu_count() or 1) if workers is None else max(1,int(workers))
-    base=Path(work_dir or os.environ.get('ORDINVRISK_WORKDIR',Path(__file__).resolve().parents[1]/'.work'))
+    base=Path(work_dir or os.environ.get('ORDINVRISK_WORKDIR') or os.path.join(tempfile.gettempdir(),'ordinvrisk_work'))
     base.mkdir(parents=True,exist_ok=True)
     folder=Path(tempfile.mkdtemp(prefix='fit-',dir=base))
     payload=dict(data=[g.tolist() for g in data],deadline=deadline)

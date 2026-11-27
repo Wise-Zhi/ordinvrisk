@@ -98,10 +98,10 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
     fd_corr_in = (fd["corrected_welch"] >= fd_lo) & (fd["corrected_welch"] <= fd_hi)
     fd_small = (fd["nr"] == 30) & (np.isclose(fd["ratio"], 0.5))
 
-    add("full_design.completed", "Abstract / Table 1 / Section 4 / Figure 3 caption", len(fd))
-    add("full_design.corrected.inside", "Abstract / Section 4 / Figure 3 caption", int(fd_corr_in.sum()))
+    add("full_design.completed", "Abstract / Table 1 / Section 4 / Figure 4 caption", len(fd))
+    add("full_design.corrected.inside", "Abstract / Section 4 / Figure 4 caption", int(fd_corr_in.sum()))
     add("full_design.corrected.max_diff", "Abstract / Section 4 / Section 7.1", float(np.max(np.abs(fd["corrected_welch"] - fd_rate))))
-    add("full_design.original.inside", "Section 4 / Figure 3 caption", int(fd_orig_in.sum()))
+    add("full_design.original.inside", "Section 4 / Figure 4 caption", int(fd_orig_in.sum()))
     add("full_design.original.max_diff", "Section 4 (Skewness-corrected approximation)", float(np.max(np.abs(fd["original_welch"] - fd_rate))))
     add("full_design.small_unbalanced.count", "Section 4 (Skewness-corrected approximation)", int(fd_small.sum()))
     add("full_design.small_unbalanced.corrected.inside", "Section 4 (Skewness-corrected approximation)", int((fd_corr_in & fd_small).sum()))
@@ -122,10 +122,10 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
         add(f"full_design.{name}.res_mse_pp2", "Section 4 (Error distribution)", res_mse)
         add(f"full_design.{name}.res_rmse_pp", "Section 4 (Error distribution)", res_rmse)
 
-    # Figure 3 data (matches full-design grid)
-    fig3_rows = []
+    # Figure 4 data (matches full-design grid)
+    fig4_rows = []
     for i, r in fd.iterrows():
-        fig3_rows.append({
+        fig4_rows.append({
             "ordinal": int(r["ordinal"]),
             "full_grid_id": int(r["full_grid_id"]),
             "original": float(r["original_welch"]),
@@ -190,7 +190,7 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
     pl_sel_in = (pl["selected_pooled"] >= pl_lo) & (pl["selected_pooled"] <= pl_hi)
     pl_orig_in = (pl["original_pooled"] >= pl_lo) & (pl["original_pooled"] <= pl_hi)
     pl_norm_in = (pl["normal_satt_pooled"] >= pl_lo) & (pl["normal_satt_pooled"] <= pl_hi)
-    pl_r05 = np.isclose(pl["ratio"], 0.5)
+    pl_half = np.isclose(pl["ratio"], 0.5)
 
     add("pooled.completed", "Abstract / Table 1 / Section 4 / Section 7.1", len(pl))
     add("pooled.selected.inside", "Abstract / Section 4 / Section 7.1", int(pl_sel_in.sum()))
@@ -199,9 +199,9 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
     add("pooled.original.max_diff", "Section 4 (Pooled-variance t test)", float(np.max(np.abs(pl["original_pooled"] - pl_rate))))
     add("pooled.normal_satt.inside", "Section 4 (Pooled-variance t test)", int(pl_norm_in.sum()))
     add("pooled.normal_satt.max_diff", "Section 4 (Pooled-variance t test)", float(np.max(np.abs(pl["normal_satt_pooled"] - pl_rate))))
-    add("pooled.ratio05.count", "Section 4 (Pooled-variance t test)", int(pl_r05.sum()))
-    add("pooled.ratio05.selected.inside", "Section 4 (Pooled-variance t test)", int((pl_sel_in & pl_r05).sum()))
-    add("pooled.ratio05.original.inside", "Section 4 (Pooled-variance t test)", int((pl_orig_in & pl_r05).sum()))
+    add("pooled.ratio05.count", "Section 4 (Pooled-variance t test)", int(pl_half.sum()))
+    add("pooled.ratio05.selected.inside", "Section 4 (Pooled-variance t test)", int((pl_sel_in & pl_half).sum()))
+    add("pooled.ratio05.original.inside", "Section 4 (Pooled-variance t test)", int((pl_orig_in & pl_half).sum()))
 
     # --- 6. Parameter recovery (76 configurations, 7,600 replications) ---
     sh = pd.read_csv(RESULTS_DIR / "recovery/shape_summary.csv")
@@ -475,28 +475,28 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
     ]
     add("fig1.expected_diff", "Figure 1 caption", ey_f - ey_r)
 
-    # --- 17. Figure 4 (D_tol solved from K = e) ---
+    # --- 17. Figure 3 (D_tol solved from K = e) ---
     nr_grid = [30, 50, 100, 200, 300, 500, 1000, 2000, 3000]
     ratios = [1, 0.5]
     e_levels = [0.1, 0.2]
-    fig4_rows = []
+    fig3_rows = []
     for nr_v in nr_grid:
         for ratio_v in ratios:
             nf_v = int(round(nr_v * ratio_v))
             for e_v in e_levels:
                 dt = solve_d_tol(nr_v, nf_v, e_v)
-                fig4_rows.append({
+                fig3_rows.append({
                     "nr": nr_v,
                     "nf": nf_v,
                     "nf_over_nr": ratio_v,
                     "e_probability": e_v,
                     "D_tol": dt,
                 })
-    add("fig4.D_tol_300_1_010", "Section 7.2", next(r["D_tol"] for r in fig4_rows if r["nr"] == 300 and r["nf_over_nr"] == 1 and abs(r["e_probability"] - 0.1) < 1e-12))
-    add("fig4.D_tol_count", "Figure 4 caption", len(fig4_rows))
-    add("fig4.nr_count", "Figure 4 caption", len(nr_grid))
-    add("fig4.nr_min", "Figure 4 caption", min(nr_grid))
-    add("fig4.nr_max", "Figure 4 caption", max(nr_grid))
+    add("fig3.D_tol_300_1_010", "Section 7.2", next(r["D_tol"] for r in fig3_rows if r["nr"] == 300 and r["nf_over_nr"] == 1 and abs(r["e_probability"] - 0.1) < 1e-12))
+    add("fig3.D_tol_count", "Figure 3 caption", len(fig3_rows))
+    add("fig3.nr_count", "Figure 3 caption", len(nr_grid))
+    add("fig3.nr_min", "Figure 3 caption", min(nr_grid))
+    add("fig3.nr_max", "Figure 3 caption", max(nr_grid))
 
     # --- 18. Figure C1 (closed-form binary-item worst threshold) ---
     appc_df = pd.read_csv(RESULTS_DIR / "appendix_c/binary_worst_threshold_params.csv")
@@ -513,9 +513,9 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
         # Match exact integer-divided grid -4.000 to 4.000
         if abs(float(r["tau_min"]) + 4.0) < 1e-12 and abs(float(r["tau_max"]) - 4.0) < 1e-12 and abs(float(r["tau_step"]) - 0.001) < 1e-12:
             grid = np.arange(-4000, 4001, dtype=float) / 1000.0
-        curve = ndtr(grid / sf) - ndtr(grid / sr)
+        curve = ndtr(grid / sr) - ndtr(grid / sf)
         star = sf * sr * math.sqrt(2.0 * math.log(sr / sf) / (sr * sr - sf * sf))
-        val_star = float(ndtr(star / sf) - ndtr(star / sr))
+        val_star = float(ndtr(star / sr) - ndtr(star / sf))
         for tau_v, d_v in zip(grid, curve):
             figc1_rows.append({
                 "theta_f_over_theta_r": ratio_c,
@@ -545,6 +545,7 @@ def plot_figures(fig_data: dict[str, list[dict]]) -> None:
         "axes.spines.right": False,
         "pdf.fonttype": 42,
     })
+    plt.rcParams["mathtext.default"] = "regular"
 
     # Figure 1
     f1 = fig_data["Figure_1"]
@@ -570,15 +571,15 @@ def plot_figures(fig_data: dict[str, list[dict]]) -> None:
     fig.savefig(FIG_DIR / "Figure_1.pdf")
     plt.close(fig)
 
-    # Figure 3
-    f3 = fig_data["Figure_3"]
+    # Figure 4
+    f4 = fig_data["Figure_4"]
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.2), sharex=True, sharey=True, layout="constrained")
-    maximum = max(max(r["original"], r["corrected"], r["hi99"]) for r in f3) * 1.04
+    maximum = max(max(r["original"], r["corrected"], r["hi99"]) for r in f4) * 1.04
     for ax, key, title in zip(axes, ("original", "corrected"), ("(a) Original approximation", "(b) Corrected approximation")):
         ax.plot([0, maximum], [0, maximum], "--", color=".55", lw=0.8, label="$y=x$")
         for small in (False, True):
             for inside in (True, False):
-                sub = [r for r in f3 if r["small_unbalanced"] == small and r["inside_" + key] == inside]
+                sub = [r for r in f4 if r["small_unbalanced"] == small and r["inside_" + key] == inside]
                 if not sub:
                     continue
                 xv = [r[key] for r in sub]
@@ -598,22 +599,22 @@ def plot_figures(fig_data: dict[str, list[dict]]) -> None:
         ax.grid(alpha=0.15)
     axes[0].set_ylabel("MC rejection probability (99% Wilson CI)")
     axes[1].legend(loc="lower right", fontsize=6.5, framealpha=0.95)
-    fig.savefig(FIG_DIR / "Figure_3.pdf")
+    fig.savefig(FIG_DIR / "Figure_4.pdf")
     plt.close(fig)
 
-    # Figure 4
-    f4 = fig_data["Figure_4"]
+    # Figure 3
+    f3 = fig_data["Figure_3"]
     fig, ax = plt.subplots(figsize=(7.6, 4.8), layout="constrained")
     for e_v, color in ((0.1, "0.05"), (0.2, "0.5")):
         for ratio_v, ls, mk in ((1, "-", "o"), (0.5, "--", "s")):
-            sub = sorted((r for r in f4 if abs(r["e_probability"] - e_v) < 1e-12 and abs(r["nf_over_nr"] - ratio_v) < 1e-12), key=lambda r: r["nr"])
+            sub = sorted((r for r in f3 if abs(r["e_probability"] - e_v) < 1e-12 and abs(r["nf_over_nr"] - ratio_v) < 1e-12), key=lambda r: r["nr"])
             ax.plot([r["nr"] for r in sub], [r["D_tol"] for r in sub], ls, marker=mk, ms=4, color=color, label=rf"$e={e_v:.2f},\ n_f/n_r={ratio_v:g}$")
     for y in (0.20, 0.40):
         ax.axhline(y, color=".7", ls=":", lw=1.0)
     ax.set_xscale("log")
     ax.set(xlabel=r"$n_r$ (respondents; logarithmic scale)", ylabel=r"$D_{\mathrm{tol}}$ (signed scale-level $D_s$ magnitude)", ylim=(0, 0.43))
     ax.legend(frameon=False)
-    fig.savefig(FIG_DIR / "Figure_4.pdf")
+    fig.savefig(FIG_DIR / "Figure_3.pdf")
     plt.close(fig)
 
     # Figure 5
@@ -641,7 +642,7 @@ def plot_figures(fig_data: dict[str, list[dict]]) -> None:
         ax.plot([r["tau"] for r in sub], [r["Delta_probability"] for r in sub], ls, color=color, lw=1.8, label=rf"$\theta_f/\theta_r={ratio_v:g}$")
         star = sub[0]["tau_star_positive"]
         sr, sf = math.sqrt(2.0), math.sqrt(1.0 + ratio_v)
-        val = float(ndtr(star / sf) - ndtr(star / sr))
+        val = float(ndtr(star / sr) - ndtr(star / sf))
         ax.scatter([-star, star], [-val, val], marker="o", facecolors="white", edgecolors=color, s=32, zorder=4)
     ax.axhline(0, color=".65", lw=0.6)
     ax.axvline(0, color=".65", lw=0.6)

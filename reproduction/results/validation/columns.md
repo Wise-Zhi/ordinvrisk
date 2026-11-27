@@ -1,5 +1,7 @@
 # Column Definitions: `validation/`
 
+> Note: Column `d` is the unique-variance ratio r_θ (= θ_jf / θ_jr) in the manuscript, and column `theta` is θ_r.
+
 ## `equal_groups_conditions.csv`
 
 - **Row unit**: One sealed validation condition from the equal-group grid (n_f = n_r >= 100; 100 conditions).
@@ -15,14 +17,14 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (reference mean is 0). |
 | `original_welch` | `float` | Original noncentral-t approximation to two-sided Welch rejection probability. |
 | `corrected_welch` | `float` | Skewness-corrected approximation to two-sided Welch rejection probability. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `full_design_conditions.csv`
@@ -40,14 +42,14 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (reference mean is 0). |
 | `original_welch` | `float` | Original noncentral-t approximation to two-sided Welch rejection probability. |
 | `corrected_welch` | `float` | Skewness-corrected approximation to two-sided Welch rejection probability. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `calibration_conditions.csv`
@@ -65,7 +67,7 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (0 for all calibration conditions). |
@@ -74,8 +76,8 @@
 | `K` | `float` | Screening calibration formula value. |
 | `original_welch` | `float` | Original noncentral-t approximation to two-sided Welch rejection probability. |
 | `corrected_welch` | `float` | Skewness-corrected approximation to two-sided Welch rejection probability. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `design_space_meta.csv`
@@ -104,15 +106,15 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (reference mean is 0). |
 | `original_pooled` | `float` | Original equal-variance noncentral-t approximation for pooled-variance t test. |
 | `normal_satt_pooled` | `float` | Rescaled normal-theory Satterthwaite approximation without Edgeworth terms. |
-| `selected_pooled` | `float` | Selected pooled-variance approximation (normal part plus C_1 and C_2 Edgeworth terms). |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `selected_pooled` | `float` | Selected pooled-variance approximation (normal part plus Q_1 and Q_2 Edgeworth terms). |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `development_conditions.csv`
@@ -129,14 +131,14 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (reference mean is 0). |
 | `original_welch` | `float` | Original noncentral-t approximation to two-sided Welch rejection probability. |
 | `corrected_welch` | `float` | Skewness-corrected approximation to two-sided Welch rejection probability. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `error_distribution_calibration.csv`
@@ -154,15 +156,15 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (0 for all calibration conditions). |
 | `K` | `float` | Screening calibration formula value. |
 | `original_welch` | `float` | Original noncentral-t approximation to two-sided Welch rejection probability. |
 | `corrected_welch` | `float` | Skewness-corrected approximation to two-sided Welch rejection probability. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `robustness_link_latent.csv`
@@ -182,7 +184,7 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (reference mean is 0). |
@@ -190,8 +192,8 @@
 | `true_model_corrected` | `float` | Skewness-corrected approximation using cumulants from the true generating model. |
 | `misspecified_original` | `float` | Original approximation using cumulants from a misspecified probit-normal model. |
 | `misspecified_corrected` | `float` | Skewness-corrected approximation using cumulants from a misspecified probit-normal model. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |
 
 ## `robustness_local_dependence.csv`
@@ -210,7 +212,7 @@
 | `d` | `float` | Focal-to-reference unique-variance ratio for noninvariant items. |
 | `theta` | `float` | Reference-group unique variance. |
 | `mode` | `str` | Loading pattern ('constant' or 'arithmetic'). |
-| `shift` | `float` | Threshold shift in latent SD units. |
+| `shift` | `float` | Threshold shift in reference latent-response SD, √(λ_j² + θ_r), units. |
 | `nr` | `int` | Reference-group sample size. |
 | `ratio` | `float` | Group-size ratio n_f / n_r. |
 | `alpha` | `float` | Focal-group latent mean (0 for all local-dependence conditions). |
@@ -220,6 +222,6 @@
 | `ignore_dep_corrected` | `float` | Skewness-corrected approximation ignoring local dependence. |
 | `variance_r_true` | `float` | Exact sum-score variance in the reference group under the true model at this rho. |
 | `variance_f_true` | `float` | Exact sum-score variance in the focal group under the true model at this rho. |
-| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at alpha = .05. |
-| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at alpha = .05. |
+| `mc_welch_rejected` | `int` | Number of Monte Carlo replications rejecting the Welch t test at nominal level .05. |
+| `mc_pooled_rejected` | `int` | Number of Monte Carlo replications rejecting the pooled-variance t test at nominal level .05. |
 | `mc_R` | `int` | Total number of Monte Carlo replications. |

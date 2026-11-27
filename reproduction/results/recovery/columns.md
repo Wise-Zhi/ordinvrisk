@@ -7,7 +7,7 @@
 
 | Column | Type | Description |
 |---|---|---|
-| `shape` | `int` | Configuration identifier (0..75). |
+| `shape` | `int` | Configuration identifier: 0–71, 73, 79, 85, 91 (76 configurations; the original numbering of the 96 planned configurations; see `simulation/code/configs/grids/recovery_shapes.json`). |
 | `J` | `int` | Number of items. |
 | `C` | `int` | Number of response categories. |
 | `nr` | `int` | Reference-group sample size. |
@@ -41,7 +41,7 @@
 
 | Column | Type | Description |
 |---|---|---|
-| `shape` | `int` | Configuration identifier (0..75). |
+| `shape` | `int` | Configuration identifier: 0–71, 73, 79, 85, 91 (76 configurations; the original numbering of the 96 planned configurations; see `simulation/code/configs/grids/recovery_shapes.json`). |
 | `replication` | `int` | Zero-based replication index within configuration (0..99). |
 | `J` | `int` | Number of items. |
 | `C` | `int` | Number of response categories. |

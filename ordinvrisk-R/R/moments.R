@@ -1,11 +1,15 @@
-# Port of tool/ordinvrisk/api.py and _frozen/cumulants_general.py (PN only).
+# R implementation matching ordinvrisk Python cumulants (probit-normal).
 validate_params <- function(params) {
   if (!is.list(params)) stop("Parameters must be a list.")
   if (!is.null(params$link) && !identical(params$link, "probit"))
     stop("Only the probit link is supported.")
-  if ((!is.null(params$distribution) && params$distribution != "normal") ||
-      (!is.null(params$psi) && params$psi != 1))
-    stop("Only a normal latent distribution with variance one is supported.")
+  if (!is.null(params$distribution) && params$distribution != "normal")
+    stop("Only a normal latent distribution is supported.")
+  psi <- params$psi
+  if (is.null(psi)) psi <- 1
+  if (!is.numeric(psi) || length(psi) != 1 || !is.null(dim(psi)) ||
+      !is.finite(psi) || psi <= 0)
+    stop("psi must be a finite positive scalar.")
   lam <- params$lambda
   tau <- params$tau
   tr <- params$theta_r
@@ -31,7 +35,7 @@ validate_params <- function(params) {
       tau[, -ncol(tau), drop = FALSE] <= 0))
     stop("Thresholds for each item must be strictly increasing.")
   list(lambda = lam, tau = tau, theta_r = tr, theta_f = tf,
-       alpha = as.numeric(alpha), C = ncol(tau) + 1L)
+       alpha = as.numeric(alpha), psi = as.numeric(psi), C = ncol(tau) + 1L)
 }
 
 # Non-overlapping partials with the final half-even correction used by math.fsum.
@@ -117,11 +121,18 @@ total_score_moments <- function(params, group) {
   if (length(group) != 1 || !group %in% c("r", "f"))
     stop("group must be 'r' or 'f'.")
   theta <- if (group == "r") p$theta_r else p$theta_f
-  alpha <- if (group == "r") 0 else p$alpha
+  if (group == "r" || p$psi == 1) {
+    lam <- p$lambda
+    alpha <- if (group == "r") 0 else p$alpha
+  } else {
+    s <- sqrt(p$psi)
+    lam <- p$lambda * s
+    alpha <- p$alpha / s
+  }
   previous <- NULL
   for (nodes in c(32L, 64L, 128L, 256L, 512L, 1024L, 2048L, 4096L)) {
     q <- .quadrature(nodes)
-    conditional <- .conditional_raw(p$lambda, p$tau, theta, alpha, q$x + alpha)
+    conditional <- .conditional_raw(lam, p$tau, theta, alpha, q$x + alpha)
     raw <- vapply(seq_len(3), function(k)
       .fsum(q$w * conditional$raw[, k]), numeric(1))
     m1 <- raw[1]; m2 <- raw[2]; m3 <- raw[3]

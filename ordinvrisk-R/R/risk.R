@@ -100,18 +100,37 @@ tolerable_D <- function(n_r, n_f, e) {
   stop("cumulant doubling did not reach absolute 1e-10.")
 }
 
+.D_U_NOTE <- "D_u is not uniquely defined when focal latent variance psi != 1."
+
 dmacs_scale <- function(params) {
   p <- validate_params(params)
-  .dmacs(p, .baseline_moments(p, p$theta_r), .baseline_moments(p, p$theta_f))
+  if (p$psi == 1)
+    return(.dmacs(p, .baseline_moments(p, p$theta_r), .baseline_moments(p, p$theta_f)))
+  p_f <- p
+  p_f$lambda <- p$lambda * sqrt(p$psi)
+  r <- .baseline_moments(p, p$theta_r)
+  f <- .baseline_moments(p_f, p$theta_f)
+  list(D_s = (f$mean - r$mean) / sqrt((r$variance + f$variance) / 2),
+       D_u = NA_real_, D_u_note = .D_U_NOTE)
 }
 
 evaluate <- function(params, n_r, n_f) {
   p <- validate_params(params)
   nr <- .sample_size(n_r, "n_r"); nf <- .sample_size(n_f, "n_f")
   p$alpha <- 0
-  r <- .baseline_moments(p, p$theta_r)
-  f <- .baseline_moments(p, p$theta_f)
-  d <- .dmacs(p, r, f)
+  if (p$psi == 1) {
+    r <- .baseline_moments(p, p$theta_r)
+    f <- .baseline_moments(p, p$theta_f)
+    d <- .dmacs(p, r, f)
+    p_f <- p
+  } else {
+    p_f <- p
+    p_f$lambda <- p$lambda * sqrt(p$psi)
+    r <- .baseline_moments(p, p$theta_r)
+    f <- .baseline_moments(p_f, p$theta_f)
+    d <- list(D_s = (f$mean - r$mean) / sqrt((r$variance + f$variance) / 2),
+              D_u = NA_real_)
+  }
   se2 <- r$variance / nr + f$variance / nf
   if (se2 == 0) {
     original <- corrected <- as.numeric(f$mean != r$mean)
@@ -123,7 +142,7 @@ evaluate <- function(params, n_r, n_f) {
     lower <- .tail_rate(critical, df, -nc)
     original <- upper + lower
     kr <- .risk_k3(p, p$theta_r)
-    kf <- .risk_k3(p, p$theta_f)
+    kf <- .risk_k3(p_f, p$theta_f)
     a <- (kf / nf^2 - kr / nr^2) / se2^1.5
     correction <- function(x) {
       z <- x - nc
@@ -135,7 +154,12 @@ evaluate <- function(params, n_r, n_f) {
     if (any(!is.finite(c(corrected, upper, lower, a))))
       stop("Nonfinite corrected probability.")
   }
-  list(D_s = d$D_s, D_u = d$D_u, K = calibration_K(d$D_s, nr, nf),
+  if (p$psi == 1) {
+    return(list(D_s = d$D_s, D_u = d$D_u, K = calibration_K(d$D_s, nr, nf),
+                original = original, corrected = corrected, D_tol = tolerable_D(nr, nf, .10)))
+  }
+  list(D_s = d$D_s, D_u = NA_real_, D_u_note = .D_U_NOTE,
+       K = calibration_K(d$D_s, nr, nf),
        original = original, corrected = corrected, D_tol = tolerable_D(nr, nf, .10))
 }
 

@@ -17,7 +17,7 @@ def params():
     ('theta_f',[1,2],'count'), ('lambda',[float('nan')]*5,'finite'),
     ('tau',[[float('inf')]]*5,'finite'), ('alpha',float('inf'),'finite'),
     ('link','logit','probit'), ('distribution','skew','normal'),
-    ('psi',2,'normal'), ('C',3,'count'),
+    ('psi',0,'psi'), ('psi',-1,'psi'), ('psi',float('nan'),'psi'), ('psi',float('inf'),'psi'), ('C',3,'count'),
 ])
 def test_invalid_parameters(params, field, value, message):
     p=copy.deepcopy(params); p[field]=value

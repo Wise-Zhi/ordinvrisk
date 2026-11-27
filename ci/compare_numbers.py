@@ -235,7 +235,7 @@ def main() -> int:
         f"extra={len(extra_ids)} inconsistent={len(inconsistent_ids)} "
         f"max_abs={max_abs:.3e} max_rel={max_rel:.3e}"
     )
-    return 0
+    return 0 if overall_ok else 1
 
 
 if __name__ == "__main__":

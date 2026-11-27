@@ -26,7 +26,7 @@ Tested with:
 - `pandas` 3.0.1
 - `matplotlib` 3.11.2
 
-Platform note: This package has been tested only on Windows 11. It uses only cross-platform Python standard library calls and the packages listed above, with relative paths.
+Platform note: The exact replay was run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12) and reproduced all 236 reported numbers within 1e-9 on each platform. The script uses only cross-platform Python standard library calls and the packages listed above, with relative paths.
 
 ## How to Run
 
@@ -49,8 +49,8 @@ python3 reproduce/reproduce_paper.py
 Running the script creates `output/` inside the package directory:
 - `output/numbers.csv`: Full-precision recomputed values for all manuscript results, indexed by identifier and manuscript location.
 - `output/figures/Figure_1_data.csv` and `Figure_1.pdf`
-- `output/figures/Figure_3_data.csv` and `Figure_3.pdf`
-- `output/figures/Figure_4_data.csv` and `Figure_4.pdf`
+- `output/figures/Figure_3_data.csv` and `Figure_3.pdf` (tolerable signed scale-level effect `D_tol` curves)
+- `output/figures/Figure_4_data.csv` and `Figure_4.pdf` (approximate versus Monte Carlo rejection probability scatter plots)
 - `output/figures/Figure_5_data.csv` and `Figure_5.pdf`
 - `output/figures/Figure_C1_data.csv` and `Figure_C1.pdf`
 

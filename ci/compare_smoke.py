@@ -278,7 +278,7 @@ def main() -> int:
         f"missing_keys={total_missing_keys} extra_keys={total_extra_keys} "
         f"inconsistent={total_inconsistent} max_abs={global_max_abs:.3e} max_rel={global_max_rel:.3e}"
     )
-    return 0
+    return 0 if all_ok else 1
 
 
 if __name__ == "__main__":

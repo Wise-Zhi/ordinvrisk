@@ -1,4 +1,4 @@
-"""English local Shiny interface; scientific package is unchanged."""
+"""English local Shiny interface for the ordinvrisk package."""
 import asyncio
 import importlib.util
 import json
@@ -58,23 +58,23 @@ MESSAGES={
  'The information matrix is nearly singular; the interval is unavailable.':'The information matrix is nearly singular; the interval is unavailable.',
 }
 LIMITS=[
- 'Use only a probit link, normal latent distributions, local independence and two groups. Risks assume equal latent means and unit latent variances (α = 0, ψ = 1).',
- 'The sealed grid used response counts (C) in {2,3,5,7}, item counts (J) in {5,10,20}, loadings (λ) of .6 or equally spaced .4–.8, reference residual variances (θ_r) in {.64,1}, residual variance ratios in {.25,.5,1.5625,2.25,4} on the first p in {1,round(.3J),J} items, threshold shifts in {0,.5,1,-1}, reference sizes (n_r) in {30,100,300,1000}, and size ratios (n_f/n_r) in {.5,1}.',
- 'The bfi M1 fit was validated only for five items and six response options (J = 5, C = 6).',
+ 'Use only a probit link, normal latent distributions, local independence and two groups. Risks assume equal latent means and unit latent variances (α<sub>f</sub> = 0, ψ<sub>f</sub> = 1).',
+ 'The sealed grid used response counts (C) in {2,3,5,7}, item counts (J) in {5,10,20}, loadings (λ) of .6 or equally spaced .4–.8, reference residual variances (θ<sub>r</sub>) in {.64,1}, residual variance ratios in {.25,.5,1.5625,2.25,4} on the first p in {1,round(.3J),J} items, threshold shifts in {0,.5,1,-1}, reference sizes (n<sub>r</sub>) in {30,100,300,1000}, and size ratios (n<sub>f</sub>/n<sub>r</sub>) in {.5,1}.',
+ 'The built-in fitter (fit_m1) was validated only for five items and six response options (J = 5, C = 6).',
  'Being able to calculate a design outside the checked grid does not mean it has been validated.',
  'For small, unequal groups, use the corrected approximation and consider a Monte Carlo check.',
  'Model misspecification can change risk. This tool cannot diagnose or remove that risk.',
  'Plug-in point estimates ignore uncertainty in the estimated parameters.',
- 'Delta intervals reflect only M1 parameter uncertainty. They exclude approximation error and model misspecification and are not direct intervals for the true rejection probability.',
- 'Unstable bootstrap results are not used in this tool.',
+ 'Delta intervals reflect only the uncertainty of the fitted parameters. They exclude approximation error and model misspecification and are not direct intervals for the true rejection probability.',
+ 'The parametric bootstrap reported in the manuscript is not used in this tool.',
 ]
 METRICS={
- 'D_s':('Signed score impact (D_s)','A signed standardized summary of item response differences due to different residual variances; positive and negative item effects can cancel.'),
- 'D_u':('Unsigned score impact (D_u)','An unsigned summary of item response differences; it does not have the calibration interpretation of the signed summary.'),
+ 'D_s':('Signed score impact (D<sub>s</sub>)','A signed standardized summary of item response differences due to different residual variances; positive and negative item effects can cancel.'),
+ 'D_u':('Unsigned score impact (D<sub>u</sub>)','An unsigned summary of item response differences; it does not have the calibration interpretation of the signed summary.'),
  'K':('Calibrated risk (K)','A calibration approximation based on the signed score impact and group sizes; it ignores differences in item noise patterns, skewness and item structure.'),
  'original':('Original approximate risk (original)','The original model-based approximate rejection probability for a two-sided Welch test at 5%, assuming equal latent means.'),
  'corrected':('Corrected approximate risk (corrected)','The corrected model-based approximate rejection probability for a two-sided Welch test at 5%, assuming equal latent means.'),
- 'D_tol':('Tolerable signed impact (D_tol)','The largest |D_s| at which the calibrated risk K stays at or below 10% for these group sizes (K ignores differences in item noise patterns, skewness and item structure).'),
+ 'D_tol':('Tolerable signed impact (D<sub>tol</sub>)','The largest |D<sub>s</sub>| at which the calibrated risk K stays at or below 10% for these group sizes (K ignores differences in item noise patterns, skewness and item structure).'),
 }
 GLOSSARY={
  'Loading':'How strongly an item reflects the latent trait.',
@@ -83,10 +83,10 @@ GLOSSARY={
  'Reference and focal groups':'The two groups being compared; reference defines the baseline and focal is the other group.',
  'Welch t test':'A test comparing two observed score means that allows unequal variances.',
  'Monte Carlo check':'Repeated simulated samples under equal latent means; the fraction of significant tests checks the approximate risk numerically.',
- 'Delta interval':'An interval for an approximation based on M1 parameter estimation uncertainty, excluding approximation error and model misspecification.',
+ 'Delta interval':'An interval for an approximation based on the estimation uncertainty of the fitted parameters, excluding approximation error and model misspecification.',
 }
 NOISE="how much of the item's response is unrelated to the trait in this group; equal values in the two groups mean no difference in item noise; a larger value means noisier responses in that group"
-COLUMNS=[('lambda','Loading (λ)','how strongly this item reflects the trait (typical values 0.4–0.8)'),('tau','Thresholds (τ)','Cut points separating adjacent response options; enter C - 1 strictly increasing numbers separated by commas.'),('theta_r','Residual variance, reference group (θ_r)',NOISE),('theta_f','Residual variance, focal group (θ_f)',NOISE)]
+COLUMNS=[('lambda','Loading (λ)','how strongly this item reflects the trait (typical values 0.4–0.8)'),('tau','Thresholds (τ)','Cut points separating adjacent response options; enter C - 1 strictly increasing numbers separated by commas.'),('theta_r','Residual variance, reference group (θ<sub>r</sub>)',NOISE),('theta_f','Residual variance, focal group (θ<sub>f</sub>)',NOISE)]
 
 def atomic(path, value):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -134,8 +134,8 @@ def control(widget,label,help_text):
     # Explicit units make independent/group and table-column label checks auditable.
     return ui.div(widget,ui.p(help_text,class_='help-text'),**{'data-control':'unit','data-label':label})
 
-def numeric(name,label,value,help_text,**kwargs):
-    return control(ui.input_numeric(name,label,value,**kwargs),label,help_text)
+def numeric(name,label,value,help_text,display_label=None,**kwargs):
+    return control(ui.input_numeric(name,label if display_label is None else display_label,value,**kwargs),label,help_text)
 
 def button(name,label,help_text,**kwargs):
     return control(ui.input_action_button(name,label,**kwargs),label,help_text)
@@ -170,7 +170,7 @@ app_ui=ui.page_fluid(
   ui.tags.details(ui.tags.summary('How to use this tool'),
    ui.tags.ol(ui.tags.li('Describe your scale: choose the number of items and response options, then enter item properties or load a file.'),ui.tags.li('Enter group sizes: enter the number of people in each group; data-file mode counts complete cases for you.'),ui.tags.li('Read the result: click Calculate, read the corrected approximate risk and limitations, and consider a Monte Carlo check.')),
    button('load_example','Load example','Load an artificial five-item, six-option example with 100 reference and 50 focal people. Then click Calculate.')),
-  ui.tags.details(ui.tags.summary('Assumptions and limitations'),ui.tags.aside(*[ui.p(t,**{'data-limit':f'L{i}'}) for i,t in enumerate(LIMITS,1)],id='limits',class_='limits')),
+  ui.tags.details(ui.tags.summary('Assumptions and limitations'),ui.tags.aside(*[ui.p(ui.HTML(t),**{'data-limit':f'L{i}'}) for i,t in enumerate(LIMITS,1)],id='limits',class_='limits')),
   ui.div(
    ui.tags.section(ui.h2('Describe your scale'),
     control(ui.input_select('mode','Input method',{'manual':'Manual entry','json':'Parameter file','csv':'Data file'}),'Input method','Choose manual entry for known item properties, a JSON parameter file, or a CSV of individual responses.'),
@@ -190,8 +190,8 @@ app_ui=ui.page_fluid(
      control(ui.input_file('key_file','Optional scoring dictionary (CSV)',accept=['.csv'],button_label='Browse',placeholder='No file selected'),'Optional scoring dictionary (CSV)','The first column contains item names; Keying must be -1 for reversed items or 1 otherwise.'),
      numeric('categories','Response options in data (C)',6,'Data fitting is validated only for five items with six response options.',step=1)),
     ui.panel_conditional("input.mode !== 'csv'",
-     numeric('nr','Reference group size (n_r)',100,'Enter the number of people in the baseline group; at least two.',step=1),
-     numeric('nf','Focal group size (n_f)',50,'Enter the number of people in the other group; at least two.',step=1)),
+     numeric('nr','Reference group size (n_r)',100,'Enter the number of people in the baseline group; at least two.',display_label=ui.HTML('Reference group size (n<sub>r</sub>)'),step=1),
+     numeric('nf','Focal group size (n_f)',50,'Enter the number of people in the other group; at least two.',display_label=ui.HTML('Focal group size (n<sub>f</sub>)'),step=1)),
     button('calculate','Calculate','Calculate from parameters, or fit the two-group model to the selected data.',class_='btn-primary'),
     ui.hr(),ui.h2('Optional simulation check'),
     numeric('mc_R','Monte Carlo repeats (R)',1000,'More repeats reduce simulation uncertainty but take longer.',step=1),
@@ -209,8 +209,8 @@ def curve_svg(nr,nf):
     ymax=max(values)*1.1
     points=' '.join(f'{55+460*(n-30)/1970:.4f},{210-175*v/ymax:.4f}' for n,v in zip(ns,values))
     labels=''.join(f'<text x="{55+460*(n-30)/1970:.2f}" y="230" font-size="12" text-anchor="middle">{n}</text>' for n in [30,500,1000,2000])
-    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="Tolerable signed impact at calibrated risk 10 percent"><path d="M55 25V210H525" fill="none" stroke="#49636b"/><polyline points="{points}" fill="none" stroke="#23685e" stroke-width="3"/>{labels}<text x="270" y="258" text-anchor="middle">Reference group size</text><text x="8" y="24">|D_s|</text><text x="4" y="40" font-size="12">{ymax:.3g}</text><text x="30" y="214" font-size="12">0</text></svg>'
-    return ui.TagList(ui.HTML(svg),ui.tags.details(ui.tags.summary('View curve values'),ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(x) for x in ['Reference group size (n_r)','Focal group size (n_f)','Tolerable impact (D_tol)']])),ui.tags.tbody(*[ui.tags.tr(ui.tags.td(n),ui.tags.td(max(2,round(n*nf/nr))),ui.tags.td(f'{v:.6g}')) for n,v in zip(ns,values)])),class_='table-scroll')))
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="Tolerable signed impact at calibrated risk 10 percent"><path d="M55 25V210H525" fill="none" stroke="#49636b"/><polyline points="{points}" fill="none" stroke="#23685e" stroke-width="3"/>{labels}<text x="270" y="258" text-anchor="middle">Reference group size</text><text x="8" y="24">|D<tspan font-size="75%" dy="3">s</tspan><tspan dy="-3">|</tspan></text><text x="4" y="40" font-size="12">{ymax:.3g}</text><text x="30" y="214" font-size="12">0</text></svg>'
+    return ui.TagList(ui.HTML(svg),ui.tags.details(ui.tags.summary('View curve values'),ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(ui.HTML(x)) for x in ['Reference group size (n<sub>r</sub>)','Focal group size (n<sub>f</sub>)','Tolerable impact (D<sub>tol</sub>)']])),ui.tags.tbody(*[ui.tags.tr(ui.tags.td(n),ui.tags.td(max(2,round(n*nf/nr))),ui.tags.td(f'{v:.6g}')) for n,v in zip(ns,values)])),class_='table-scroll')))
 
 def interpretation(nr,nf,risk):
     return f'With {nr} people in the reference group and {nf} in the focal group: if the two groups had the same latent (true) mean, the model-based approximate probability that a two-sided Welch t test on the observed sum scores at the 5% level reports a significant difference is {risk*100:.3g}% (nominal: 5%).'
@@ -246,7 +246,7 @@ def server(input,output,session):
                 text=', '.join(map(str,v)) if k=='tau' else str(v)
                 cells.append(ui.tags.td(ui.input_text(f'{k}_{i}',None,text),headers='col-'+k))
             rows.append(ui.tags.tr(*cells))
-        heads=[ui.tags.th('Item')]+[ui.tags.th(ui.span(label),ui.p(help_text,class_='help-text'),id='col-'+k,**{'data-column':k}) for k,label,help_text in COLUMNS]
+        heads=[ui.tags.th('Item')]+[ui.tags.th(ui.span(ui.HTML(label)),ui.p(help_text,class_='help-text'),id='col-'+k,**{'data-column':k}) for k,label,help_text in COLUMNS]
         return ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(*heads)),ui.tags.tbody(*rows),class_='item-table'),class_='table-scroll',tabindex='0',role='region',**{'aria-label':'Item properties table'})
 
     @reactive.calc
@@ -328,17 +328,17 @@ def server(input,output,session):
         if result is None:
             msg=message()
             return ui.TagList(ui.div(msg,role='alert' if msg.startswith('Error:') else 'status',class_='error' if msg.startswith('Error:') else '',id='result-message'),ui.p('Unavailable until a calculation completes.',id='delta-status'))
-        rows=[ui.tags.tr(ui.tags.th(label,scope='row'),ui.tags.td(f"{result['values'][k]:.6g}",id='metric-'+k),ui.tags.td(meaning)) for k,(label,meaning) in METRICS.items()]
+        rows=[ui.tags.tr(ui.tags.th(ui.HTML(label),scope='row'),ui.tags.td(f"{result['values'][k]:.6g}",id='metric-'+k),ui.tags.td(ui.HTML(meaning))) for k,(label,meaning) in METRICS.items()]
         delta=result['delta']
         if delta is None:
             rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty (delta interval)'),ui.tags.td('Unavailable: parameter files and manual entries have no observed information matrix.',id='delta-status')))
         elif delta['label']!='Available':
             rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty (delta interval)'),ui.tags.td('Unavailable: '+english(delta['reason']),id='delta-status')))
         else:
-            rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty (delta interval)'),ui.tags.td('Available: 95% intervals for M1 parameter uncertainty only.',id='delta-status')))
+            rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty (delta interval)'),ui.tags.td('Available: 95% intervals for fitted-parameter uncertainty only.',id='delta-status')))
             for k in ['D_s','D_u','K','original','corrected']:
                 lo,hi=delta['outputs'][k]['interval']
-                rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty for '+METRICS[k][0]+' (95% delta interval)'),ui.tags.td(f'[{lo:.6g}, {hi:.6g}]',id='delta-'+k),ui.tags.td(GLOSSARY['Delta interval'])))
+                rows.append(ui.tags.tr(ui.tags.th(ui.HTML('Parameter uncertainty for '+METRICS[k][0]+' (95% delta interval)')),ui.tags.td(f'[{lo:.6g}, {hi:.6g}]',id='delta-'+k),ui.tags.td(GLOSSARY['Delta interval'])))
         return ui.TagList(ui.p(interpretation(result['nr'],result['nf'],result['values']['corrected']),id='result-message',role='status'),ui.div(ui.tags.table(ui.tags.caption('Score impact and approximate rejection risk'),ui.tags.tbody(*rows)),class_='table-scroll'))
 
     @render.ui

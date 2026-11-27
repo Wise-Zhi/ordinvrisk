@@ -68,6 +68,10 @@ def main() -> int:
     shapes = json.loads((cfg_path.parent / cfg["shapes_file"]).read_text(encoding="utf-8"))
     if args.shape_ids is not None:
         wanted = {int(x) for x in args.shape_ids.split(",")}
+        available = {s["shape"] for s in shapes}
+        missing = sorted(wanted - available)
+        if missing:
+            raise ValueError(f"Unknown --shape-ids not present in {cfg['shapes_file']}: {missing}")
         shapes = [s for s in shapes if s["shape"] in wanted]
     elif args.max_shapes is not None:
         shapes = shapes[:args.max_shapes]

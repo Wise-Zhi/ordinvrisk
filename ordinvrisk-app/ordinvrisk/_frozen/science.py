@@ -60,7 +60,7 @@ def multicategory(C, pi_min, ratio, starts=21, seed=20261120, tse=None):
     accepted = [o for o in outcomes if o['feasible']]
     best = max(accepted, key=lambda x: x['value']) if accepted else None
     _, delta = binary_closed(sr, sf)
-    # Task's s0=1 convention: supplied Tse vector is in reference SD units.
+    # Unit-reference-SD convention (s0=1): supplied Tse vector is in reference SD units.
     tse_bias = None if tse is None else float(abs(bias(sr*np.asarray(tse))))
     return dict(C=C, pi_min=pi_min, ratio=ratio, sf=sf, starts=starts, seed=seed,
         outcomes=outcomes, accepted=len(accepted), rejected=starts-len(accepted),
@@ -111,7 +111,7 @@ def dmacs(core, c):
     raise ArithmeticError('dMACS doubling failed absolute 1e-10')
 
 
-def h4_grid():
+def worst_case_grid():
     return [dict(C=C, shift=shift, p=p, d=d, theta=theta, J=10,
                  mode='constant', alpha=0., nr=300, ratio=1.)
             for C, shift, p, d, theta in itertools.product(
@@ -119,7 +119,7 @@ def h4_grid():
                 [.25,.5,1.5625,2.25,4.], [.64,1.])]
 
 
-def h4_condition(core, c):
+def worst_case_condition(core, c):
     metrics = dmacs(core,c)
     a = metrics['analytic']
     ns = np.rint(np.geomspace(30.,3000.,25)).astype(int)
@@ -133,7 +133,7 @@ def h4_condition(core, c):
                 n_grid_note='25 log-spaced n rounded to nearest integer, ties to even')
 
 
-def h4_summary(rows):
+def worst_case_summary(rows):
     asym = [r for r in rows if r['condition']['shift'] != 0.]
     no_mirror = [r for r in asym if r['condition']['shift'] != -1.]
     correlations = []
@@ -165,7 +165,7 @@ def h4_summary(rows):
             near_one_within_1e_8=int(sum(r['rates']['1000'] >= 1-1e-8 for r in subset)))
     return dict(correlations=correlations, anomalies=anomalies, pairs=paired,
                 ties_at_1000=ties, complete=len(rows)==480,
-                raw_H4_rule_pass=(len(asym)==360 and all(r['asymmetric']['unsigned'] < .5 for r in correlations)),
+                raw_rule_pass=(len(asym)==360 and all(r['asymmetric']['unsigned'] < .5 for r in correlations)),
                 maximum_identity_error=max((r['metrics']['identity_max_error'] for r in rows),default=None),
                 maximum_signed_integral_error=max((r['metrics']['signed_integral_error'] for r in rows),default=None))
 

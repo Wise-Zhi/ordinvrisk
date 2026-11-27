@@ -1,4 +1,4 @@
-# Run from the project root during development. No lavaan dependency.
+# Run from the package root to regenerate the example dataset. No lavaan dependency.
 # Same generator as mc_check; this example has alpha=0.
 generate_example <- function(path) {
   p <- list(lambda = rep(.7, 5), tau = matrix(rep(c(-1, 0, 1), each = 5), 5, 3),

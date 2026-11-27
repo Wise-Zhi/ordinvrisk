@@ -2,7 +2,7 @@
 
 Probit–normal ordinal total-score noninvariance risk. Version **0.1.0**.
 
-Tested only on Windows 11 (Python 3.12, R 4.6.2)
+The Python package and its release tests were run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12); the web application interface was run on Windows 11 only.
 
 ## What you can compute
 
@@ -28,8 +28,8 @@ PowerShell
 bash (untested)
 
 ```bash
-python -m pip install '.[app]'
-python -B -m shiny run --host 127.0.0.1 --port 8000 app.py
+python3 -m pip install '.[app]'
+python3 -B -m shiny run --host 127.0.0.1 --port 8000 app.py
 ```
 
 Open `http://127.0.0.1:8000` in your browser. Keep the application bound to localhost.
@@ -82,8 +82,43 @@ observed latent mean difference. `total_score_moments` uses the supplied alpha.
 MC uses the probit-normal generator, independent per-repeat PCG64 substreams,
 two-sided Welch testing at .05, and a **99% Wilson interval for the MC
 rejection fraction**. An explicit list of R SeedSequences can reproduce a
-frozen seed subtree. Arbitrary reference residual variances are expressed in
-reference residual units before calling the unchanged generator.
+fixed seed subtree. Arbitrary reference residual variances are expressed in
+reference residual units before calling the generator.
+
+## Pooled-variance t risk and focal latent variance (`psi`)
+
+`pooled_risk(params, n_r, n_f)` approximates the two-sided .05 rejection rate
+of a pooled-variance two-sample *t* test. It returns five values:
+
+- `original`: equal-variance noncentral-*t* approximation.
+- `rescaled`: variance-rescaled Satterthwaite normal approximation (**recommended**).
+- `edgeworth`: `rescaled` plus first- and second-order non-normal cumulant terms (for reference only).
+- `h`: variance scale factor `sqrt(v_p / v)`.
+- `df_effective`: Satterthwaite effective degrees of freedom.
+
+`evaluate`, `total_score_moments`, `mc_check`, and `pooled_risk` also accept an
+optional positive finite `params["psi"]` for the focal-group latent variance
+(default `1.0`, while the reference latent variance remains `1.0`). When
+`psi != 1`, focal loadings are scaled by `sqrt(psi)`, `D_u` is returned as
+`None`, and `D_u_note` states that `D_u` has no unique definition under unequal
+latent variances.
+
+The local web application computes Welch risk with `psi = 1` only.
+
+```python
+from ordinvrisk import evaluate, pooled_risk
+
+params_psi = {
+    "lambda": [.7] * 10,
+    "tau": [[-1.6, -.8, 0., .9]] * 10,
+    "theta_r": [1.] * 10,
+    "theta_f": [1.6] * 3 + [1.] * 7,
+    "alpha": 0.,
+    "psi": 1.2,
+}
+print(pooled_risk(params_psi, 250, 180))  # use "rescaled" as the recommended value
+print(evaluate(params_psi, 250, 180))     # D_u is None with D_u_note when psi != 1
+```
 
 ## Quick start (no math needed)
 
@@ -147,7 +182,7 @@ have equal latent means or diagnose the source of any observed difference.
 - **Corrected approximate risk (corrected)**: The corrected model-based approximate rejection probability for a two-sided Welch test at 5%, assuming equal latent means.
 - **Tolerable signed impact (D_tol)**: the largest |D_s| at which the calibrated risk K stays at or below 10% for these group sizes (K ignores differences in item noise patterns, skewness and item structure)
 
-- **95% delta intervals**: reflect M1 parameter estimation uncertainty only, excluding
+- **95% delta intervals**: reflect the estimation uncertainty of the fitted parameters only, excluding
   approximation error and model misspecification. Manual and parameter-file inputs
   have no observed information matrix, so these intervals are unavailable.
 - **Monte Carlo check**: simulated rejection fraction for a two-sided Welch test at
@@ -166,7 +201,7 @@ invariant loadings and thresholds, and unit latent variances. All risk calculati
 set latent means equal. See Scope and limitations for the sealed grid. In particular,
 CSV fitting is validated only for five items and six response options. Point estimates
 ignore parameter uncertainty; delta intervals do not cover model or approximation
-error. Unstable bootstrap results are not used.
+error. The parametric bootstrap reported in the manuscript is not used.
 
 ## Common errors and what to do
 
@@ -192,27 +227,31 @@ missing group labels are errors. Noninteger/out-of-range items, missing columns,
 fewer than two people in a group, or a group count other than two are errors.
 Other J or C values are explicitly **unvalidated** and rejected by fitting.
 
-For the bfi agreeableness example, supply your own copy of `bfi.csv`, choose
+For the bfi agreeableness example, `bfi.csv` and `bfi_dictionary.csv` are provided in `reproduction/data/` at the root of the repository. Choose
 A1–A5 and gender, reference gender=1, and supply its scoring dictionary
-`bfi_dictionary.csv`. A1 is reversed by this dictionary.
-Do not reverse the CSV beforehand as well as in the tool.
+`reproduction/data/bfi_dictionary.csv`. A1 is reversed by this dictionary.
+Do not reverse the CSV beforehand as well as in the tool. Run the Python example below from the root of the repository:
 
 ```python
 import pandas as pd
 from ordinvrisk import fit_m1, risk_interval_delta
 
-data = pd.read_csv("bfi.csv", index_col=0)
+data = pd.read_csv("reproduction/data/bfi.csv", index_col=0)
 fit = fit_m1(data, ["A1", "A2", "A3", "A4", "A5"], "gender",
-             reference=1, keying="bfi_dictionary.csv")
+             reference=1, keying="reproduction/data/bfi_dictionary.csv")
 if fit["status"] == "Available":
     print(fit["risk"])
-    print(risk_interval_delta(fit)["outputs"]["corrected"]["interval"])
+    ci = risk_interval_delta(fit)
+    if ci["label"] == "Available":
+        print(ci["outputs"]["corrected"]["interval"])
+    else:
+        print(ci["reason"])
 else:
     print(fit["status"], fit.get("reason", ""))
 ```
 
-M1 uses the unchanged ten starts, optimizer, quadrature refinement, gradient,
-and observed information diagnostics. Starts are separate hidden
+The built-in fitter uses ten fixed starting points, numerical optimization with
+quadrature refinement, and gradient and observed-information diagnostics. Starts are separate hidden
 subprocesses on Windows, with single-threaded BLAS. A usable fit requires
 optimizer success, maximum absolute centered gradient ≤1e−3, at least three
 starts within 1e−4 of the best log likelihood, and no wrong curvature under
@@ -222,7 +261,7 @@ returns an estimation-failed status and does not contain risk. Every unavailable
 result has an unavailable label and a reason; manually entered parameters have
 no observed information and therefore no delta interval.
 
-Fitting retains inputs and per-start artifacts in `.work/` beside `app.py` by default. Set `ORDINVRISK_WORKDIR` or pass `work_dir` to change the fit location. The app writes submission and message logs in `.ordinvrisk/` one level above `app.py` by default. Set `ORDINVRISK_ROOT` to choose another base directory.
+Fitting retains inputs and per-start artifacts in `os.path.join(tempfile.gettempdir(), "ordinvrisk_work")` by default. Set `ORDINVRISK_WORKDIR` or pass `work_dir` to change the fit location. The app writes submission and message logs in `.ordinvrisk/` one level above `app.py` by default. Set `ORDINVRISK_ROOT` to choose another base directory.
 
 ## Scope and limitations
 
@@ -240,12 +279,12 @@ The model assumes local independence, invariant loadings and thresholds,
 probit links and normal latent variables. Misspecifying the link or latent distribution can change risk. This software does not correct or
 diagnose misspecification. Plug-in point estimates ignore parameter uncertainty.
 Delta-method intervals invert the full 36-coordinate observed information before
-removing alpha and use the frozen logit construction for the three probability
-functions and untransformed intervals for D_s/D_u. They quantify **M1 parameter
+removing alpha and use a logit construction for the three probability
+functions and untransformed intervals for D_s/D_u. They quantify **fitted-parameter
 estimation uncertainty of the approximation**, excluding approximation error
 and model misspecification; they are not direct intervals for the true rejection
-probability. The unstable bootstrap results are not packaged or used as
-defaults or comparators.
+probability. The parametric bootstrap reported in the manuscript is not
+included in the package.
 
 ## Citation
 

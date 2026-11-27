@@ -2,9 +2,10 @@
   # All MC risk checks use alpha=0, including when params supplies a mean.
   eta <- rnorm(n)
   theta <- if (focal) p$theta_f else p$theta_r
+  lam <- if (focal && p$psi != 1) p$lambda * sqrt(p$psi) else p$lambda
   totals <- rep(length(p$lambda), n)
   for (j in seq_along(p$lambda)) {
-    latent <- eta * p$lambda[j] + rnorm(n) * sqrt(theta[j])
+    latent <- eta * lam[j] + rnorm(n) * sqrt(theta[j])
     for (threshold in p$tau[j, ]) totals <- totals + (latent > threshold)
   }
   totals

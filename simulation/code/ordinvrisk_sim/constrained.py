@@ -21,7 +21,7 @@ def fit_start(data,model,x,deadline=None,heartbeat=None):
     pats=[est.patterns(d) for d in data]; x=np.asarray(x); nodes=61; history=[]
     while True:
         def callback(_):
-            if deadline is not None and time.time()>deadline: raise TimeoutError('wall deadline exceeded')
+            if deadline is not None and time.time()>deadline: raise TimeoutError('time limit exceeded')
             if heartbeat: heartbeat()
         opt=minimize(objective,x,args=(pats,model,nodes),jac=True,method='L-BFGS-B',callback=callback,
             options=dict(maxiter=3000,maxls=50,ftol=2e-15,gtol=1e-7,maxcor=20))
