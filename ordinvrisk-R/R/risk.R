@@ -1,5 +1,12 @@
 # Ports of frozen rate.py, calibration.py, science.dmacs, core.group_moments,
 # core.rates_from_moments, corrected.tails, and public api.py adapters.
+.VAR_MIN <- 1e-12
+.VAR_ERR <- "The sum-score variance is zero or not finite; risk is undefined."
+.DIAG_WARNING <- paste0(
+  "Analytic approximation may be inaccurate (tail probability clipped or ",
+  "input outside the validated range); verify with mc_check()."
+)
+
 .sample_size <- function(n, name) {
   if (!is.numeric(n) || length(n) != 1 || !is.null(dim(n)) ||
       !is.finite(n) || n < 2 || n != floor(n))
@@ -31,8 +38,9 @@ calibration_K <- function(D_s, n_r, n_f) {
 tolerable_D <- function(n_r, n_f, e) {
   nr <- .sample_size(n_r, "n_r"); nf <- .sample_size(n_f, "n_f")
   if (!is.numeric(e) || length(e) != 1 || !is.null(dim(e)) ||
-      !is.finite(e) || e <= .05 || e >= 1)
-    stop("e must be a finite scalar in (0.05, 1).")
+      !is.finite(e) || e < .05 || e >= 1)
+    stop("e must be in [0.05, 1)")
+  if (e == .05) return(0.0)
   uniroot(function(d) calibration_K(d, nr, nf) - e, c(0, 20), tol = 1e-12)$root
 }
 
@@ -100,67 +108,210 @@ tolerable_D <- function(n_r, n_f, e) {
   stop("cumulant doubling did not reach absolute 1e-10.")
 }
 
+.check_variances <- function(vr, vf) {
+  if (!is.finite(vr) || !is.finite(vf) || vr <= .VAR_MIN || vf <= .VAR_MIN)
+    stop(.VAR_ERR)
+}
+
+.group_min_prob <- function(lam, tau, theta) {
+  sd <- sqrt(lam^2 + theta)
+  above <- pnorm(-tau / sd)
+  cum <- cbind(0, 1 - above, 1)
+  probs <- cum[, -1, drop = FALSE] - cum[, -ncol(cum), drop = FALSE]
+  min(probs)
+}
+
+.min_category_prob <- function(lam, tau, tr, tf, psi = 1) {
+  lam_f <- if (psi == 1) lam else lam * sqrt(psi)
+  min(.group_min_prob(lam, tau, tr), .group_min_prob(lam_f, tau, tf))
+}
+
+.build_diagnostics <- function(lam, tau, tr, tf, psi, nr, nf, vr, vf, kr, kf, clipped,
+                               focal = NULL) {
+  bounds <- .validated_range()
+  tol <- bounds$tolerance
+  J <- length(lam)
+  C <- ncol(tau) + 1L
+  ratio <- min(nr, nf) / max(nr, nf)
+  std_l <- lam / sqrt(lam^2 + tr)
+  th_ratio <- tf / tr
+  if (is.null(focal)) {
+    min_prob <- .min_category_prob(lam, tau, tr, tf, psi)
+  } else {
+    lam_f <- if (psi == 1) focal$lambda else focal$lambda * sqrt(psi)
+    prob_r <- .group_min_prob(lam, tau, tr)
+    prob_f <- .group_min_prob(lam_f, focal$tau, tf)
+    min_prob <- min(prob_r, prob_f)
+  }
+
+  out_of_range <- character(0)
+  if (J < bounds$J[1]) {
+    out_of_range <- c(out_of_range, sprintf("J=%d < %d", J, as.integer(bounds$J[1])))
+  } else if (J > bounds$J[2]) {
+    out_of_range <- c(out_of_range, sprintf("J=%d > %d", J, as.integer(bounds$J[2])))
+  }
+  if (C < bounds$C[1]) {
+    out_of_range <- c(out_of_range, sprintf("C=%d < %d", C, as.integer(bounds$C[1])))
+  } else if (C > bounds$C[2]) {
+    out_of_range <- c(out_of_range, sprintf("C=%d > %d", C, as.integer(bounds$C[2])))
+  }
+  if (nr < bounds$n_r[1]) {
+    out_of_range <- c(out_of_range, sprintf("n_r=%d < %d", as.integer(nr), as.integer(bounds$n_r[1])))
+  } else if (nr > bounds$n_r[2]) {
+    out_of_range <- c(out_of_range, sprintf("n_r=%d > %d", as.integer(nr), as.integer(bounds$n_r[2])))
+  }
+  if (ratio < bounds$sample_size_ratio[1] - tol) {
+    out_of_range <- c(out_of_range, sprintf("sample_size_ratio=%.6g < %.6g", ratio, bounds$sample_size_ratio[1]))
+  } else if (ratio > bounds$sample_size_ratio[2] + tol) {
+    out_of_range <- c(out_of_range, sprintf("sample_size_ratio=%.6g > %.6g", ratio, bounds$sample_size_ratio[2]))
+  }
+  if (min(std_l) < bounds$std_loading[1] - tol) {
+    out_of_range <- c(out_of_range, sprintf("min(std_loading)=%.6g < %.6g", min(std_l), bounds$std_loading[1]))
+  }
+  if (max(std_l) > bounds$std_loading[2] + tol) {
+    out_of_range <- c(out_of_range, sprintf("max(std_loading)=%.6g > %.6g", max(std_l), bounds$std_loading[2]))
+  }
+  if (min(th_ratio) < bounds$theta_ratio[1] - tol) {
+    out_of_range <- c(out_of_range, sprintf("min(theta_ratio)=%.6g < %.6g", min(th_ratio), bounds$theta_ratio[1]))
+  }
+  if (max(th_ratio) > bounds$theta_ratio[2] + tol) {
+    out_of_range <- c(out_of_range, sprintf("max(theta_ratio)=%.6g > %.6g", max(th_ratio), bounds$theta_ratio[2]))
+  }
+  if (min_prob < bounds$min_category_prob_min - tol) {
+    out_of_range <- c(out_of_range, sprintf("min_category_prob=%.6g < %.6g", min_prob, bounds$min_category_prob_min))
+  }
+
+  preset_reasons <- character(0)
+  if (!is.null(focal)) {
+    preset <- bounds$preset_group_specific
+    ratio_f <- focal$lambda / lam
+    lo <- preset$loading_ratio[1]
+    hi <- preset$loading_ratio[2]
+    if (any(ratio_f < lo | ratio_f > hi))
+      preset_reasons <- c(preset_reasons, sprintf("lambda_f / lambda outside [%g, %g]", lo, hi))
+    shift_f <- abs(focal$tau - tau) / sqrt(lam^2 + tr)
+    maximum <- preset$standardized_threshold_difference_max
+    if (any(shift_f > maximum))
+      preset_reasons <- c(preset_reasons, sprintf("standardized tau_f difference exceeds %g", maximum))
+    out_of_range <- c(out_of_range, preset_reasons)
+  }
+  in_range <- length(out_of_range) == 0L
+  skew_r <- kr / (vr^1.5)
+  skew_f <- kf / (vf^1.5)
+  warning_msg <- if (isTRUE(clipped) || !in_range) .DIAG_WARNING else NULL
+  if (length(preset_reasons))
+    warning_msg <- paste0("Preset warning bounds for group-specific parameters exceeded (",
+                          paste(preset_reasons, collapse = "; "), "); verify with mc_check().")
+  diagnostics <- list(
+    clipped = isTRUE(clipped),
+    min_category_prob = as.double(min_prob),
+    var_r = as.double(vr),
+    var_f = as.double(vf),
+    skew_r = as.double(skew_r),
+    skew_f = as.double(skew_f),
+    in_validated_range = in_range,
+    out_of_range = out_of_range,
+    warning = warning_msg
+  )
+  if (!is.null(focal)) diagnostics$E_min <- min(nr * prob_r, nf * prob_f)
+  diagnostics
+}
+
+.welch_corrected <- function(mr, vr, kr, mf, vf, kf, nr, nf) {
+  se2 <- vr / nr + vf / nf
+  df <- se2^2 / ((vr / nr)^2 / (nr - 1) + (vf / nf)^2 / (nf - 1))
+  nc <- (mf - mr) / sqrt(se2)
+  critical <- qt(.975, df)
+  upper0 <- .tail_rate(critical, df, nc)
+  lower0 <- .tail_rate(critical, df, -nc)
+  original <- upper0 + lower0
+  a <- (kf / nf^2 - kr / nr^2) / se2^1.5
+  correction <- function(x) {
+    z <- x - nc
+    a * (1 - z^2 + 3 * x * z) * dnorm(z) / 6
+  }
+  raw_u <- upper0 - correction(critical)
+  raw_l <- lower0 + correction(-critical)
+  u <- min(1, max(0, raw_u))
+  l <- min(1, max(0, raw_l))
+  corrected <- min(1, u + l)
+  if (any(!is.finite(c(corrected, u, l, a))))
+    stop("Nonfinite corrected probability.")
+  clipped <- (u != raw_u) || (l != raw_l) || (corrected != u + l)
+  list(original = original, corrected = corrected, clipped = clipped)
+}
+
 .D_U_NOTE <- "D_u is not uniquely defined when focal latent variance psi != 1."
+.GROUP_D_U_NOTE <- "Loadings or thresholds differ between groups; D_u is not reported."
 
 dmacs_scale <- function(params) {
   p <- validate_params(params)
-  if (p$psi == 1)
+  group_specific <- .group_specific(p)
+  if (p$psi == 1 && !group_specific)
     return(.dmacs(p, .baseline_moments(p, p$theta_r), .baseline_moments(p, p$theta_f)))
-  p_f <- p
-  p_f$lambda <- p$lambda * sqrt(p$psi)
+  p_f <- .focal_parameters(p)
   r <- .baseline_moments(p, p$theta_r)
   f <- .baseline_moments(p_f, p$theta_f)
   list(D_s = (f$mean - r$mean) / sqrt((r$variance + f$variance) / 2),
-       D_u = NA_real_, D_u_note = .D_U_NOTE)
+       D_u = NA_real_, D_u_note = if (group_specific) .GROUP_D_U_NOTE else .D_U_NOTE)
 }
 
 evaluate <- function(params, n_r, n_f) {
-  p <- validate_params(params)
+  .evaluate_validated(validate_params(params), n_r, n_f)
+}
+
+.evaluate_validated <- function(p, n_r, n_f) {
   nr <- .sample_size(n_r, "n_r"); nf <- .sample_size(n_f, "n_f")
   p$alpha <- 0
-  if (p$psi == 1) {
+  group_specific <- .group_specific(p)
+  common <- p$psi == 1 && !group_specific
+  if (common) {
     r <- .baseline_moments(p, p$theta_r)
     f <- .baseline_moments(p, p$theta_f)
+    .check_variances(r$variance, f$variance)
     d <- .dmacs(p, r, f)
     p_f <- p
   } else {
-    p_f <- p
-    p_f$lambda <- p$lambda * sqrt(p$psi)
+    p_f <- .focal_parameters(p)
     r <- .baseline_moments(p, p$theta_r)
     f <- .baseline_moments(p_f, p$theta_f)
+    .check_variances(r$variance, f$variance)
     d <- list(D_s = (f$mean - r$mean) / sqrt((r$variance + f$variance) / 2),
               D_u = NA_real_)
   }
-  se2 <- r$variance / nr + f$variance / nf
-  if (se2 == 0) {
-    original <- corrected <- as.numeric(f$mean != r$mean)
+  kr <- .risk_k3(p, p$theta_r)
+  kf <- .risk_k3(p_f, p$theta_f)
+  w <- .welch_corrected(r$mean, r$variance, kr, f$mean, f$variance, kf, nr, nf)
+  # Retain the focal loadings, thresholds, and latent variance.
+  if (common) {
+    f_b <- r
+    kf_b <- kr
   } else {
-    df <- se2^2 / ((r$variance / nr)^2 / (nr - 1) + (f$variance / nf)^2 / (nf - 1))
-    nc <- (f$mean - r$mean) / sqrt(se2)
-    critical <- qt(.975, df)
-    upper <- .tail_rate(critical, df, nc)
-    lower <- .tail_rate(critical, df, -nc)
-    original <- upper + lower
-    kr <- .risk_k3(p, p$theta_r)
-    kf <- .risk_k3(p_f, p$theta_f)
-    a <- (kf / nf^2 - kr / nr^2) / se2^1.5
-    correction <- function(x) {
-      z <- x - nc
-      a * (1 - z^2 + 3 * x * z) * dnorm(z) / 6
-    }
-    upper <- min(1, max(0, upper - correction(critical)))
-    lower <- min(1, max(0, lower + correction(-critical)))
-    corrected <- min(1, upper + lower)
-    if (any(!is.finite(c(corrected, upper, lower, a))))
-      stop("Nonfinite corrected probability.")
+    f_b <- .baseline_moments(p_f, p$theta_r)
+    .check_variances(r$variance, f_b$variance)
+    kf_b <- .risk_k3(p_f, p$theta_r)
   }
-  if (p$psi == 1) {
-    return(list(D_s = d$D_s, D_u = d$D_u, K = calibration_K(d$D_s, nr, nf),
-                original = original, corrected = corrected, D_tol = tolerable_D(nr, nf, .10)))
+  baseline <- .welch_corrected(r$mean, r$variance, kr, f_b$mean, f_b$variance, kf_b, nr, nf)$corrected
+  diag <- .build_diagnostics(
+    p$lambda, p$tau, p$theta_r, p$theta_f, p$psi, nr, nf,
+    r$variance, f$variance, kr, kf, w$clipped,
+    focal = if (group_specific) .focal_parameters(p, scale_loading = FALSE) else NULL
+  )
+  if (common) {
+    return(list(
+      D_s = d$D_s, D_u = d$D_u, K = calibration_K(d$D_s, nr, nf),
+      original = w$original, corrected = w$corrected, D_tol = tolerable_D(nr, nf, .10),
+      baseline = baseline, delta_risk = w$corrected - baseline,
+      diagnostics = diag
+    ))
   }
-  list(D_s = d$D_s, D_u = NA_real_, D_u_note = .D_U_NOTE,
-       K = calibration_K(d$D_s, nr, nf),
-       original = original, corrected = corrected, D_tol = tolerable_D(nr, nf, .10))
+  list(
+    D_s = d$D_s, D_u = NA_real_, D_u_note = if (group_specific) .GROUP_D_U_NOTE else .D_U_NOTE,
+    K = calibration_K(d$D_s, nr, nf),
+    original = w$original, corrected = w$corrected, D_tol = tolerable_D(nr, nf, .10),
+    baseline = baseline, delta_risk = w$corrected - baseline,
+    diagnostics = diag
+  )
 }
 
 rejection_rate <- function(params, n_r, n_f, method = "corrected") {

@@ -1,13 +1,14 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
 import time
 from pathlib import Path
 
-for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_env_key, "1")
 
 CODE_DIR = Path(__file__).resolve().parents[1]
@@ -36,6 +37,7 @@ def main() -> int:
     b_total = cfg["bootstrap_replications"]
     b_run = b_total if args.replications is None else args.replications
     results = {}
+    bootstrap_records = []
     for scale in scales:
         data = bfi_data.load_bfi_scale(args.data_dir, scale)
         nr, nf = len(data[0]), len(data[1])
@@ -54,6 +56,10 @@ def main() -> int:
                 b_diag = est.diagnose(b_data, "M1", b_runs)
                 vals = num.values(b_diag["parameters"], nr, nf) if b_diag["usable"] else {k: None for k in num.KEYS}
                 boot_rows.append({"index": b, "fit_usable": b_diag["usable"], "values": vals})
+        bootstrap_records.extend(
+            {"scale": scale, "index": row["index"], "fit_usable": row["fit_usable"], **row["values"]}
+            for row in boot_rows
+        )
         results[scale] = {
             "nr": nr, "nf": nf,
             "delta_label": delta_res["label"],
@@ -69,6 +75,10 @@ def main() -> int:
     summary = {"study": cfg["study"], "scales": scales, "wall_seconds": time.perf_counter() - t0}
     (out_dir / "study_08_output.json").write_text(
         json.dumps({"summary": summary, "scales": results}, indent=2) + "\n", encoding="utf-8")
+    with (out_dir / "study_08_bootstrap.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=("scale", "index", "fit_usable", *num.KEYS))
+        writer.writeheader()
+        writer.writerows(bootstrap_records)
     print(json.dumps(summary))
     return 0
 

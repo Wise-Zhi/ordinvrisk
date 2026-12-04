@@ -1,36 +1,28 @@
 # OrdInvRisk
 
-Probit–normal ordinal total-score noninvariance risk. Version **0.1.0**.
+Probit–normal ordinal total-score noninvariance risk. Version **1.1.1**.
 
 The Python package and its release tests were run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12); the web application interface was run on Windows 11 only.
+
+The packages support Welch and pooled-variance t tests. D_u is reported when both groups have identical loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance risk baseline and the risk difference. Its diagnostics report tail clipping, the minimum category probability, each group's sum-score variance and skewness, and any dimensions outside the validated range.
 
 ## What you can compute
 
 | Starting point | Items and response options | Risk point estimate | Interval |
 |---|---|---|---|
 | Parameters: Python `evaluate`, R `evaluate`, or Manual entry in the web application | any number of items and response options, with the same number of options for every item (web form: 1–40 items, 2–10 options) | yes | no (no estimation) |
-| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | no |
+| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | 95% delta interval when available |
 | Raw data with the built-in demonstration fitter (Python `fit_m1`, or Data file in the web application) | five items, six response options | yes | 95% delta interval |
 
 The calculations accept these inputs. The accuracy of the risk approximations has been checked only for the designs listed under Scope and limitations, and the built-in fitter only for five items with six options.
 
 ## Run the local web app
 
-Run these commands from the directory that contains `app.py` in your Python 3.12 environment.
+Run these commands from the directory that contains `app.py` in your Python 3.12 environment. The repository's `constraints.txt` lists tested dependency versions. It is optional.
 
-PowerShell
-
-```powershell
-[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; python -m pip install '.[app]'
-[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; python -B -m shiny run --host 127.0.0.1 --port 8000 app.py
-```
-
-bash (untested)
-
-```bash
-python3 -m pip install '.[app]'
-python3 -B -m shiny run --host 127.0.0.1 --port 8000 app.py
-```
+Install the local package and its web dependencies with `python -m pip install '.[app]'`.
+Start the app with `python -B -m shiny run --host 127.0.0.1 --port 8000 app.py`.
+Use `python3` in place of `python` if that is the name of your Python 3.12 executable.
 
 Open `http://127.0.0.1:8000` in your browser. Keep the application bound to localhost.
 
@@ -40,8 +32,23 @@ Open `http://127.0.0.1:8000` in your browser. Keep the application bound to loca
 and each row must be strictly increasing; C≥2. `theta_r` and `theta_f` are
 length-J **residual variances**, not standard deviations. `theta_r` defaults to
 ones. `alpha` is the focal latent mean relative to a reference mean of zero;
-the latent variance is one in both groups. Only `link="probit"` and
+the reference latent variance is one. The optional `psi` sets the focal latent variance and defaults to one. The web application supports only `psi = 1`. Only `link="probit"` and
 `distribution="normal"` are supported. All entries must be finite.
+
+`lambda` and `tau` apply to the reference group. Supply `lambda_f` and
+`tau_f` for the focal group on the same theta scale, with the same dimensions
+and validation rules. Each omitted key defaults to its reference counterpart.
+The effective focal loading is `lambda_f * sqrt(psi)`. The Welch
+`baseline` sets `theta_f = theta_r` while retaining both groups' loadings,
+thresholds and latent variances. `delta_risk` subtracts that baseline from
+`corrected`, isolating the contribution of the residual variance difference.
+To assess a loading or threshold difference, specify a separate counterfactual.
+
+The diagnostic `E_min` for group-specific parameters is the smallest expected
+category count across both groups and all items. Two preset warning bounds
+apply item by item: `lambda_f / lambda` must be within [0.7, 1.3], and
+`abs(tau_f - tau) / sqrt(lambda**2 + theta_r)` must be at most 0.4.
+Exceeding either bound triggers a recommendation to verify with `mc_check()`.
 
 ```python
 from ordinvrisk import (
@@ -85,6 +92,24 @@ rejection fraction**. An explicit list of R SeedSequences can reproduce a
 fixed seed subtree. Arbitrary reference residual variances are expressed in
 reference residual units before calling the generator.
 
+Use `params_from_standardized` with reference-group delta-scale loadings and thresholds to construct theta-parameterized inputs.
+
+```python
+from ordinvrisk import evaluate
+
+params = {
+    "lambda": [.7] * 5,
+    "tau": [[-.5, .6]] * 5,
+    "theta_f": [1.2] * 5,
+    "lambda_f": [.75] + [.7] * 4,
+    "tau_f": [[-.4, .7]] + [[-.5, .6]] * 4,
+}
+out = evaluate(params, 100, 100)
+assert out["D_u"] is None and out["diagnostics"]["E_min"] > 0
+assert out["delta_risk"] == out["corrected"] - out["baseline"]
+print(out["D_u_note"])
+```
+
 ## Pooled-variance t risk and focal latent variance (`psi`)
 
 `pooled_risk(params, n_r, n_f)` approximates the two-sided .05 rejection rate
@@ -93,7 +118,7 @@ of a pooled-variance two-sample *t* test. It returns five values:
 - `original`: equal-variance noncentral-*t* approximation.
 - `rescaled`: variance-rescaled Satterthwaite normal approximation (**recommended**).
 - `edgeworth`: `rescaled` plus first- and second-order non-normal cumulant terms (for reference only).
-- `h`: variance scale factor `sqrt(v_p / v)`.
+- `h`: ratio of the pooled-variance standard error to the actual standard error of the mean difference.
 - `df_effective`: Satterthwaite effective degrees of freedom.
 
 `evaluate`, `total_score_moments`, `mc_check`, and `pooled_risk` also accept an
@@ -104,6 +129,9 @@ optional positive finite `params["psi"]` for the focal-group latent variance
 latent variances.
 
 The local web application computes Welch risk with `psi = 1` only.
+The R lavaan interface accepts a free focal latent mean, sets it to zero for
+risk, and uses the fitted thresholds. A free focal latent variance requires
+at least one loading constrained equal across groups.
 
 ```python
 from ordinvrisk import evaluate, pooled_risk
@@ -139,8 +167,10 @@ available. The example is illustrative and is not evidence that this design is v
 
 ![Forty-item table at 375 pixels](docs/forty-items-375.png)
 
-**Parameter file** uses the existing JSON format described below. Group sizes in a
-wrapped file override the form. **Data file** uses one row per person, five integer
+**Parameter file** accepts optional `lambda_f` and `tau_f` for the focal group.
+The result explains when group differences make D_u unavailable. The web tool
+uses `psi = 1`, and manual entry takes a single set of loadings and thresholds.
+Group sizes in a wrapped file override the form. **Data file** uses one row per person, five integer
 response columns scored 1 through 6, and a group column with exactly two groups.
 Choose the item columns, group column and reference group. Select reversed items or
 upload a dictionary with item names in its first column and a `Keying` column of
@@ -175,7 +205,7 @@ The numeric table reports probabilities as fractions (0.10 means 10%). A risk ab
 the nominal level under equal latent means; it does not establish that real groups
 have equal latent means or diagnose the source of any observed difference.
 
-- **Signed score impact (D_s)**: A signed standardized summary of item response differences due to different residual variances; positive and negative item effects can cancel.
+- **Signed score impact (D_s)**: A signed standardized summary of item response differences. Positive and negative item effects can cancel.
 - **Unsigned score impact (D_u)**: An unsigned summary of item response differences; it does not have the calibration interpretation of the signed summary.
 - **Calibrated risk (K)**: A calibration approximation based on the signed score impact and group sizes; it ignores differences in item noise patterns, skewness and item structure.
 - **Original approximate risk (original)**: The original model-based approximate rejection probability for a two-sided Welch test at 5%, assuming equal latent means.
@@ -197,7 +227,8 @@ have equal latent means or diagnose the source of any observed difference.
 Do not use this tool to test a real latent mean difference, to diagnose model
 misspecification, or to claim validity outside the checked designs. It assumes
 probit responses, normal latent distributions, local independence, two groups,
-invariant loadings and thresholds, and unit latent variances. All risk calculations
+and unit latent variances in the web app. The built-in fitter uses invariant
+loadings and thresholds. All risk calculations
 set latent means equal. See Scope and limitations for the sealed grid. In particular,
 CSV fitting is validated only for five items and six response options. Point estimates
 ignore parameter uncertainty; delta intervals do not cover model or approximation
@@ -261,7 +292,7 @@ returns an estimation-failed status and does not contain risk. Every unavailable
 result has an unavailable label and a reason; manually entered parameters have
 no observed information and therefore no delta interval.
 
-Fitting retains inputs and per-start artifacts in `os.path.join(tempfile.gettempdir(), "ordinvrisk_work")` by default. Set `ORDINVRISK_WORKDIR` or pass `work_dir` to change the fit location. The app writes submission and message logs in `.ordinvrisk/` one level above `app.py` by default. Set `ORDINVRISK_ROOT` to choose another base directory.
+Fitting deletes the temporary individual-response `input.json` after success or failure. Per-start outputs and logs remain in `os.path.join(tempfile.gettempdir(), "ordinvrisk_work")` by default. Set `ORDINVRISK_WORKDIR` or pass `work_dir` to change the fit location. The app writes submission and message logs in `.ordinvrisk/` one level above `app.py` by default. Set `ORDINVRISK_ROOT` to choose another base directory.
 
 ## Scope and limitations
 
@@ -275,12 +306,13 @@ and a design-specific MC check. K is a calibration approximation based on D_s;
 D_tol solves K(D)=e and is not a separately MC-validated boundary at every point.
 D_u does not share D_s's calibration interpretation.
 
-The model assumes local independence, invariant loadings and thresholds,
-probit links and normal latent variables. Misspecifying the link or latent distribution can change risk. This software does not correct or
+The model assumes local independence, probit links and normal latent variables.
+The historical validation grids used equal loadings and thresholds across groups.
+Misspecifying the link or latent distribution can change risk. This software does not correct or
 diagnose misspecification. Plug-in point estimates ignore parameter uncertainty.
 Delta-method intervals invert the full 36-coordinate observed information before
 removing alpha and use a logit construction for the three probability
-functions and untransformed intervals for D_s/D_u. They quantify **fitted-parameter
+functions and Wald intervals for D_s/D_u. The lower bound for D_u is truncated at zero. They quantify **fitted-parameter
 estimation uncertainty of the approximation**, excluding approximation error
 and model misspecification; they are not direct intervals for the true rejection
 probability. The parametric bootstrap reported in the manuscript is not
@@ -288,7 +320,7 @@ included in the package.
 
 ## Citation
 
-Cite OrdInvRisk 0.1.0 and the associated manuscript.
+Cite OrdInvRisk 1.1.1 and the associated manuscript.
 
 ## License
 

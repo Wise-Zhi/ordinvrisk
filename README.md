@@ -1,5 +1,7 @@
 # ordinvrisk
 
+Version **1.0.0**.
+
 Public repository accompanying the manuscript on observed-score Type I error risk from unequal unique variances in ordinal scales.
 
 ## Repository Structure
@@ -9,10 +11,11 @@ This repository combines three components corresponding to the manuscript:
 1. **Software packages** (Section 6 of the manuscript):
    - `ordinvrisk-app/`: Python package (`ordinvrisk`) and local Shiny web application (`app.py`) for computing signed/unsigned score impact (`D_s`, `D_u`), calibrated risk (`K`), original and skewness-corrected Welch rejection probabilities, tolerable signed impact (`D_tol`), a built-in demonstration fitter for raw data (`fit_m1`; five items, six options), delta-method intervals, and Monte Carlo checks.
    - `ordinvrisk-R/`: R package (`ordinvrisk`) implementing the same analytic quantities, Monte Carlo checks, and `lavaan` integration (`params_from_lavaan`, `risk_from_lavaan`).
+   - Both packages provide pooled-variance risk (`pooled_risk`), focal latent variance (`psi`), `params_from_standardized`, and Welch `diagnostics`. The R package also provides `lavaan_syntax`.
    - Root-level cross-platform check scripts (`check_reference.py`, `check_reference.R`, `compare_cross_lang.py`, `README_CI.md`) and `.github/workflows/cross-platform.yml`.
-2. **Results and paper recomputation (`reproduction/`)** (Sections 3–6 and Appendix C):
-   - Per-condition and per-replication raw result CSV tables (`reproduction/results/`), the public `bfi` dataset (`reproduction/data/`), and `reproduction/reproduce/reproduce_paper.py`, which recomputes all manuscript numerical results (`output/numbers.csv`) and regenerates the data and PDF figures (Figures 1, 3, 4, 5, and C1).
-   - `reproduction/reference_windows_numbers.csv`: Windows 11 reference copy of `output/numbers.csv` used by the cross-platform workflow.
+2. **Results and paper recomputation (`reproduction/`)** (Sections 3–7, Appendix C, and Online Resource 1):
+   - Per-condition and per-replication raw result CSV tables (`reproduction/results/`: `validation/`, `recovery/`, `bfi/`, `timing/`, `stress_test/`, `tse_helpful/`, `software_checks/`, `appendix_c/`), the public `bfi` dataset (`reproduction/data/`, from `psychTools` 2.6.4; archived WLSMV fits from `lavaan` 0.7-3 under R 4.6.2), `reproduction/reproduce/manuscript_map.csv`, and `reproduction/reproduce/reproduce_paper.py`, which recomputes 607 numerical summaries listed in `reproduction/output/numbers.csv`. The script exactly reproduces the data for five figures (Figures 1, 3, 4, 5, and C1) and writes simplified preview plots.
+   - `reproduction/reference_windows_numbers.csv`: Windows 11 reference copy of `output/numbers.csv` (607 numerical summaries) used by the cross-platform workflow.
 3. **Simulation and estimation code (`simulation/`)** (Sections 3–5):
    - Cleaned core Python package (`simulation/code/ordinvrisk_sim/`), twelve standalone study entry scripts (`simulation/code/studies/study_01_worst_case.py` through `study_12_param_recovery.py`), and default paper configurations and sealed condition grids (`simulation/code/configs/`).
    - `simulation/reference_windows_smoke/`: Windows 11 smoke-test reference JSON outputs for studies 02, 03, 04, and 06.
@@ -21,20 +24,22 @@ This repository combines three components corresponding to the manuscript:
 
 ### 1. Software Packages (`ordinvrisk-app` and `ordinvrisk-R`)
 
+When checking the R package with lavaan absent, set `_R_CHECK_FORCE_SUGGESTS_=false`.
+
 #### PowerShell (Windows)
 
 ```powershell
 # Install Python package (with Shiny web app) and run release tests
 python -m pip install -c constraints.txt "./ordinvrisk-app[app]" pytest
-python -m pytest ordinvrisk-app/tests/test_release.py -v
+python -m pytest ordinvrisk-app/tests -v
 
 # Launch the local Shiny web application
-shiny run ordinvrisk-app/app.py
+python -B -m shiny run ordinvrisk-app/app.py
 
 # Install and check the R package
 R CMD INSTALL ordinvrisk-R
 R CMD build ordinvrisk-R
-R CMD check --no-manual ordinvrisk_0.1.0.tar.gz
+R CMD check --no-manual ordinvrisk_1.0.0.tar.gz
 ```
 
 #### bash (macOS / Linux)
@@ -42,15 +47,15 @@ R CMD check --no-manual ordinvrisk_0.1.0.tar.gz
 ```bash
 # Install Python package (with Shiny web app) and run release tests
 python3 -m pip install -c constraints.txt "./ordinvrisk-app[app]" pytest
-python3 -m pytest ordinvrisk-app/tests/test_release.py -v
+python3 -m pytest ordinvrisk-app/tests -v
 
 # Launch the local Shiny web application
-shiny run ordinvrisk-app/app.py
+python3 -B -m shiny run ordinvrisk-app/app.py
 
 # Install and check the R package
 R CMD INSTALL ordinvrisk-R
 R CMD build ordinvrisk-R
-R CMD check --no-manual ordinvrisk_0.1.0.tar.gz
+R CMD check --no-manual ordinvrisk_1.0.0.tar.gz
 ```
 
 See `ordinvrisk-app/README.md`, `ordinvrisk-R/README.md`, and `README_CI.md` for detailed usage and cross-platform CI instructions.
@@ -70,6 +75,8 @@ python3 -m pip install -c ci/constraints-py312.txt numpy==2.3.5 scipy==1.18.1 pa
 ```
 
 ### 2. Recomputing Paper Numbers and Figures (`reproduction/`)
+
+Run the commands from the repository root. The recomputation imports the Tse summaries from the sibling `ordinvrisk-app/` directory, so keep the repository layout intact.
 
 Dependencies: Python 3.12 with `numpy`, `scipy`, `pandas`, and `matplotlib` (pinned versions in `ci/constraints-py312.txt`).
 
@@ -113,11 +120,15 @@ python -B ci/compare_smoke.py --reference-dir simulation/reference_windows_smoke
 python3 -B ci/compare_smoke.py --reference-dir simulation/reference_windows_smoke --actual-dir simulation/smoke_out --out compare_smoke.json
 ```
 
-See `simulation/README.md` for all twelve study scripts and full-scale execution instructions.
+See `simulation/README.md` for the original studies 01–12, the second-edition studies 13, 15, 16, 18 and 19, and full-scale execution instructions.
 
 ## Tested platforms
 
-Tested with GitHub Actions on windows-latest, ubuntu-latest and macos-latest runners (Python 3.12, R 4.6.2), using the workflow in .github/workflows/cross-platform.yml: the Python package tests, R CMD check of the R package with and without lavaan, exact replay of all reported numbers (236 of 236 within 1e-9), a reduced-scale smoke run of the simulation code, and a Python–R cross-language comparison. Closed-form results agree with the Windows reference to within 2e-13 (relative) on all three platforms. The built-in model fitter uses numerical optimization, so its estimates differ slightly across platforms (parameters by up to 3e-7, the resulting risk by up to 5e-9). The full-scale simulations and the web application interface were run on Windows 11 only.
+For the previous edition of this repository, GitHub Actions tested `windows-latest`, `ubuntu-latest`, and `macos-latest` runners (Python 3.12, R 4.6.2) using `.github/workflows/cross-platform.yml`: Python package tests, `R CMD check` of the R package with and without `lavaan`, replay of the 236 numerical summaries in that edition's Windows reference (236 of 236 within 1e-9), a reduced-scale smoke run of the simulation code, and a Python–R cross-language comparison. Closed-form results agreed with the Windows reference to within 2e-13 (relative) on all three platforms; the built-in model fitter uses numerical optimization, so its estimates differed slightly across platforms (parameters by up to 3e-7, the resulting risk by up to 5e-9).
+
+For the current edition's updated reproduction package (607 numerical summaries from the validation, empirical, timing, and stress-test results; `bfi` from `psychTools` 2.6.4, archived WLSMV results from `lavaan` 0.7-3 under R 4.6.2), exact replay has been run on Windows only (verified byte-for-byte across two clean runs and checked against `reproduction/reference_windows_numbers.csv` with `ci/compare_numbers.py`). Exact replay on macOS and Linux will be executed by `.github/workflows/cross-platform.yml` after push and has not yet been run for this edition. The full-scale simulations and the web application interface were run on Windows 11 only.
+
+The five second-edition simulation entry points and the C and R interfaces to the compiled risk core have been exercised on Windows only. The workflow includes reduced-scale runs, builds and fixed-point checks for macOS and Linux after push.
 
 ## License
 

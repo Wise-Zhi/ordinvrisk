@@ -1,0 +1,18 @@
+eta =~ c(NA,NA)*A1 + c(l2,l2)*A2 + c(l3,l3)*A3 + c(NA,NA)*A4 + c(l5,l5)*A5
+eta ~ c(0,NA)*1
+eta ~~ c(1,1)*eta
+A1 ~ c(0,0)*1
+A1 ~~ c(1,1)*A1
+A1 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+A2 ~ c(0,0)*1
+A2 ~~ c(1,NA)*A2
+A2 | c(th2_1,th2_1)*t1 + c(th2_2,th2_2)*t2 + c(th2_3,th2_3)*t3 + c(th2_4,th2_4)*t4 + c(th2_5,th2_5)*t5
+A3 ~ c(0,0)*1
+A3 ~~ c(1,NA)*A3
+A3 | c(th3_1,th3_1)*t1 + c(th3_2,th3_2)*t2 + c(th3_3,th3_3)*t3 + c(th3_4,th3_4)*t4 + c(th3_5,th3_5)*t5
+A4 ~ c(0,0)*1
+A4 ~~ c(1,1)*A4
+A4 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+A5 ~ c(0,0)*1
+A5 ~~ c(1,NA)*A5
+A5 | c(th5_1,th5_1)*t1 + c(th5_2,th5_2)*t2 + c(th5_3,th5_3)*t3 + c(th5_4,th5_4)*t4 + c(th5_5,th5_5)*t5

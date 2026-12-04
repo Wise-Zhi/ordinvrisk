@@ -4,7 +4,7 @@
 \description{Does simulation of this ordinal design support the approximate rejection probability? Simulates two-group sum scores and applies the two-sided Welch test at .05.}
 \usage{mc_check(params, n_r, n_f, R, seed, heartbeat = NULL, export_totals = FALSE)}
 \arguments{
-\item{params}{An ordinal parameter list; alpha is set to zero. Optional \code{psi} sets the focal latent variance (default 1).}
+\item{params}{An ordinal parameter list; alpha is set to zero. Optional \code{lambda_f} and \code{tau_f} override the reference values when drawing the focal group. Optional \code{psi} sets the focal latent variance (default 1), scaling focal loadings by its square root.}
 \item{n_r}{The reference sample size per repetition, an integer at least two.}
 \item{n_f}{The focal sample size per repetition, an integer at least two.}
 \item{R}{The positive integer number of repetitions.}

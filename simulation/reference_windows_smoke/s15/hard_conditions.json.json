@@ -1,0 +1,115 @@
+[
+  {
+    "design": {
+      "section": "small-support",
+      "index": 0,
+      "larger_grid_id": null,
+      "J": 1,
+      "C": 2,
+      "profile": "rare",
+      "ratio_pattern": "all_1",
+      "nr": 30,
+      "nf": 15,
+      "loading": 0.6,
+      "params": {
+        "lambda": [
+          0.6
+        ],
+        "tau": [
+          [
+            2.395062220397019
+          ]
+        ],
+        "theta_r": [
+          1.0
+        ],
+        "theta_f": [
+          1.0
+        ],
+        "alpha": 0.0
+      }
+    },
+    "kind": "unit",
+    "mode": "formal",
+    "approximation": {
+      "D_s": 0.0,
+      "D_u": 0.0,
+      "original": 0.049999999999999906,
+      "corrected": 0.08040807335523648,
+      "pooled_original": 0.050000000000000065,
+      "pooled_rescaled": 0.050000000000000065,
+      "pooled_edgeworth": 0.032541561113296355,
+      "clipped": true,
+      "upper": 0.0,
+      "lower": 0.08040807335523648,
+      "original_upper": 0.024999999999999953,
+      "original_lower": 0.024999999999999953,
+      "upper_correction": -0.055408073355236516,
+      "lower_correction": 0.055408073355236516,
+      "corrected_sumclip": 0.049999999999999906
+    },
+    "diagnostics": {
+      "cat_prob_item_min_r": [
+        0.020000000000000018
+      ],
+      "cat_prob_min_r": 0.020000000000000018,
+      "variance_r": 0.019600000000000024,
+      "skew_r": 6.857142857142853,
+      "cat_prob_item_min_f": [
+        0.020000000000000018
+      ],
+      "cat_prob_min_f": 0.020000000000000018,
+      "variance_f": 0.019600000000000024,
+      "skew_f": 6.857142857142853
+    },
+    "mc": {
+      "Welch": 0,
+      "pooled": 0,
+      "zero_equal": 1,
+      "zero_unequal": 0,
+      "R": 4
+    },
+    "wilson99": {
+      "Welch": [
+        0.0,
+        0.6238797470192704
+      ],
+      "pooled": [
+        0.0,
+        0.6238797470192704
+      ]
+    },
+    "wilson9999": {
+      "Welch": [
+        0.0,
+        0.790977602851139
+      ],
+      "pooled": [
+        0.0,
+        0.790977602851139
+      ]
+    },
+    "exact": {
+      "Welch": 0.002239609848969554,
+      "pooled": 0.019339707971115422,
+      "zero_equal": 0.40287786427342315,
+      "zero_unequal": 1.787443017752392e-26,
+      "mass_r": 0.9999999999999962,
+      "mass_f": 0.9999999999999986,
+      "mass": 0.9999999999999948,
+      "count_pairs": 496,
+      "pmf_r": [
+        0.9799999999999999,
+        0.02000000000000002
+      ],
+      "pmf_f": [
+        0.9799999999999999,
+        0.02000000000000002
+      ],
+      "nodes_r": 64,
+      "nodes_f": 64,
+      "error_r": 2.220446049250313e-16,
+      "error_f": 2.220446049250313e-16
+    }
+  }
+]

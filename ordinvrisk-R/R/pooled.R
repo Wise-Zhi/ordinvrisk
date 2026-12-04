@@ -97,21 +97,39 @@
   -dnorm(z) * (c1 * H0 + c2 * H1 + c3 * H2 + c4 * H3 + c5 * H4 + c6 * H5)
 }
 
+.pooled_edgeworth <- function(lam, lam_f, tau, tau_f, tr, tf, vr, vf, nr, nf, nu, vp, v, y, delta, u0, l0) {
+  r_m4 <- .std_cumulants_group(lam, tau, tr, 0, vr)
+  f_m4 <- .std_cumulants_group(lam_f, tau_f, tf, 0, vf)
+  k3r <- r_m4$k3; k4r <- r_m4$k4
+  k3f <- f_m4$k3; k4f <- f_m4$k4
+  wr <- (nr - 1) / (nu * vp)
+  wf <- (nf - 1) / (nu * vp)
+  a <- (k3f / (nf * nf) - k3r / (nr * nr)) / (v^1.5)
+  b <- (wf * k3f / nf - wr * k3r / nr) / sqrt(v)
+  d4 <- (k4f / (nf^3) + k4r / (nr^3)) / (v * v)
+  e4 <- (wf * k4f / (nf * nf) + wr * k4r / (nr * nr)) / v
+  f4 <- wf * wf * k4f / nf + wr * wr * k4r / nr
+  du <- -.pooled_c1_cdf(y, delta, a, b) - .pooled_c2_cdf(y, delta, a, b, d4, e4, f4)
+  dl <- .pooled_c1_cdf(-y, delta, a, b) + .pooled_c2_cdf(-y, delta, a, b, d4, e4, f4)
+  raw_u <- u0 + du
+  raw_l <- l0 + dl
+  if (is.finite(raw_u) && is.finite(raw_l)) {
+    u <- min(1, max(0, raw_u))
+    l <- min(1, max(0, raw_l))
+    min(1, u + l)
+  } else {
+    NaN
+  }
+}
+
 pooled_risk <- function(params, n_r, n_f) {
   p <- validate_params(params)
   nr <- .sample_size(n_r, "n_r"); nf <- .sample_size(n_f, "n_f")
   lam <- p$lambda; tau <- p$tau; tr <- p$theta_r; tf <- p$theta_f
-  alpha <- p$alpha
-  if (p$psi == 1) {
-    lam_f <- lam
-    alpha_f <- alpha
-  } else {
-    s <- sqrt(p$psi)
-    lam_f <- lam * s
-    alpha_f <- alpha / s
-  }
+  focal <- .focal_parameters(p)
+  lam_f <- focal$lambda; tau_f <- focal$tau
   r <- .group_moments_alpha(lam, tau, tr, 0)
-  f <- .group_moments_alpha(lam_f, tau, tf, alpha_f)
+  f <- .group_moments_alpha(lam_f, tau_f, tf, 0)
   mr <- r$mean; vr <- r$variance
   mf <- f$mean; vf <- f$variance
   v <- vr / nr + vf / nf
@@ -134,28 +152,18 @@ pooled_risk <- function(params, n_r, n_f) {
   u0 <- .tail_rate(y, df_eff, delta)
   l0 <- .tail_rate(y, df_eff, -delta)
   rescaled <- if (is.finite(u0) && is.finite(l0)) min(1, max(0, u0) + max(0, l0)) else NaN
-  r_m4 <- .std_cumulants_group(lam, tau, tr, 0, vr)
-  f_m4 <- .std_cumulants_group(lam_f, tau, tf, alpha_f, vf)
-  k3r <- r_m4$k3; k4r <- r_m4$k4
-  k3f <- f_m4$k3; k4f <- f_m4$k4
-  wr <- (nr - 1) / (nu * vp)
-  wf <- (nf - 1) / (nu * vp)
-  a <- (k3f / (nf * nf) - k3r / (nr * nr)) / (v^1.5)
-  b <- (wf * k3f / nf - wr * k3r / nr) / sqrt(v)
-  d4 <- (k4f / (nf^3) + k4r / (nr^3)) / (v * v)
-  e4 <- (wf * k4f / (nf * nf) + wr * k4r / (nr * nr)) / v
-  f4 <- wf * wf * k4f / nf + wr * wr * k4r / nr
-  du <- -.pooled_c1_cdf(y, delta, a, b) - .pooled_c2_cdf(y, delta, a, b, d4, e4, f4)
-  dl <- .pooled_c1_cdf(-y, delta, a, b) + .pooled_c2_cdf(-y, delta, a, b, d4, e4, f4)
-  raw_u <- u0 + du
-  raw_l <- l0 + dl
-  if (is.finite(raw_u) && is.finite(raw_l)) {
-    u <- min(1, max(0, raw_u))
-    l <- min(1, max(0, raw_l))
-    edgeworth <- min(1, u + l)
-  } else {
-    edgeworth <- NaN
-  }
-  list(original = orig_rate, rescaled = rescaled, edgeworth = edgeworth,
-       h = h, df_effective = df_eff)
+  edgeworth_note <- NULL
+  edgeworth <- tryCatch(
+    .pooled_edgeworth(lam, lam_f, tau, tau_f, tr, tf, vr, vf, nr, nf, nu, vp, v, y, delta, u0, l0),
+    error = function(e) {
+      edgeworth_note <<- conditionMessage(e)
+      NaN
+    }
+  )
+  if (!is.finite(edgeworth) && is.null(edgeworth_note))
+    edgeworth_note <- "Edgeworth returned a non-finite rate."
+  out <- list(original = orig_rate, rescaled = rescaled, edgeworth = edgeworth,
+              h = h, df_effective = df_eff)
+  if (!is.null(edgeworth_note)) out$edgeworth_note <- edgeworth_note
+  out
 }

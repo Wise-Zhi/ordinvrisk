@@ -4,14 +4,16 @@ This package contains the cleaned simulation, analytic approximation, calibratio
 
 ## Platform Verification Notice
 
-**The full-scale simulations were executed and verified on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1).** A reduced-scale smoke run of studies 02, 03, 04 and 06 was run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12) and agreed with the Windows reference outputs on each platform.
+The original full-scale studies were run on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1). The first edition's reduced-scale runs of studies 02, 03, 04 and 06 agreed with the Windows references on Windows, macOS and Linux. In this edition, studies 13–19 and both compiled risk interfaces have been exercised on Windows only. Linux and macOS checks for these additions are scheduled by `.github/workflows/cross-platform.yml` after push.
 
 ## Directory Layout
 
 - `code/ordinvrisk_sim/`: Core Python package (cumulants, original and skewness-corrected Welch approximations, pooled-variance t Edgeworth approximations, calibration formula `K` and `D_tol`, ordinal data generators, local-dependence and logit/skew-normal extensions, 5-item empirical estimator, and general `(J, C)` estimator with adaptive Gauss-Hermite fallback).
-- `code/studies/`: Twelve standalone entry scripts (`study_01_worst_case.py` through `study_12_param_recovery.py`).
+- `code/studies/`: Entry scripts for studies 01–12 and the seven studies listed below.
+- `code/R/` and `code/cpp/`: R study drivers and the compilable risk core for study 19.
 - `code/configs/`: Default JSON configuration files (paper settings) and `grids/` containing the sealed condition grids.
-- `manifest.json`: SHA-256 manifest of all code and configuration files.
+- `reference_windows_smoke/`: Windows references for the reduced-scale commands.
+- `manifest.json`: SHA-256 inventory of the simulation directory, excluding the manifest itself.
 
 ## Requirements
 
@@ -57,26 +59,96 @@ python3 -B code/studies/study_11_plugin_coverage.py --out out/s11 --max-conditio
 python3 -B code/studies/study_12_param_recovery.py --out out/s12 --shape-ids 0 --rep-indices 0 --n-starts 3
 ```
 
+## New simulation entries
+
+Run from the `simulation/` directory with Python 3.12 and the packages listed above. Studies 15, 17, 18 and 19 also require R 4.6.2, lavaan 0.7-3 and Rscript on PATH. Install the bundled ordinvrisk R package before running studies 18 and 19. The commands use a fresh output directory. Select a new directory before repeating them.
+
+| Study | Simulation |
+|---|---|
+| 13 | Group-specific loadings and thresholds |
+| 14 | Calibration error decomposition and timing |
+| 15 | Multigroup WLSMV invariance and difficult conditions |
+| 16 | Failure diagnostics and independence conditions |
+| 17 | Alternative agreeableness measurement models |
+| 18 | lavaan WLSMV plug-in risk and interval coverage |
+| 19 | Comparison of three interval methods |
+
+### New studies in PowerShell (Windows)
+
+```powershell
+$env:SMOKE_OUT = 'out/new-smoke'
+python -B code/studies/study_13_group_noninvariance.py --out "$env:SMOKE_OUT/s13" --max-conditions 1 --replications 4
+python -B code/studies/study_14_calibration_decomposition.py --out "$env:SMOKE_OUT/s14" --max-conditions 1 --replications 4 --timing-measurements 1
+python -B code/studies/study_15_multigroup_invariance.py --out "$env:SMOKE_OUT/s15" --max-conditions 1 --replications 4
+python -B code/studies/study_16_failure_diagnostics.py --out "$env:SMOKE_OUT/s16" --max-conditions 1 --replications 4
+python -B code/studies/study_17_agreeableness_alternative_models.py --out "$env:SMOKE_OUT/s17" --smoke --replications 4
+python -B code/studies/study_18_lavaan_plugin_coverage.py --out "$env:SMOKE_OUT/s18" --max-conditions 1 --replications 1
+python -B code/studies/study_19_interval_comparison.py --out "$env:SMOKE_OUT/s19" --start-condition 1 --max-conditions 1 --replications 1
+```
+
+### New studies in bash (macOS and Linux)
+
+```bash
+export SMOKE_OUT=out/new-smoke
+python3 -B code/studies/study_13_group_noninvariance.py --out "$SMOKE_OUT/s13" --max-conditions 1 --replications 4
+python3 -B code/studies/study_14_calibration_decomposition.py --out "$SMOKE_OUT/s14" --max-conditions 1 --replications 4 --timing-measurements 1
+python3 -B code/studies/study_15_multigroup_invariance.py --out "$SMOKE_OUT/s15" --max-conditions 1 --replications 4
+python3 -B code/studies/study_16_failure_diagnostics.py --out "$SMOKE_OUT/s16" --max-conditions 1 --replications 4
+python3 -B code/studies/study_17_agreeableness_alternative_models.py --out "$SMOKE_OUT/s17" --smoke --replications 4
+python3 -B code/studies/study_18_lavaan_plugin_coverage.py --out "$SMOKE_OUT/s18" --max-conditions 1 --replications 1
+python3 -B code/studies/study_19_interval_comparison.py --out "$SMOKE_OUT/s19" --start-condition 1 --max-conditions 1 --replications 1
+```
+
+### Optional compiled risk backend for study 19
+
+Study 19 defaults to the Python and R reference implementations. `--risk-backend cpp` selects the compiled evaluator. Use `--r-library` for the WLSMV conditions and `--c-library` for the likelihood conditions. The latter also require the corresponding fitting checkpoints through `--likelihood-inputs`. Invoking the R driver directly uses `r` or `cpp` as its fourth positional argument, followed by the shared-library path for `cpp`.
+
+The builder uses C++17, `-O2`, `-fno-fast-math` and `-ffp-contract=off`, and calls `R CMD SHLIB` for the R interface. It writes the C interface as `.dll` on Windows, `.dylib` on macOS and `.so` on Linux. The R interface uses `.dll` on Windows and `.so` on macOS and Linux. The Python loader records which normal CDF implementation was used. It uses the SciPy C entry point when it is available and the core's implementation otherwise.
+
+From `simulation/`, after putting R, Rscript, and a compatible C++ toolchain on `PATH`, run these commands. On Windows, use the Rtools45 toolchain and its `make`.
+
+```powershell
+python -B code/cpp/build_risk_core.py --out out/risk-core --cxx g++
+python -B code/studies/study_19_interval_comparison.py --out out/s19-cpp --start-condition 1 --max-conditions 1 --replications 1 --risk-backend cpp --r-library out/risk-core/ordinvrisk_core_r.dll
+```
+
+```bash
+python3 -B code/cpp/build_risk_core.py --out out/risk-core
+python3 -B code/studies/study_19_interval_comparison.py --out out/s19-cpp --start-condition 1 --max-conditions 1 --replications 1 --risk-backend cpp --r-library out/risk-core/ordinvrisk_core_r.so
+```
+
 ## Full-Scale Paper Runs and Approximate Runtime
 
-Running any script without `--max-conditions`, `--replications`, or `--n-starts` executes the full paper specification defined in its default JSON file under `code/configs/`.
+For studies 01–12, the default JSON files under `code/configs/` give the full paper settings. For the newer studies, see the entry point's `--help` and default configuration before selecting full-size ranges. Study 19 defaults to the first eight conditions. Its full design also includes six likelihood conditions, which require the saved fitting inputs.
+
+The original full-size runs of the newer studies used a 20-logical-processor Windows workstation. The times below describe those runs with their original process counts. The standalone scripts can take longer.
+
+| Study | Approximate full-size Windows wall time | CPU and process count |
+|---|---:|---|
+| 13 | 39 min | 10.1 CPU h, 18 workers |
+| 15 | 13 min for the WLSMV and difficult-condition workflow | 494 CPU s across the three difficult-condition batches, up to 16 workers |
+| 16 | 4 min of active batch time | 1,485 simulation CPU s including smoke, up to 16 workers |
+| 18 | 23 min | 5.9 total CPU h, 20 workers |
+| 19 | 3.75 h with the compiled core | 56.0 calculation CPU h, 20 workers |
+
+Use the compiled core for the full 7,000-replication run of study 19. The source run projected 19–23 hours for the pure-language paths and used the compiled core to stay within its 12-hour compute limit.
 
 The table below reports observed smoke-test wall-clock times on Windows 11 (12 entry scripts run concurrently on a multi-core workstation) together with rough linear extrapolations to full paper scale. Because smoke runs include Python/SciPy startup overhead and small-scale setup cost, single-core extrapolations are conservative upper-bound estimates.
 
-| Entry Script | Smoke Setting | Smoke Wall (s) | Scale Factor | Extrapolated 1-Core (h) | Extrapolated 20-Core (h) |
+| Entry Script | Smoke Setting | Smoke Wall (s), 12 studies concurrent | Scale Factor | Extrapolated 1-Core (h) | Extrapolated 20-Core (h) |
 |---|---|---:|---:|---:|---:|
-| `study_01_worst_case.py` | 2 cond × 100 rep | 10.31 | 10,000 | ~28.6 | ~1.4 |
-| `study_02_welch_approx.py` | 2 cond × 100 rep (equal-groups and full-design grids) | 4.31 | 7,500 | ~9.0 | ~0.5 |
-| `study_03_calibration.py` | 2 cond × 100 rep | 3.88 | 10,000 | ~10.8 | ~0.5 |
-| `study_04_pooled_t.py` | 2 cond × 100 rep | 4.04 | 10,000 | ~11.2 | ~0.6 |
-| `study_05_robustness_link_skew.py` | 2 cond × 100 rep × 3 grids | 6.99 | 5,000 | ~9.7 | ~0.5 |
-| `study_06_robustness_local_dep.py` | 2 cond × 100 rep × 4 rhos | 3.82 | 5,000 | ~5.3 | ~0.3 |
-| `study_07_bfi_empirical.py` | 2 scales × 100 rep, 2 starts | 126.66 | 250 | ~8.8 | ~0.4 |
-| `study_08_bfi_uncertainty.py` | 1 scale × 1 boot, 2 starts | 48.64 | 12,500 | ~168.9 | ~8.4 |
-| `study_09_bfi_latent_mean.py` | 1 scale, 2 starts | 75.68 | 25 | ~0.5 | ~0.03 |
-| `study_10_bfi_free_psi.py` | 2 scales × 100 rep, 2 starts | 54.27 | 250 | ~3.8 | ~0.2 |
-| `study_11_plugin_coverage.py` | 1 cond × 1 rep × 1 block, 2 starts | 31.41 | 15,000 | ~130.9 | ~6.5 |
-| `study_12_param_recovery.py` | 1 shape × 1 rep, 2 starts | 4.20 | 38,000 | ~44.3 | ~2.2 |
+| `study_01_worst_case.py` | 2 cond × 100 rep | 10.70 | 10,000 | ~29.73 | ~1.49 |
+| `study_02_welch_approx.py` | 2 cond × 100 rep (equal-groups and full-design grids) | 4.55 | 7,500 | ~9.49 | ~0.47 |
+| `study_03_calibration.py` | 2 cond × 100 rep | 4.12 | 10,000 | ~11.45 | ~0.57 |
+| `study_04_pooled_t.py` | 2 cond × 100 rep | 4.17 | 10,000 | ~11.57 | ~0.58 |
+| `study_05_robustness_link_skew.py` | 2 cond × 100 rep × 3 grids | 7.57 | 5,000 | ~10.51 | ~0.53 |
+| `study_06_robustness_local_dep.py` | 2 cond × 100 rep × 4 rhos | 3.96 | 5,000 | ~5.50 | ~0.28 |
+| `study_07_bfi_empirical.py` | 2 scales × 100 rep, 3 starts | 117.83 | 250 | ~8.18 | ~0.41 |
+| `study_08_bfi_uncertainty.py` | 1 scale × 1 boot, 3 starts | 47.68 | 8,333.33 | ~110.36 | ~5.52 |
+| `study_09_bfi_latent_mean.py` | 1 scale, 3 starts | 73.15 | 16.67 | ~0.34 | ~0.02 |
+| `study_10_bfi_free_psi.py` | 2 scales × 100 rep, 3 starts | 48.38 | 250 | ~3.36 | ~0.17 |
+| `study_11_plugin_coverage.py` | 1 cond × 1 rep × 1 block, 3 starts | 32.06 | 10,000 | ~89.06 | ~4.45 |
+| `study_12_param_recovery.py` | 1 shape × 1 rep, 3 starts | 4.88 | 25,333.33 | ~34.35 | ~1.72 |
 
 ### Full-scale runs
 

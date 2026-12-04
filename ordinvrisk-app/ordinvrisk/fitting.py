@@ -9,7 +9,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 from .api import evaluate, sample_size, _lock
-from ._frozen import estimation as est, numerical
+from ._frozen import core, estimation as est, numerical
 
 def prepare_data(data,items,group,*,reference=None,reverse=(),keying=None,categories=6):
     if len(items)!=5 or categories!=6:
@@ -70,10 +70,12 @@ def _fit_all(data,*,workers=None,work_dir=None,heartbeat=None,deadline=None):
     payload=dict(data=[g.tolist() for g in data],deadline=deadline)
     source=folder/'input.json'; source.write_text(json.dumps(payload),encoding='utf-8')
     env=os.environ.copy()
-    for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS']:
+    for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS','VECLIB_MAXIMUM_THREADS']:
         env[name]='1'
     env['PYTHONDONTWRITEBYTECODE']='1'
-    env['PYTHONPATH']=str(Path(__file__).resolve().parents[1])
+    pkg_path=str(Path(__file__).resolve().parents[1])
+    old_pp=env.get('PYTHONPATH','')
+    env['PYTHONPATH']=pkg_path+os.pathsep+old_pp if old_pp else pkg_path
     def one(i):
         output=folder/f'start_{i}.json'
         with (folder/f'start_{i}.log').open('w',encoding='utf-8') as log:
@@ -87,8 +89,14 @@ def _fit_all(data,*,workers=None,work_dir=None,heartbeat=None,deadline=None):
         if code:
             raise RuntimeError('Estimation worker failed. See '+str(folder/f'start_{i}.log'))
         return json.loads(output.read_text(encoding='utf-8'))
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        runs=list(executor.map(one,range(10)))
+    try:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            runs=list(executor.map(one,range(10)))
+    finally:
+        try:
+            source.unlink(missing_ok=True)
+        except OSError:
+            pass
     result=est.diagnose(data,'M1',runs,heartbeat=heartbeat)
     result['work_dir']=str(folder)
     return result
@@ -102,8 +110,18 @@ def fit_m1(data,items,group,*,reference=None,reverse=(),keying=None,categories=6
     params={**diagnosis['parameters'],'theta_r':[1.]*5}
     return dict(status='Available',diagnosis=diagnosis,params=params,risk=evaluate(params,meta['nr'],meta['nf']),**meta)
 
+def _truncate_du_interval(result):
+    """Truncate the Wald lower bound for D_u at 0 since D_u >= 0."""
+    if result.get('label')=='Available' and 'outputs' in result and 'D_u' in result['outputs']:
+        ci=result['outputs']['D_u']['interval']
+        result['outputs']['D_u']['interval']=[max(0.,float(ci[0])),float(ci[1])]
+    return result
+
 def risk_interval_delta(fit,n_r=None,n_f=None):
-    """Delta-method intervals for approximations, excluding misspecification error."""
+    """Delta-method intervals for approximations, excluding misspecification error.
+
+    The lower bound of the Wald interval for D_u is truncated at 0 because D_u >= 0.
+    """
     if fit.get('status')!='Available':
         return dict(label='Unavailable',reason='Estimation failed; risk and intervals are unavailable.')
     d=fit['diagnosis']
@@ -114,4 +132,8 @@ def risk_interval_delta(fit,n_r=None,n_f=None):
     nr=sample_size(fit['nr'] if n_r is None else n_r,'n_r')
     nf=sample_size(fit['nf'] if n_f is None else n_f,'n_f')
     with _lock:
-        return numerical.delta(d,nr,nf)
+        try:
+            res=numerical.delta(d,nr,nf)
+        finally:
+            core._rate.PATHS.clear()
+    return _truncate_du_interval(res)

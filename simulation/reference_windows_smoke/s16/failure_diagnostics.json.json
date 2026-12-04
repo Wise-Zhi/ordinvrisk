@@ -1,0 +1,260 @@
+{
+  "summary": {
+    "0.015": {
+      "frozen": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      },
+      "clipped": {
+        "n": 1,
+        "flagged": 0,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 0,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": [
+          0
+        ]
+      },
+      "published": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      }
+    },
+    "0.02": {
+      "frozen": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      },
+      "clipped": {
+        "n": 1,
+        "flagged": 0,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 0,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": [
+          0
+        ]
+      },
+      "published": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      }
+    },
+    "0.025": {
+      "frozen": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      },
+      "clipped": {
+        "n": 1,
+        "flagged": 0,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 0,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": [
+          0
+        ]
+      },
+      "published": {
+        "n": 1,
+        "flagged": 1,
+        "failures": 1,
+        "nonfailures": 0,
+        "tp": 1,
+        "tn": 0,
+        "sensitivity": null,
+        "sensitivity_ci": null,
+        "specificity": null,
+        "specificity_ci": null,
+        "misses": []
+      }
+    }
+  },
+  "near_boundary": 0,
+  "rows": [
+    {
+      "design": {
+        "index": 0,
+        "original_id": 828,
+        "frame_id": 513,
+        "J": 5,
+        "C": 7,
+        "profile": "symmetric",
+        "loading": "all_0.6",
+        "ratio_pattern": "random",
+        "nr": 100,
+        "nf": 10,
+        "params": {
+          "lambda": [
+            0.6,
+            0.6,
+            0.6,
+            0.6,
+            0.6
+          ],
+          "tau": [
+            [
+              -1.2449904738176476,
+              -0.6600040711269787,
+              -0.20992869374767334,
+              0.20992869374767317,
+              0.6600040711269787,
+              1.2449904738176474
+            ],
+            [
+              -1.2449904738176476,
+              -0.6600040711269787,
+              -0.20992869374767334,
+              0.20992869374767317,
+              0.6600040711269787,
+              1.2449904738176474
+            ],
+            [
+              -1.2449904738176476,
+              -0.6600040711269787,
+              -0.20992869374767334,
+              0.20992869374767317,
+              0.6600040711269787,
+              1.2449904738176474
+            ],
+            [
+              -1.2449904738176476,
+              -0.6600040711269787,
+              -0.20992869374767334,
+              0.20992869374767317,
+              0.6600040711269787,
+              1.2449904738176474
+            ],
+            [
+              -1.2449904738176476,
+              -0.6600040711269787,
+              -0.20992869374767334,
+              0.20992869374767317,
+              0.6600040711269787,
+              1.2449904738176474
+            ]
+          ],
+          "theta_r": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "theta_f": [
+            1.1482765463402032,
+            0.27374703314606497,
+            2.993565762142754,
+            0.7796067539585458,
+            0.49416766666411355
+          ],
+          "alpha": 0.0
+        }
+      },
+      "mc": {
+        "rejected": 0,
+        "R": 4,
+        "rate": 0.0,
+        "interval": [
+          0.0,
+          0.6238797470192704
+        ],
+        "confidence": 0.99,
+        "zero_equal": 0,
+        "zero_unequal": 0,
+        "target": "alpha=0; two-sided Welch; significance=.05"
+      },
+      "diagnostics": {
+        "cat_prob_item_min_r": [
+          0.14285714285714268,
+          0.14285714285714268,
+          0.14285714285714268,
+          0.14285714285714268,
+          0.14285714285714268
+        ],
+        "cat_prob_min_r": 0.14285714285714268,
+        "cat_prob_item_min_f": [
+          0.13572522284799515,
+          0.058920916698649475,
+          0.09126580498691816,
+          0.12175839286515294,
+          0.08897669683903286
+        ],
+        "cat_prob_min_f": 0.058920916698649475,
+        "original": 0.04999999999999998,
+        "corrected": 0.04999999999999998,
+        "clipped": false,
+        "E_min": 0.5892091669864947,
+        "magnitude": 0.0
+      },
+      "warning": "Analytic approximation may be inaccurate (tail probability clipped or input outside the validated range); verify with mc_check().",
+      "error": 0.04999999999999998,
+      "near_boundary": false,
+      "marks": {
+        "frozen": true,
+        "clipped": false,
+        "published": true
+      }
+    }
+  ]
+}

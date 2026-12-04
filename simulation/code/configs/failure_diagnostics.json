@@ -1,0 +1,14 @@
+{
+  "independent_grid": "grids/independent_diagnostics.json",
+  "seed": 20261137,
+  "replications": 20000,
+  "selected_rule": {
+    "form": 2,
+    "c": 2,
+    "r": null,
+    "flagged": 113,
+    "true_positive": 30,
+    "sensitivity": 0.9375,
+    "flag_rate": 0.4956140350877193
+  }
+}

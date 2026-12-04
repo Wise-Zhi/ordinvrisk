@@ -1,0 +1,8 @@
+{
+  "grid": "grids/group_noninvariance.csv",
+  "chunk_size": 25000,
+  "diagnostic": {
+    "form": 2,
+    "c": 2
+  }
+}

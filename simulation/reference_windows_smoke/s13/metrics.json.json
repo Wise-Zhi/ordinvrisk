@@ -1,0 +1,3119 @@
+{
+  "groups": {
+    "all": {
+      "corrected": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "K": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "rescaled": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "pooled_original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      }
+    },
+    "main_noninvariant": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "main_P0": {
+      "corrected": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "K": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "rescaled": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "pooled_original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      }
+    },
+    "P0": {
+      "corrected": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "K": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "rescaled": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "pooled_original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      }
+    },
+    "P1a": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P1b": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P2a": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P2b": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P3": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P4": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "P5": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "n_100_100": {
+      "corrected": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "K": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "rescaled": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "pooled_original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      }
+    },
+    "n_200_100": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "n_1000_1000": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "C_2": {
+      "corrected": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "K": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "rescaled": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      },
+      "pooled_original": {
+        "planned": 1,
+        "denominator": 1,
+        "finite_errors": 1,
+        "mae_pp": 5.000000000000002,
+        "maximum_pp": 5.000000000000002,
+        "maximum_ids": [
+          0
+        ],
+        "worst_20_ids": [
+          0
+        ],
+        "inside": 1,
+        "inside_proportion": 1.0,
+        "within_1pp": 0,
+        "within_1pp_proportion": 0.0,
+        "mismatches": [],
+        "classifiable": 1,
+        "alarm_x_error": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [
+          0
+        ],
+        "inside_by_R": {
+          "4": {
+            "n": 1,
+            "inside": 1
+          }
+        }
+      }
+    },
+    "C_5": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "C_7": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    },
+    "symmetric": {
+      "corrected": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "K": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "rescaled": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      },
+      "pooled_original": {
+        "planned": 0,
+        "denominator": 0,
+        "finite_errors": 0,
+        "mae_pp": null,
+        "maximum_pp": null,
+        "maximum_ids": [],
+        "worst_20_ids": [],
+        "inside": 0,
+        "inside_proportion": null,
+        "within_1pp": 0,
+        "within_1pp_proportion": null,
+        "mismatches": [],
+        "classifiable": 0,
+        "alarm_x_error": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "unknown_alarm": [],
+        "missing": [],
+        "numerical_failures": [],
+        "clipped": [],
+        "outside_1pp": [],
+        "inside_by_R": {}
+      }
+    }
+  },
+  "wording": {
+    "complete_main_grid": false,
+    "main_completed": 1,
+    "expected": 387,
+    "absolute": null,
+    "relative": null,
+    "mae_difference_pp": null,
+    "interval_hit_difference_pp": null,
+    "inaccurate_ids_by_mode_n": {
+      "P0:(100,100)": [
+        0
+      ]
+    }
+  }
+}

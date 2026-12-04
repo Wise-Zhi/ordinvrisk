@@ -10,6 +10,7 @@
       "full_grid_id": 143,
       "selected_rate": 0.7955219615722648,
       "original_pooled_rate": 0.798677609318258,
+      "normal_satt_rate": 0.7959229104007234,
       "counts": {
         "Welch": 80,
         "pooled": 80,
@@ -32,6 +33,7 @@
       "full_grid_id": 541,
       "selected_rate": 0.9578432543895544,
       "original_pooled_rate": 0.9580874471915559,
+      "normal_satt_rate": 0.9580874087554075,
       "counts": {
         "Welch": 94,
         "pooled": 94,

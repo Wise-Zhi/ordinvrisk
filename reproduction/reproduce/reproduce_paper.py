@@ -1,9 +1,12 @@
-"""Recompute all manuscript numerical results and figure data/PDFs from results/ and data/."""
+"""Recompute the listed numerical summaries, figure data, and preview PDFs."""
 from __future__ import annotations
 
+import copy
 import csv
+import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -61,6 +64,51 @@ def write_dict_csv(path: Path, fieldnames: list[str], rows: list[dict]) -> None:
         w.writeheader()
         for r in rows:
             w.writerow({k: repr(v) if isinstance(v, float) else v for k, v in r.items()})
+
+
+def compute_tse_summaries() -> dict[str, float | int]:
+    package = str(PKG_ROOT.parent / "ordinvrisk-app")
+    sys.path.insert(0, package)
+    try:
+        from ordinvrisk import evaluate
+    finally:
+        sys.path.remove(package)
+
+    tse_dir = RESULTS_DIR / "tse_helpful"
+    params_base = json.loads((tse_dir / "params_base.json").read_text(encoding="utf-8"))
+    metrics = ("D_s", "D_u", "K", "original", "corrected", "D_tol")
+    noninvariant = {}
+    with (tse_dir / "results.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            params = copy.deepcopy(params_base)
+            item = int(row["item"])
+            nr, nf = int(row["n_r"]), int(row["n_f"])
+            if item:
+                params["theta_f"][item - 1] = float(row["theta_f"])
+            calculated = evaluate(params, nr, nf)
+            for metric in metrics:
+                if not abs(calculated[metric] - float(row[metric])) <= 1e-12:
+                    raise ValueError(f"Tse row {item}, {row['theta_f']}, {nr}, {nf}: {metric} differs")
+            if item:
+                key = (item, float(row["theta_f"]), nr, nf)
+                if key in noninvariant:
+                    raise ValueError(f"Duplicate Tse condition: {key}")
+                noninvariant[key] = calculated["corrected"]
+    if len(noninvariant) != 70:
+        raise ValueError(f"Expected 70 noninvariance conditions, found {len(noninvariant)}")
+    # The reported example varies one focal variance at a time with ratio 2.25.
+    original_sizes = [noninvariant[item, 2.25, 60, 150] for item in range(1, 8)]
+    balanced = [noninvariant[item, 2.25, 1000, 1000] for item in range(1, 8)]
+    with (tse_dir / "mc.csv").open(encoding="utf-8", newline="") as stream:
+        mc_rows = list(csv.DictReader(stream))
+    if len(mc_rows) != 11:
+        raise ValueError(f"Expected 11 Tse Monte Carlo checks, found {len(mc_rows)}")
+    return {
+        "original_sizes.corrected.min": min(original_sizes),
+        "original_sizes.corrected.max": max(original_sizes),
+        "n1000.corrected.max": max(balanced),
+        "mc.inside_99": sum(row["in_ci"] == "True" for row in mc_rows),
+    }
 
 
 def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
@@ -202,6 +250,25 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
     add("pooled.ratio05.count", "Section 4 (Pooled-variance t test)", int(pl_half.sum()))
     add("pooled.ratio05.selected.inside", "Section 4 (Pooled-variance t test)", int((pl_sel_in & pl_half).sum()))
     add("pooled.ratio05.original.inside", "Section 4 (Pooled-variance t test)", int((pl_orig_in & pl_half).sum()))
+
+    for stage in ("selection", "sealed"):
+        candidates = pd.read_csv(RESULTS_DIR / f"validation/pooled_{stage}_candidates.csv")
+        lower, upper = wilson99(candidates["mc_pooled_rejected"], candidates["mc_trials"])
+        observed = candidates["mc_pooled_rejected"] / candidates["mc_trials"]
+        methods = ("i", "ii") if stage == "selection" else ("i", "iii")
+        counts, errors = {}, {}
+        for method in methods:
+            estimates = candidates[f"candidate_{method}"]
+            counts[method] = int(((lower <= estimates) & (estimates <= upper)).sum())
+            errors[method] = float((estimates - observed).abs().max())
+        where = "Section 4 (Pooled-variance t test)"
+        if stage == "selection":
+            for method in methods:
+                add(f"pooled.selection.{method}.inside", where, counts[method])
+                add(f"pooled.selection.{method}.max_diff", where, errors[method])
+        else:
+            add("pooled.unselected.inside", where, min(counts.values()))
+            add("pooled.unselected.max_diff", where, max(errors.values()))
 
     # --- 6. Parameter recovery (76 configurations, 7,600 replications) ---
     sh = pd.read_csv(RESULTS_DIR / "recovery/shape_summary.csv")
@@ -525,6 +592,304 @@ def compute_all_numbers() -> tuple[list[dict], dict[str, list[dict]]]:
                 "Delta_star_absolute": abs(val_star),
             })
 
+    z95 = float(ndtri(0.975))
+    p = k_ok_n / inf_n
+    denom = 1.0 + z95**2 / inf_n
+    center = (p + z95**2 / (2.0 * inf_n)) / denom
+    half = z95 * math.sqrt(p * (1.0 - p) / inf_n + z95**2 / (4.0 * inf_n**2)) / denom
+    add("calibration.K.agreement.wilson95.lo", "Section 4 (Calibration formula)", center - half)
+    add("calibration.K.agreement.wilson95.hi", "Section 4 (Calibration formula)", center + half)
+    free_ll = pd.read_csv(
+        RESULTS_DIR / "bfi/latent_mean_comparison.csv",
+        usecols=["scale", "model", "free_ll"],
+        float_precision="round_trip",
+    ).set_index(["scale", "model"])["free_ll"]
+    for sc in "ACENO":
+        # Compare the two residual-variance models with the latent mean free in both.
+        lr_stat = 2.0 * (free_ll.loc[(sc, "M1")] - free_ll.loc[(sc, "M0")])
+        add(f"bfi.{sc}.strict_invariance.LR", "Section 5 (Strict invariance, 5 df)", float(lr_stat))
+    for key, value in compute_tse_summaries().items():
+        add(f"tse_helpful.{key}", "Tse Helpful example", value)
+
+    # --- 19. Additional pooled ratio=0.5 rescaled count ---
+    add("pooled.ratio05.normal_satt.inside", "Section 4 (Pooled-variance t test)", int((pl_norm_in & pl_half).sum()))
+
+    # --- 20. Group-specific loadings and thresholds (516 conditions) ---
+    pi = pd.read_csv(RESULTS_DIR / "validation/partial_invariance_conditions.csv")
+    pi_w_lo, pi_w_hi = wilson99(pi["mc_welch_rejected"], pi["mc_R"])
+    pi_w_rate = pi["mc_welch_rejected"] / pi["mc_R"]
+    pi_p_lo, pi_p_hi = wilson99(pi["mc_pooled_rejected"], pi["mc_R"])
+    pi_p_rate = pi["mc_pooled_rejected"] / pi["mc_R"]
+    pi["corr_in"] = (pi["corrected_welch"] >= pi_w_lo) & (pi["corrected_welch"] <= pi_w_hi)
+    pi["orig_in"] = (pi["original_welch"] >= pi_w_lo) & (pi["original_welch"] <= pi_w_hi)
+    pi["K_in"] = (pi["K"] >= pi_w_lo) & (pi["K"] <= pi_w_hi)
+    pi["rescaled_in"] = (pi["rescaled_pooled"] >= pi_p_lo) & (pi["rescaled_pooled"] <= pi_p_hi)
+    pi["corr_err_pp"] = np.abs(pi["corrected_welch"] - pi_w_rate) * 100.0
+    pi["orig_err_pp"] = np.abs(pi["original_welch"] - pi_w_rate) * 100.0
+    pi["K_err_pp"] = np.abs(pi["K"] - pi_w_rate) * 100.0
+    pi["rescaled_err_pp"] = np.abs(pi["rescaled_pooled"] - pi_p_rate) * 100.0
+
+    pi_main_ni = pi[(pi["grid"] == "main") & (pi["pattern"] != "P0")]
+    pi_main_p0 = pi[(pi["grid"] == "main") & (pi["pattern"] == "P0")]
+    pi_supp = pi[pi["grid"] == "supplementary"]
+
+    add("validation.total_known_param_conditions", "Section 1", int(len(eq) + len(fd) + len(cal) + len(pl) + len(pi)))
+    add("partial_inv.total_conditions", "Table 1 / Section 4 (Group-specific loadings and thresholds)", int(len(pi)))
+    add("partial_inv.main_noninv.count", "Abstract / Section 4 / Section 7.1", int(len(pi_main_ni)))
+    add("partial_inv.main_p0.count", "Section 4 / Section 7.1", int(len(pi_main_p0)))
+    add("partial_inv.supp.count", "Section 4 (Group-specific loadings and thresholds)", int(len(pi_supp)))
+    add("partial_inv.main_noninv.corrected.inside", "Abstract / Section 4 / Section 7.1", int(pi_main_ni["corr_in"].sum()))
+    add("partial_inv.main_noninv.corrected.mae_pp", "Abstract / Section 4 / Section 7.1", float(pi_main_ni["corr_err_pp"].mean()))
+    add("partial_inv.main_noninv.corrected.max_diff_pp", "Section 4 (Group-specific loadings and thresholds)", float(pi_main_ni["corr_err_pp"].max()))
+    add("partial_inv.main_p0.corrected.inside", "Section 4 / Section 7.1", int(pi_main_p0["corr_in"].sum()))
+    add("partial_inv.main_p0.corrected.mae_pp", "Section 4 / Section 7.1", float(pi_main_p0["corr_err_pp"].mean()))
+    add("partial_inv.all.corrected.inside", "Section 4 (Group-specific loadings and thresholds)", int(pi["corr_in"].sum()))
+    add("partial_inv.all.corrected.max_diff_pp", "Section 4 (Group-specific loadings and thresholds)", float(pi["corr_err_pp"].max()))
+    add("partial_inv.main_noninv.original.mae_pp", "Section 4 (Group-specific loadings and thresholds)", float(pi_main_ni["orig_err_pp"].mean()))
+    add("partial_inv.main_noninv.original.inside", "Section 4 (Group-specific loadings and thresholds)", int(pi_main_ni["orig_in"].sum()))
+    add("partial_inv.main_noninv.K.mae_pp", "Section 4 / Section 7.4", float(pi_main_ni["K_err_pp"].mean()))
+    add("partial_inv.main_noninv.K.inside", "Section 4 (Group-specific loadings and thresholds)", int(pi_main_ni["K_in"].sum()))
+    add("partial_inv.all.K.max_diff_pp", "Section 4 / Section 7.4", float(pi["K_err_pp"].max()))
+    add("partial_inv.all.corrected.cls10_misclass", "Section 4 (Group-specific loadings and thresholds)", int(((pi["corrected_welch"] >= 0.10) != (pi_w_rate >= 0.10)).sum()))
+    add("partial_inv.all.original.cls10_misclass", "Section 4 (Group-specific loadings and thresholds)", int(((pi["original_welch"] >= 0.10) != (pi_w_rate >= 0.10)).sum()))
+    add("partial_inv.all.K.cls10_misclass", "Section 4 / Section 7.4", int(((pi["K"] >= 0.10) != (pi_w_rate >= 0.10)).sum()))
+    add("partial_inv.all.rescaled_pooled.inside", "Section 4 (Group-specific loadings and thresholds)", int(pi["rescaled_in"].sum()))
+    add("partial_inv.all.rescaled_pooled.mae_pp", "Section 4 (Group-specific loadings and thresholds)", float(pi["rescaled_err_pp"].mean()))
+    add("partial_inv.all.E_min_min", "Section 4 (Group-specific loadings and thresholds)", float(pi["E_min"].min()))
+    add("partial_inv.all.alarm_count", "Section 4 (Group-specific loadings and thresholds)", int((pi["alarm"] == True).sum()))
+
+    # --- 21. K error decomposition (200 calibration conditions) ---
+    kd = pd.read_csv(RESULTS_DIR / "validation/calibration_error_decomposition.csv")
+    kd_mc = kd["mc_welch_rejected"] / kd["mc_R"]
+    add("k_decomp.step_ncp.mean_abs_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["K_delta"] - kd["K"]) * 100.0)))
+    add("k_decomp.step_df.mean_abs_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["original_welch"] - kd["K_delta"]) * 100.0)))
+    add("k_decomp.step_skew.mean_abs_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["corrected_welch"] - kd["original_welch"]) * 100.0)))
+    add("k_decomp.K.mae_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["K"] - kd_mc) * 100.0)))
+    add("k_decomp.original.mae_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["original_welch"] - kd_mc) * 100.0)))
+    add("k_decomp.corrected.mae_pp", "Section 4 (Error distribution)", float(np.mean(np.abs(kd["corrected_welch"] - kd_mc) * 100.0)))
+
+    # --- 22. Computing time benchmark (36 designs + design 32 repeat check) ---
+    tm = pd.read_csv(RESULTS_DIR / "timing/benchmark_designs.csv")
+    tm_meas = tm[tm["mc_100000_status"] == "measured"].copy()
+    tm_meas_rate = tm_meas["mc_100000_rejected"] / tm_meas["mc_100000_R"]
+    tm_meas_mcse_pp = np.sqrt(tm_meas_rate * (1.0 - tm_meas_rate) / tm_meas["mc_100000_R"]) * 100.0
+    tm_corr_diff_pp = np.abs(tm_meas["corrected_welch"] - tm_meas_rate) * 100.0
+    tm_speedup = tm["mc_1000_wall_median_s"] / tm["evaluate_wall_median_s"]
+
+    add("timing.n_designs", "Section 6 (Computing time)", int(len(tm)))
+    add("timing.evaluate.wall_min_s", "Section 6 (Computing time)", float(tm["evaluate_wall_median_s"].min()))
+    add("timing.evaluate.wall_max_s", "Section 6 (Computing time)", float(tm["evaluate_wall_median_s"].max()))
+    add("timing.mc1000.wall_min_s", "Section 6 (Computing time)", float(tm["mc_1000_wall_median_s"].min()))
+    add("timing.mc1000.wall_max_s", "Section 6 (Computing time)", float(tm["mc_1000_wall_median_s"].max()))
+    add("timing.speedup_mc1000.min", "Section 6 (Computing time)", float(tm_speedup.min()))
+    add("timing.speedup_mc1000.max", "Section 6 (Computing time)", float(tm_speedup.max()))
+    add("timing.mc100000.measured_count", "Section 6 (Computing time)", int(len(tm_meas)))
+    add("timing.mc100000.extrapolated_count", "Section 6 (Computing time)", int((tm["mc_100000_status"] == "extrapolated").sum()))
+    add("timing.mc100000.wall_min_s", "Section 6 (Computing time)", float(tm_meas["mc_100000_wall_s"].min()))
+    add("timing.mc100000.wall_max_s", "Section 6 (Computing time)", float(tm_meas["mc_100000_wall_s"].max()))
+    add("timing.mc100000.corrected_med_abs_diff_pp", "Section 6 (Computing time)", float(np.median(tm_corr_diff_pp)))
+    add("timing.mc100000.ref_mcse_med_pp", "Section 6 (Computing time)", float(np.median(tm_meas_mcse_pp)))
+
+    rep32 = pd.read_csv(RESULTS_DIR / "timing/repeat_check.csv").set_index("run_label")
+    rel_inc_32 = float(rep32.loc["batch_2_after", "mc_100000_wall_s"] / rep32.loc["batch_1_initial", "mc_100000_wall_s"] - 1.0)
+    add("timing.repeat32.mc100000_rel_increase", "Section 6 (Computing time)", rel_inc_32)
+
+    # --- 23. bfi multi-group WLSMV invariance tests ---
+    inv_m = pd.read_csv(RESULTS_DIR / "bfi/wlsmv_invariance_models.csv")
+    inv_l = pd.read_csv(RESULTS_DIR / "bfi/wlsmv_invariance_lrt.csv")
+    inv_m0 = inv_m[inv_m["model"] == "M0"].set_index("scale")
+    inv_m1_m0 = inv_l[(inv_l["from_model"] == "M0") & (inv_l["to_model"] == "M1")].set_index("scale")
+    add("bfi.wlsmv.m1_vs_m0.p_min", "Section 5", float(inv_m1_m0["p_value"].min()))
+    add("bfi.wlsmv.m1_vs_m0.p_max", "Section 5", float(inv_m1_m0["p_value"].max()))
+    add("bfi.wlsmv.m0.rmsea_min", "Section 5", float(inv_m0["rmsea_robust"].min()))
+    add("bfi.wlsmv.m0.rmsea_max", "Section 5", float(inv_m0["rmsea_robust"].max()))
+    add("bfi.wlsmv.m0.A.rmsea", "Section 5", float(inv_m0.loc["A", "rmsea_robust"]))
+
+    # --- 24. Agreeableness under other WLSMV measurement models ---
+    agm = pd.read_csv(RESULTS_DIR / "bfi/agreeableness_models.csv").set_index("scenario")
+    agfit = pd.read_csv(RESULTS_DIR / "bfi/agreeableness_model_fits.csv").set_index("model")
+    for sc in ("Aw", "B", "Bpsi", "C", "D"):
+        row_sc = agm.loc[sc]
+        k_m = int(row_sc["mc_rejected"])
+        n_m = int(row_sc["mc_R"])
+        m_lo, m_hi = wilson99_scalar(k_m, n_m)
+        add(f"bfi.A_models.{sc}.corrected", "Section 5 (Agreeableness under other measurement models)", float(row_sc["corrected"]))
+        add(f"bfi.A_models.{sc}.mc_rate", "Section 5 (Agreeableness under other measurement models)", k_m / n_m)
+        add(f"bfi.A_models.{sc}.mc_lo", "Section 5 (Agreeableness under other measurement models)", m_lo)
+        add(f"bfi.A_models.{sc}.mc_hi", "Section 5 (Agreeableness under other measurement models)", m_hi)
+    b_only = int(agm.loc["B", "paired_B_only"])
+    c_only = int(agm.loc["B", "paired_C_only"])
+    n_pair = int(agm.loc["B", "mc_R"])
+    p_diff = (c_only - b_only) / n_pair
+    # Sample variance of paired indicator difference d_i in {-1, 0, +1}
+    d_mean = (b_only - c_only) / n_pair
+    d_var = ((b_only + c_only) - n_pair * d_mean * d_mean) / (n_pair - 1)
+    p_se = math.sqrt(d_var / n_pair)
+    add("bfi.A_models.BC.paired_mc_diff_pp", "Section 5 (Agreeableness under other measurement models)", p_diff * 100.0)
+    add("bfi.A_models.BC.paired_mc_se_pp", "Section 5 (Agreeableness under other measurement models)", p_se * 100.0)
+    add("bfi.A_models.B.rmsea_robust", "Section 5 (Agreeableness under other measurement models)", float(agfit.loc["B", "rmsea_robust"]))
+    add("bfi.A_models.M0.rmsea_robust", "Section 5 (Agreeableness under other measurement models)", float(agfit.loc["M0", "rmsea_robust"]))
+    add("bfi.A_models.min_corrected", "Section 5 (Agreeableness under other measurement models)", float(agm["corrected"].min()))
+    add("bfi.A_models.max_corrected", "Section 5 (Agreeableness under other measurement models)", float(agm["corrected"].max()))
+
+    # --- 25. Accuracy with lavaan WLSMV estimates (8 conditions x 500 datasets) ---
+    wpc = pd.read_csv(RESULTS_DIR / "bfi/wlsmv_plugin_conditions.csv")
+    wpd = pd.read_csv(RESULTS_DIR / "bfi/wlsmv_plugin_datasets.csv")
+    add("wlsmv_plugin.total_fits", "Section 5 (Accuracy with lavaan WLSMV estimates)", int(len(wpd)))
+    add("wlsmv_plugin.usable_fits", "Section 5 (Accuracy with lavaan WLSMV estimates)", int(((wpd["category"] == "usable") & (wpd["interval_status"] == "Available")).sum()))
+    wp_stats = {}
+    for _, crow in wpc.iterrows():
+        cid = int(crow["condition"])
+        t_app = float(crow["truth_approximation"])
+        sub = wpd[wpd["condition"] == cid]
+        err = sub["corrected"] - t_app
+        cov_i = float(((sub["interval_lower"] <= t_app) & (t_app <= sub["interval_upper"])).mean())
+        miss_above = int((sub["interval_upper"] < t_app).sum())
+        miss_below = int((sub["interval_lower"] > t_app).sum())
+        wp_stats[cid] = {
+            "bias_i": float(err.mean()),
+            "rmse_i": float(np.sqrt(np.mean(err ** 2))),
+            "mean_width": float((sub["interval_upper"] - sub["interval_lower"]).mean()),
+            "cov_i": cov_i,
+            "miss_above": miss_above,
+            "miss_total": miss_above + miss_below,
+        }
+    eq_cids = [0, 1, 2, 3, 4, 5]
+    add("wlsmv_plugin.equal.min_bias_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", min(wp_stats[c]["bias_i"] for c in eq_cids))
+    add("wlsmv_plugin.equal.max_bias_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", max(wp_stats[c]["bias_i"] for c in eq_cids))
+    add("wlsmv_plugin.equal.min_cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", min(wp_stats[c]["cov_i"] for c in eq_cids))
+    add("wlsmv_plugin.equal.max_cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", max(wp_stats[c]["cov_i"] for c in eq_cids))
+    add("wlsmv_plugin.cond0.cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[0]["cov_i"])
+    add("wlsmv_plugin.cond1.cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[1]["cov_i"])
+    max_cov_drop_pp = max((cov_counts[c][0] / cov_counts[c][2] - wp_stats[c]["cov_i"]) * 100.0 for c in eq_cids)
+    add("wlsmv_plugin.equal.max_cov_drop_vs_ml_pp", "Section 5 (Accuracy with lavaan WLSMV estimates)", max_cov_drop_pp)
+    add("wlsmv_plugin.cond6.bias_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[6]["bias_i"])
+    add("wlsmv_plugin.cond7.bias_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[7]["bias_i"])
+    add("wlsmv_plugin.cond6.cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[6]["cov_i"])
+    add("wlsmv_plugin.cond6.rmse_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[6]["rmse_i"])
+    add("wlsmv_plugin.cond6.mean_width", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[6]["mean_width"])
+    add("wlsmv_plugin.cond7.cov_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[7]["cov_i"])
+    add("wlsmv_plugin.cond1.misses_above_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[1]["miss_above"])
+    add("wlsmv_plugin.cond1.misses_total_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[1]["miss_total"])
+    add("wlsmv_plugin.cond7.misses_above_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[7]["miss_above"])
+    add("wlsmv_plugin.cond7.misses_total_i", "Section 5 (Accuracy with lavaan WLSMV estimates)", wp_stats[7]["miss_total"])
+
+    # --- 26. Second-order and parameter-sampling intervals (14 conditions x 500 datasets; Table S1) ---
+    icc = pd.read_csv(RESULTS_DIR / "bfi/interval_comparison_conditions.csv")
+    icr = pd.read_csv(RESULTS_DIR / "bfi/interval_comparison_replications.csv")
+    add("intervals.total_datasets", "Section 5 / Online Resource 1 (Section S2)", int(len(icr)))
+    all_avail = ((icr["d1_status"] == "available") & (icr["d2_status"] == "available") & (icr["ps_status"] == "available")).sum()
+    add("intervals.all_available_count", "Online Resource 1 (Section S2)", int(all_avail))
+
+    ic_stats: dict[tuple[int, str], dict[str, float]] = {}
+    d1_cpu_means, d2_ps_cpu_means = [], []
+    near05_ks = [2, 3, 4, 5, 10, 11, 12, 13]
+    near05_dist_pp = []
+    near05_mcse_pp = []
+    d1_mcse_shifts_pp = []
+    ps_switch_count = 0
+    ps_switch_hi_pcts = []
+
+    for _, crow in icc.iterrows():
+        k_id = int(crow["condition"])
+        t_app = float(crow["truth_approximation"])
+        t_mc = int(crow["truth_mc_rejections"]) / int(crow["truth_mc_trials"])
+        mcse_ii = math.sqrt(t_mc * (1.0 - t_mc) / int(crow["truth_mc_trials"]))
+        add(f"intervals.k{k_id}.truth_approx", f"Table S1 (k={k_id})", t_app)
+        sub = icr[icr["condition"] == k_id]
+        for m_name in ("d1", "d2", "ps"):
+            lo = sub[f"{m_name}_lo"].to_numpy(dtype=float)
+            hi = sub[f"{m_name}_hi"].to_numpy(dtype=float)
+            cov_i = float(np.mean((lo <= t_app) & (t_app <= hi)))
+            cov_ii = float(np.mean((lo <= t_mc) & (t_mc <= hi)))
+            miss_above = float(np.mean(hi < t_app))
+            miss_below = float(np.mean(lo > t_app))
+            width_pp = float(np.mean(hi - lo) * 100.0)
+            cpu_mean = float(sub[f"{m_name}_cpu_s"].mean())
+            ic_stats[(k_id, m_name)] = {
+                "cov_i": cov_i, "cov_ii": cov_ii,
+                "miss_above": miss_above, "miss_below": miss_below,
+                "width_pp": width_pp, "cpu_mean": cpu_mean,
+            }
+            add(f"intervals.k{k_id}.{m_name}.cov_i", f"Table S1 (k={k_id}, {m_name.upper()})", cov_i)
+            add(f"intervals.k{k_id}.{m_name}.width_pp", f"Table S1 (k={k_id}, {m_name.upper()})", width_pp)
+            add(f"intervals.k{k_id}.{m_name}.miss_above_i", f"Table S1 (k={k_id}, {m_name.upper()})", miss_above)
+            add(f"intervals.k{k_id}.{m_name}.miss_below_i", f"Table S1 (k={k_id}, {m_name.upper()})", miss_below)
+            add(f"intervals.k{k_id}.{m_name}.cov_ii", f"Table S1 (k={k_id}, {m_name.upper()})", cov_ii)
+            if m_name == "d1":
+                d1_cpu_means.append(cpu_mean)
+            else:
+                d2_ps_cpu_means.append(cpu_mean)
+        if k_id in near05_ks:
+            near05_dist_pp.append(max(abs(t_app - 0.05), abs(t_mc - 0.05)) * 100.0)
+            near05_mcse_pp.append(mcse_ii * 100.0)
+            for m_name in ("d1", "ps"):
+                lo = sub[f"{m_name}_lo"].to_numpy(dtype=float)
+                hi = sub[f"{m_name}_hi"].to_numpy(dtype=float)
+                c_mid = float(np.mean((lo <= t_mc) & (t_mc <= hi)))
+                c_lo = float(np.mean((lo <= t_mc - 2.0 * mcse_ii) & (t_mc - 2.0 * mcse_ii <= hi)))
+                c_hi = float(np.mean((lo <= t_mc + 2.0 * mcse_ii) & (t_mc + 2.0 * mcse_ii <= hi)))
+                if m_name == "d1":
+                    d1_mcse_shifts_pp.append(max(abs(c_lo - c_mid), abs(c_hi - c_mid)) * 100.0)
+                else:
+                    if min(c_lo, c_mid, c_hi) == 0.0 and max(c_lo, c_mid, c_hi) > 0.96:
+                        ps_switch_count += 1
+                        ps_switch_hi_pcts.append(max(c_lo, c_mid, c_hi) * 100.0)
+
+    small_above05 = [1, 7, 9]
+    near05_obs = [2, 4, 10, 12]
+    near05_300 = [3, 5, 11, 13]
+    remaining_obs = [0, 6, 8]
+    add("intervals.small_above05.d1.cov_i_min", "Section 5 (Second-order and parameter-sampling intervals)", min(ic_stats[(k, "d1")]["cov_i"] for k in small_above05))
+    add("intervals.small_above05.d1.cov_i_max", "Section 5 (Second-order and parameter-sampling intervals)", max(ic_stats[(k, "d1")]["cov_i"] for k in small_above05))
+    add("intervals.small_above05.ps.cov_i_min", "Section 5 / Section 7.4", min(ic_stats[(k, "ps")]["cov_i"] for k in small_above05))
+    add("intervals.small_above05.ps.cov_i_max", "Section 5 / Section 7.4", max(ic_stats[(k, "ps")]["cov_i"] for k in small_above05))
+    add("intervals.near05.d1_d2.cov_i_min", "Section 5 (Second-order and parameter-sampling intervals)", min(ic_stats[(k, m)]["cov_i"] for k in near05_ks for m in ("d1", "d2")))
+    add("intervals.near05.d1_d2.cov_i_max", "Section 5 (Second-order and parameter-sampling intervals)", max(ic_stats[(k, m)]["cov_i"] for k in near05_ks for m in ("d1", "d2")))
+    add("intervals.near05_obs.ps.cov_i_min", "Section 5 (Second-order and parameter-sampling intervals)", min(ic_stats[(k, "ps")]["cov_i"] for k in near05_obs))
+    add("intervals.near05_obs.ps.cov_i_max", "Section 5 (Second-order and parameter-sampling intervals)", max(ic_stats[(k, "ps")]["cov_i"] for k in near05_obs))
+    add("intervals.near05_300.ps.cov_i_min", "Section 5 (Second-order and parameter-sampling intervals)", min(ic_stats[(k, "ps")]["cov_i"] for k in near05_300))
+    add("intervals.near05_300.ps.cov_i_max", "Section 5 (Second-order and parameter-sampling intervals)", max(ic_stats[(k, "ps")]["cov_i"] for k in near05_300))
+    add("intervals.null_obs.ps.miss_pct_min", "Section 7.4", min((1.0 - ic_stats[(k, "ps")]["cov_i"]) * 100.0 for k in (4, 12)))
+    add("intervals.null_obs.ps.miss_pct_max", "Section 7.4", max((1.0 - ic_stats[(k, "ps")]["cov_i"]) * 100.0 for k in (4, 12)))
+    add("intervals.remaining_obs.cov_i_min", "Section 5 (Second-order and parameter-sampling intervals)", min(ic_stats[(k, m)]["cov_i"] for k in remaining_obs for m in ("d1", "d2", "ps")))
+    add("intervals.remaining_obs.cov_i_max", "Section 5 (Second-order and parameter-sampling intervals)", max(ic_stats[(k, m)]["cov_i"] for k in remaining_obs for m in ("d1", "d2", "ps")))
+    add("intervals.cpu.d1_max_s", "Section 5 (Second-order and parameter-sampling intervals)", max(d1_cpu_means))
+    add("intervals.cpu.d2_ps_min_s", "Section 5 (Second-order and parameter-sampling intervals)", min(d2_ps_cpu_means))
+    add("intervals.cpu.d2_ps_max_s", "Section 5 (Second-order and parameter-sampling intervals)", max(d2_ps_cpu_means))
+    add("intervals.near05.truth_dist_max_pp", "Online Resource 1 (Table S1 Note)", max(near05_dist_pp))
+    add("intervals.near05.truth_mcse_pp", "Online Resource 1 (Table S1 Note)", float(np.mean(near05_mcse_pp)))
+    add("intervals.near05.truth_2mcse_pp", "Section 5 (Second-order and parameter-sampling intervals)", 2.0 * float(np.mean(near05_mcse_pp)))
+    add("intervals.near05.d1_mcse_shift_max_pp", "Section 5 / Table S1 Note", max(d1_mcse_shifts_pp))
+    add("intervals.near05.ps_switch_count", "Section 5 / Table S1 Note", int(ps_switch_count))
+    add("intervals.near05.ps_switch_hi_min_pct", "Section 5 / Table S1 Note", min(ps_switch_hi_pcts))
+
+    # --- 27. Stress test: 228 difficult conditions and 160 independent conditions ---
+    st_diff = pd.read_csv(RESULTS_DIR / "stress_test/difficult_conditions.csv")
+    st_ex = st_diff[st_diff["subset"] == "exact_short"]
+    st_mc = st_diff[st_diff["subset"] == "mc_multi"]
+    ex_err_pp = np.abs(st_ex["corrected_welch"] - st_ex["exact_welch"]) * 100.0
+    mc_err_pp = np.abs(st_mc["corrected_welch"] - (st_mc["mc_welch_rejected"] / st_mc["mc_R"])) * 100.0
+    st_ref = np.where(st_diff["subset"] == "exact_short", st_diff["exact_welch"], st_diff["mc_welch_rejected"] / st_diff["mc_R"])
+    st_fail = (np.abs(st_diff["corrected_welch"] - st_ref) * 100.0) > 2.0
+    st_flag = (st_diff["E_min"] < 2.0) | (st_diff["clipped"] == True)
+
+    add("stress.difficult.count", "Section 7.4", int(len(st_diff)))
+    add("stress.difficult.exact.max_err_pp", "Section 7.4", float(ex_err_pp.max()))
+    add("stress.difficult.mc.max_err_pp", "Section 7.4", float(mc_err_pp.max()))
+    add("stress.difficult.fail_gt2pp_count", "Section 7.4", int(st_fail.sum()))
+    add("stress.difficult.diag_flagged_fail_count", "Section 7.4", int((st_fail & st_flag).sum()))
+
+    st_ind = pd.read_csv(RESULTS_DIR / "stress_test/independent_conditions.csv")
+    ind_err_pp = np.abs(st_ind["corrected_welch"] - (st_ind["mc_welch_rejected"] / st_ind["mc_R"])) * 100.0
+    ind_fail = ind_err_pp > 2.0
+    ind_flag = (st_ind["E_min"] < 2.0) | (st_ind["clipped"] == True)
+    add("stress.independent.count", "Section 7.4", int(len(st_ind)))
+    add("stress.independent.fail_gt2pp_count", "Section 7.4", int(ind_fail.sum()))
+    add("stress.independent.diag_flagged_fail_count", "Section 7.4", int((ind_fail & ind_flag).sum()))
+    add("stress.independent.diag_flagged_count", "Section 7.4", int(ind_flag.sum()))
+    add("stress.independent.diag_flagged_rate", "Section 7.4", float(ind_flag.mean()))
+
     fig_data = {
         "Figure_1": fig1_rows,
         "Figure_3": fig3_rows,
@@ -652,15 +1017,42 @@ def plot_figures(fig_data: dict[str, list[dict]]) -> None:
     plt.close(fig)
 
 
+def merge_manuscript_map(records: list[dict]) -> list[dict]:
+    map_path = Path(__file__).resolve().parent / "manuscript_map.csv"
+    primary_map: dict[str, tuple[str, str]] = {}
+    if map_path.is_file():
+        with map_path.open("r", encoding="utf-8", newline="") as fh:
+            for row in csv.DictReader(fh):
+                rid = row["id"].strip()
+                if rid and rid not in primary_map:
+                    primary_map[rid] = (row["manuscript_text"], row["rounding_rule"])
+    merged = []
+    for rec in records:
+        mt, rr = primary_map.get(rec["id"], ("", ""))
+        merged.append({
+            "id": rec["id"],
+            "location": rec["location"],
+            "value": rec["value"],
+            "manuscript_text": mt,
+            "rounding_rule": rr,
+        })
+    return merged
+
+
 def main() -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     records, fig_data = compute_all_numbers()
-    write_dict_csv(OUTPUT_DIR / "numbers.csv", ["id", "location", "value"], records)
+    merged_records = merge_manuscript_map(records)
+    write_dict_csv(
+        OUTPUT_DIR / "numbers.csv",
+        ["id", "location", "value", "manuscript_text", "rounding_rule"],
+        merged_records,
+    )
     for name, rows in fig_data.items():
         write_dict_csv(FIG_DIR / f"{name}_data.csv", list(rows[0].keys()), rows)
     plot_figures(fig_data)
-    print(f"recomputed_numbers={len(records)} figures={len(fig_data)}")
+    print(f"recomputed_numbers={len(merged_records)} figures={len(fig_data)}")
     return 0
 
 

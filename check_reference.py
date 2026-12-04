@@ -14,7 +14,12 @@ import pandas as pd
 import scipy
 
 FORMULA_KEYS = ("D_s", "D_u", "K", "original", "corrected", "D_tol")
-PROB_KEYS = ("K", "original", "corrected")
+DIAGNOSTIC_KEYS = ("min_category_prob", "var_r", "var_f", "skew_r", "skew_f")
+POOLED_KEYS = ("original", "rescaled", "edgeworth", "h", "df_effective")
+EXTRA_KEYS = ("baseline", "delta_risk", *(f"diagnostics.{k}" for k in DIAGNOSTIC_KEYS),
+              *(f"pooled.{k}" for k in POOLED_KEYS))
+PROB_KEYS = ("K", "original", "corrected", "baseline", "pooled.original",
+             "pooled.rescaled", "pooled.edgeworth", "diagnostics.min_category_prob")
 ABS_TOL = 1e-9
 REL_TOL = 1e-9
 REL_THRESHOLD = 1e-6
@@ -61,19 +66,28 @@ def _flatten_numeric(obj, prefix: str = "") -> dict[str, float]:
 
 
 def compute_current(inputs_path: Path, fit_csv_path: Path, work_dir: Path | None = None) -> dict:
-    from ordinvrisk import evaluate, fit_m1, risk_interval_delta
+    from ordinvrisk import evaluate, fit_m1, pooled_risk, risk_interval_delta
 
     inputs = json.loads(inputs_path.read_text(encoding="utf-8"))
     formula_results: dict[str, dict] = {}
     for case in inputs["cases"]:
         cid = case["id"]
+        expanded = case.get("check_pooled", False)
+        keys = FORMULA_KEYS + EXTRA_KEYS if expanded else FORMULA_KEYS
         try:
             res = evaluate(case["params"], case["n_r"], case["n_f"])
-            formula_results[cid] = {k: float(res[k]) for k in FORMULA_KEYS}
+            row = {k: "not_applicable" if expanded and k == "D_u" and res[k] is None else float(res[k])
+                   for k in FORMULA_KEYS}
+            if expanded:
+                pooled = pooled_risk(case["params"], case["n_r"], case["n_f"])
+                row.update(baseline=float(res["baseline"]), delta_risk=float(res["delta_risk"]))
+                row.update({f"diagnostics.{k}": float(res["diagnostics"][k]) for k in DIAGNOSTIC_KEYS})
+                row.update({f"pooled.{k}": float(pooled[k]) for k in POOLED_KEYS})
+            formula_results[cid] = row
         except Exception as exc:
             formula_results[cid] = {
                 "error": f"{type(exc).__name__}: {exc}",
-                **{k: "numerical_failure" for k in FORMULA_KEYS},
+                **{k: "numerical_failure" for k in keys},
             }
 
     df = pd.read_csv(fit_csv_path)
@@ -188,12 +202,16 @@ def compare_results(current: dict, reference: dict) -> tuple[dict, int]:
         if not isinstance(ref_case, dict):
             return {"error": f"Reference formula case '{cid}' is not an object."}, 2
         case_out = {}
-        for k in FORMULA_KEYS:
+        expanded = any(k in obj for k in EXTRA_KEYS for obj in (cur_case, ref_case))
+        keys = FORMULA_KEYS + EXTRA_KEYS if expanded else FORMULA_KEYS
+        for k in keys:
             if k not in ref_case:
                 return {"error": f"Reference missing key '{k}' in case '{cid}'."}, 2
             if k not in cur_case:
                 return {"error": f"Current results missing key '{k}' in case '{cid}'."}, 2
             entry = compare_formula_value(k, cur_case[k], ref_case[k])
+            if expanded and entry["status"] == "not_compared" and cur_case[k] != ref_case[k]:
+                entry["status"] = "inconsistent"
             case_out[k] = entry
             st = entry["status"]
             if st == "consistent":

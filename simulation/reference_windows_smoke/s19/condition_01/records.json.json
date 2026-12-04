@@ -1,0 +1,41 @@
+[
+  {
+    "k": 1,
+    "r": 0,
+    "part": "L",
+    "pre_class": "usable_fit",
+    "error_message": null,
+    "D1": {
+      "status": "available",
+      "reason": null,
+      "point": 0.05325886290345294,
+      "lower": 0.0427252472477363,
+      "upper": 0.0662098483209392,
+      "se_g": 0.11808326947453056
+    },
+    "D2": {
+      "status": "available",
+      "reason": null,
+      "point": 0.05214521468446485,
+      "lower": 0.0406061417478306,
+      "upper": 0.06673526205371391,
+      "c": -2.9001688938430377,
+      "v": 0.0178983825482628,
+      "tr_HV": 0.04461483748864627,
+      "tr_HV2": 0.0079094480369364
+    },
+    "PS": {
+      "status": "available",
+      "reason": null,
+      "point": 0.052913479300567806,
+      "lower": 0.05000602066401141,
+      "upper": 0.07148682462068219,
+      "n_valid": 2000,
+      "n_invalid": 0,
+      "invalid_rate": 0,
+      "M": 2000
+    },
+    "l_regression": null,
+    "hessian_check": null
+  }
+]

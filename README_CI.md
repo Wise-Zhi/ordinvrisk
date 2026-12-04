@@ -1,6 +1,8 @@
 # Cross-Platform CI Check for `ordinvrisk`
 
-This repository packages the release snapshots of `ordinvrisk-app` (Python) and `ordinvrisk-R` (R) together with a GitHub Actions workflow (`.github/workflows/cross-platform.yml`) to check numerical consistency and package tests across `windows-latest`, `macos-latest` (Apple silicon), and `ubuntu-latest`.
+This repository packages the release snapshots of `ordinvrisk-app` (Python) and `ordinvrisk-R` (R) together with a GitHub Actions workflow (`.github/workflows/cross-platform.yml`) for Python checks, R checks, cross-language comparisons, reproduction of numerical summaries and figure data, and simulation smoke runs across `windows-latest`, `macos-latest` (Apple silicon), and `ubuntu-latest`.
+
+`fit_input.csv` contains simulated responses generated from `ordinvrisk-app/examples/parameters.json` with `n_r = n_f = 500`, `PCG64(20261126)`, and `_frozen/generator.draw`.
 
 ## How to Run and Download Artifacts
 
@@ -11,11 +13,27 @@ This repository packages the release snapshots of `ordinvrisk-app` (Python) and 
    - `results-windows-latest-r`, `results-macos-latest-r`, `results-ubuntu-latest-r`
    - `results-cross-language-summary` (per-platform Python vs. R formula comparison; outputs `not_compared` with exit code `0` if either artifact is absent)
    - `results-windows-latest-reproduction`, `results-macos-latest-reproduction`, `results-ubuntu-latest-reproduction` (from the `reproduction` job, which runs `reproduction/reproduce/reproduce_paper.py` and compares `reproduction/output/numbers.csv` against `reproduction/reference_windows_numbers.csv`, producing `compare_numbers_<os>.json`)
-   - `results-windows-latest-simulation-smoke`, `results-macos-latest-simulation-smoke`, `results-ubuntu-latest-simulation-smoke` (from the `simulation-smoke` job, which runs reduced-scale smoke checks for studies 02, 03, 04, and 06 and compares them against `simulation/reference_windows_smoke/`, producing `compare_smoke_<os>.json` and `smoke_out/`)
+   - `results-windows-latest-simulation-smoke`, `results-macos-latest-simulation-smoke`, `results-ubuntu-latest-simulation-smoke` contain reduced-scale results for studies 02, 03, 04, 06, 13 and 16, and JSON comparisons against `simulation/reference_windows_smoke/`.
+   - `results-windows-latest-simulation-smoke-r`, `results-macos-latest-simulation-smoke-r`, `results-ubuntu-latest-simulation-smoke-r` contain reduced-scale results for studies 15, 18 and 19 and the `risk_core.json` fixed-point comparison for the C and R interfaces. Both interfaces are built on each runner.
 4. Inside each artifact, inspect:
    - `summary_<os>_<lang>.json`: final label, step exit codes, and notes (e.g. `exact_equality_only` or R `WARNING`/`NOTE` entries).
    - `compare_<os>_python.json` or `compare_<os>_r_nolavaan.json` / `compare_<os>_r_lavaan.json`: per-case formula diffs and fitting-class diffs.
    - `status_<os>_<lang>.json`: raw exit codes for every step.
+
+## Runtime estimates per runner
+
+The estimates below use Windows execution times for the study commands, both risk-library builds and the paper replay, with allowance for setup, package installation, tests and artifact upload. Setup allowances are estimates. The current edition's new studies and both compiled interfaces have been run on Windows only. Results for macOS and Linux will come from GitHub Actions after push.
+
+| Job | Estimated wall time | Timeout |
+|---|---:|---:|
+| `python` | 10–15 min | 30 min |
+| `r` | 15–25 min | 30 min |
+| `summary` | 2–5 min | 15 min |
+| `reproduction` | 5–10 min | 30 min |
+| `simulation-smoke` | 5–10 min | 30 min |
+| `simulation-smoke-r` | 10–20 min | 30 min |
+
+The five new Windows commands took about 2.3, 9.0, 2.7, 5.5 and 104.3 seconds per command at the slower of their two timings. The two simulation jobs compare structured results, omitting recorded CPU and wall-clock timings from the new outputs. For the fixed risk points, each compiled interface is compared to its own language reference. The maximum allowed absolute differences are `1e-12` for risk and `1e-9` for logit risk in the interior range `[1e-12, 1 - 1e-12]`.
 
 ## Label Rules
 

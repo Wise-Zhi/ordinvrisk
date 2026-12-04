@@ -1,0 +1,7 @@
+{
+  "grid": "grids/agreeableness_alternative_models.json",
+  "replications": 100000,
+  "diagnostic_replications": 1000,
+  "block_replications": 2500,
+  "smoke_diagnostic_replications": 200
+}

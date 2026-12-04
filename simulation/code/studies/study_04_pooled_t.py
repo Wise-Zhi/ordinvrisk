@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_env_key, "1")
 
 CODE_DIR = Path(__file__).resolve().parents[1]
@@ -46,6 +46,7 @@ def main() -> int:
         rows.append({"ordinal": entry["ordinal"], "full_grid_id": entry["full_grid_id"],
                      "selected_rate": ana["candidates"][cand]["rate"],
                      "original_pooled_rate": ana["original"]["rates"]["pooled"],
+                     "normal_satt_rate": ana["candidates"]["ii"]["normal_rate"],
                      "counts": counts, "comparison": comp})
         core._rate.PATHS.clear()
     summary = {"study": cfg["study"], "conditions": len(rows), "wall_seconds": time.perf_counter() - t0}

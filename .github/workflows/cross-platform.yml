@@ -20,7 +20,7 @@ jobs:
   python:
     name: Python (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          python -m pytest ordinvrisk-app/tests/test_release.py -v --junitxml="results/pytest_${{ matrix.os }}.xml" > "results/pytest_${{ matrix.os }}.log" 2>&1
+          python -m pytest ordinvrisk-app/tests -v --junitxml="results/pytest_${{ matrix.os }}.xml" > "results/pytest_${{ matrix.os }}.log" 2>&1
           code=$?
           cat "results/pytest_${{ matrix.os }}.log"
           python - <<PY
@@ -216,7 +216,7 @@ jobs:
   r:
     name: R (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -598,9 +598,96 @@ jobs:
           mkdir -p results_smoke
           python -B ci/compare_smoke.py --reference-dir simulation/reference_windows_smoke --actual-dir results_smoke/smoke_out --out "results_smoke/compare_smoke_${{ matrix.os }}.json"
 
+      - name: Run new Python simulation smoke commands
+        shell: bash
+        run: |
+          (cd simulation && python -B code/studies/study_13_group_noninvariance.py --out ../results_smoke/smoke_out/s13 --max-conditions 1 --replications 4)
+          (cd simulation && python -B code/studies/study_14_calibration_decomposition.py --out ../results_smoke/smoke_out/s14 --max-conditions 1 --replications 4 --timing-measurements 1)
+          (cd simulation && python -B code/studies/study_16_failure_diagnostics.py --out ../results_smoke/smoke_out/s16 --max-conditions 1 --replications 4)
+
+      - name: Compare new Python smoke outputs
+        if: always()
+        shell: bash
+        run: |
+          python -B ci/compare_new_smoke.py --study s13 s16 --reference-dir simulation/reference_windows_smoke --actual-dir results_smoke/smoke_out --out results_smoke/compare_new_smoke.json
+
       - name: Upload simulation smoke results artifact
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: results-${{ matrix.os }}-simulation-smoke
           path: results_smoke/
+
+  simulation-smoke-r:
+    name: R Simulation Smoke and Risk Core (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up R 4.6.2
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.2"
+
+      - name: Install simulation dependencies
+        shell: bash
+        run: |
+          python -m pip install -c ci/constraints-py312.txt numpy scipy pandas
+          R CMD INSTALL ordinvrisk-R
+          Rscript --vanilla - <<'RS'
+          options(repos = c(CRAN = "https://cloud.r-project.org"))
+          if (!requireNamespace("lavaan", quietly = TRUE) || packageVersion("lavaan") != "0.7.3") {
+            install.packages("lavaan")
+          }
+          if (!requireNamespace("lavaan", quietly = TRUE) || packageVersion("lavaan") != "0.7.3") {
+            install.packages(c("mnormt", "numDeriv", "pbivnorm", "quadprog"))
+            install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source")
+          }
+          stopifnot(getRversion() == "4.6.2", packageVersion("lavaan") == "0.7.3",
+                    packageVersion("ordinvrisk") == "1.1.1")
+          RS
+
+      - name: Build and compare both risk core interfaces
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            rtools_path=$(cygpath -u "${RTOOLS45_HOME:-${SystemDrive:-${SYSTEMDRIVE:?}}/rtools45}")
+            export PATH="$rtools_path/x86_64-w64-mingw32.static.posix/bin:$rtools_path/usr/bin:$PATH"
+          fi
+          python -B simulation/code/cpp/build_risk_core.py --out results_r_smoke/build
+          python -B ci/compare_risk_core.py --build-dir results_r_smoke/build --out results_r_smoke/risk_core.json
+
+      - name: Run new R-backed simulation smoke commands
+        shell: bash
+        run: |
+          (cd simulation && python -B code/studies/study_15_multigroup_invariance.py --out ../results_r_smoke/smoke_out/s15 --max-conditions 1 --replications 4)
+          (cd simulation && python -B code/studies/study_17_agreeableness_alternative_models.py --out ../results_r_smoke/smoke_out/s17 --smoke --replications 4)
+          (cd simulation && python -B code/studies/study_18_lavaan_plugin_coverage.py --out ../results_r_smoke/smoke_out/s18 --max-conditions 1 --replications 1)
+          (cd simulation && python -B code/studies/study_19_interval_comparison.py --out ../results_r_smoke/smoke_out/s19 --start-condition 1 --max-conditions 1 --replications 1)
+
+      - name: Compare R-backed smoke outputs
+        if: always()
+        shell: bash
+        run: |
+          python -B ci/compare_new_smoke.py --study s15 s18 s19 --reference-dir simulation/reference_windows_smoke --actual-dir results_r_smoke/smoke_out --out results_r_smoke/compare_new_smoke.json
+
+      - name: Upload R simulation and risk core results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results-${{ matrix.os }}-simulation-smoke-r
+          path: |
+            results_r_smoke/*.json
+            results_r_smoke/*.csv
+            results_r_smoke/smoke_out/

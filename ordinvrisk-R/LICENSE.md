@@ -1,5 +1,5 @@
 Code (all .py and .R files) is licensed under the MIT License.
-All other files (data, documentation, and screenshots) are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+All other files (data and documentation) are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
 
 MIT License
 

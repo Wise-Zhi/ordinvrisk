@@ -1,0 +1,13 @@
+{
+  "hard_grid": "grids/hard_ordinal_conditions.json",
+  "replications": 10000,
+  "scales": [
+    "A",
+    "C",
+    "E",
+    "N",
+    "O"
+  ],
+  "r_version": "4.6.2",
+  "lavaan_version": "0.7-3"
+}

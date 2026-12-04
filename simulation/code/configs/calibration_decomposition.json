@@ -1,0 +1,8 @@
+{
+  "calibration_config": "study_03_calibration.json",
+  "published_input": "../../../reproduction/results/validation/calibration_conditions.csv",
+  "timing_grid": "grids/calibration_timing.json",
+  "timing_mc_replications": [1000, 10000, 100000],
+  "timing_mc_seed": 20261138,
+  "timing_large_mc_seed": 20261142
+}

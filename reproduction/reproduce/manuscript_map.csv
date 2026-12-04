@@ -1,0 +1,687 @@
+id,location,manuscript_text,rounding_rule,match_anchor
+full_design.completed,manuscript:Abstract,200,int,In {NUM} validation conditions
+full_design.corrected.inside,manuscript:Abstract,194,int,Monte Carlo interval in {NUM} (largest
+full_design.corrected.max_diff,manuscript:Abstract,1.44,pct:d=2,largest difference {NUM} percentage points
+partial_inv.main_noninv.count,manuscript:Abstract,360,int,in {NUM} frozen conditions
+partial_inv.main_noninv.corrected.inside,manuscript:Abstract,356,int,did so in {NUM} (mean
+partial_inv.main_noninv.corrected.mae_pp,manuscript:Abstract,.08,pp:d=2,mean absolute error {NUM} points
+bfi.A.corrected,manuscript:Abstract,10.7%,pct:d=1,Agreeableness was {NUM} if
+bfi.A_models.B.corrected,manuscript:Abstract,31.8%,pct:d=1,equal but {NUM} under
+bfi.A.nr,manuscript:Section 1,896,int,bfi data ({NUM} men
+bfi.A.nf,manuscript:Section 1,"1,813",int,men and {NUM} women
+bfi.A.corrected,manuscript:Section 1,10.7%,pct:d=1,significant in {NUM} of samples
+bfi.A.delta_lo,manuscript:Section 1,6.8,pct:d=1,95% CI {NUM}–
+bfi.A.delta_hi,manuscript:Section 1,16.3%,pct:d=1,"–{NUM}), although"
+bfi.A.D_u,manuscript:Section 1,.035,prop:d=3,unsigned dMACS is only {NUM};
+bfi.A.300.corrected,manuscript:Section 1,6.3%,pct:d=1,same parameters imply {NUM}.
+bfi.A_models.B.corrected,manuscript:Section 1,31.8%,pct:d=1,thresholds implies {NUM} at
+validation.total_known_param_conditions,manuscript:Section 1,"1,216",int,"simulated, {NUM} conditions with known"
+recovery.n_shapes,manuscript:Section 1,76,int,and {NUM} configurations in which
+design.full_size,manuscript:Section 4,"46,080",int,full design of {NUM} conditions
+development.completed,manuscript:Section 4,200,int,developed on {NUM} earlier
+equal_groups.completed,manuscript:Section 4,100,int,Among {NUM} sealed conditions
+equal_groups.original.inside,manuscript:Section 4,98,int,{NUM} fell inside the MC
+equal_groups.original.max_diff,manuscript:Section 4,1.55,pct:d=2,difference was {NUM} percentage
+full_design.completed,manuscript:Section 4,200,int,"Among {NUM} sealed conditions,"
+full_design.corrected.inside,manuscript:Section 4,194,int,", {NUM} fell inside the MC"
+full_design.corrected.max_diff,manuscript:Section 4,1.44,pct:d=2,largest difference {NUM} points)
+full_design.original.inside,manuscript:Section 4,174,int,compared with {NUM} (
+full_design.original.max_diff,manuscript:Section 4,7.26,pct:d=2,({NUM} points) for the original
+full_design.small_unbalanced.corrected.inside,manuscript:Section 4,23,int,", {NUM}/"
+full_design.small_unbalanced.count,manuscript:Section 4,25,int,/{NUM} versus
+full_design.small_unbalanced.original.inside,manuscript:Section 4,17,int,versus {NUM}/
+full_design.small_unbalanced.count,manuscript:Section 4,25,int,/{NUM}. On the earlier
+development.corrected.max_diff,manuscript:Section 4,5.28,pct:d=2,up to {NUM} points in a small
+calibration.completed,manuscript:Section 4,200,int,Among {NUM} sealed conditions with
+calibration.informative_n,manuscript:Section 4,166,int,", {NUM} had an MC interval"
+calibration.K.consistent,manuscript:Section 4,158,int,correctly in {NUM} (
+calibration.K.agreement,manuscript:Section 4,95.2%,pct:d=1,({NUM}; Wilson
+calibration.K.agreement.wilson95.lo,manuscript:Section 4,90.8,pct:d=1,95% CI {NUM}–
+calibration.K.agreement.wilson95.hi,manuscript:Section 4,97.5%,pct:d=1,–{NUM}; majority
+calibration.majority_baseline,manuscript:Section 4,56%,pct:d=0,baseline {NUM}).
+calibration.small_unbalanced.agreement,manuscript:Section 4,80.6%,pct:d=1,({NUM} correct in that cell)
+calibration.corrected.consistent,manuscript:Section 4,166,int,classified all {NUM} correctly.
+pooled.completed,manuscript:Section 4,200,int,sealed grid of {NUM} conditions was
+pooled.pool_size,manuscript:Section 4,"44,967",int,from the {NUM} conditions of the full
+pooled.selected.inside,manuscript:Section 4,197,int,MC interval in {NUM} of
+pooled.completed,manuscript:Section 4,200,int,of {NUM} conditions (largest difference
+pooled.selected.max_diff,manuscript:Section 4,1.64,pct:d=2,"conditions (largest difference {NUM} points), the rescaled"
+pooled.normal_satt.inside,manuscript:Section 4,196,int,Edgeworth terms in {NUM} (
+pooled.normal_satt.max_diff,manuscript:Section 4,1.74,pct:d=2,"({NUM} points), and the two"
+pooled.original.inside,manuscript:Section 4,185,int,compared with {NUM} (
+pooled.original.max_diff,manuscript:Section 4,2.67,pct:d=2,({NUM} points) for the original equal
+pooled.ratio05.count,manuscript:Section 4,102,int,over the {NUM} conditions with ratio
+pooled.ratio05.normal_satt.inside,manuscript:Section 4,99,int,", {NUM} fell inside for the rescaled"
+pooled.ratio05.selected.inside,manuscript:Section 4,100,int,", {NUM} for the selected one"
+pooled.ratio05.original.inside,manuscript:Section 4,88,int,and {NUM} for the original one
+partial_inv.main_noninv.count,manuscript:Section 4,360,int,({NUM} noninvariance conditions
+partial_inv.main_p0.count,manuscript:Section 4,27,int,and {NUM} P0 controls
+partial_inv.supp.count,manuscript:Section 4,129,int,grid of {NUM} conditions used
+partial_inv.main_noninv.corrected.inside,manuscript:Section 4,356,int,interval in {NUM} of
+partial_inv.main_noninv.count,manuscript:Section 4,360,int,"of {NUM} conditions, with a mean"
+partial_inv.main_noninv.corrected.mae_pp,manuscript:Section 4,.078,pp:d=3,mean absolute error of {NUM} points
+partial_inv.main_noninv.corrected.max_diff_pp,manuscript:Section 4,.47,pp:d=2,largest error of {NUM} points
+partial_inv.main_p0.corrected.inside,manuscript:Section 4,27,int,against {NUM} of
+partial_inv.main_p0.count,manuscript:Section 4,27,int,of {NUM} and
+partial_inv.main_p0.corrected.mae_pp,manuscript:Section 4,.055,pp:d=3,and {NUM} points for the controls
+partial_inv.total_conditions,manuscript:Section 4,516,int,over all {NUM} conditions the counts
+partial_inv.all.corrected.inside,manuscript:Section 4,511,int,counts were {NUM} of
+partial_inv.total_conditions,manuscript:Section 4,516,int,of {NUM} (largest error
+partial_inv.all.corrected.max_diff_pp,manuscript:Section 4,.47,pp:d=2,largest error {NUM} points).
+partial_inv.main_noninv.original.mae_pp,manuscript:Section 4,.134,pp:d=3,error of {NUM} points (
+partial_inv.main_noninv.original.inside,manuscript:Section 4,309,int,({NUM} of
+partial_inv.main_noninv.count,manuscript:Section 4,360,int,of {NUM} inside)
+partial_inv.main_noninv.K.mae_pp,manuscript:Section 4,.177,pp:d=3,K of {NUM} points (
+partial_inv.main_noninv.K.inside,manuscript:Section 4,292,int,({NUM} of
+partial_inv.main_noninv.count,manuscript:Section 4,360,int,of {NUM}); the largest
+partial_inv.all.K.max_diff_pp,manuscript:Section 4,4.85,pp:d=2,"error of K, {NUM} points,"
+partial_inv.total_conditions,manuscript:Section 4,516,int,classified all {NUM} conditions as
+partial_inv.all.rescaled_pooled.inside,manuscript:Section 4,502,int,interval in {NUM} of
+partial_inv.total_conditions,manuscript:Section 4,516,int,of {NUM} conditions (mean
+partial_inv.all.rescaled_pooled.mae_pp,manuscript:Section 4,.086,pp:d=3,error {NUM} points).
+partial_inv.all.E_min_min,manuscript:Section 4,2.46,pp:d=2,"grid was {NUM}, so no"
+theory.mcse_05,manuscript:Section 4,0.22,pct:d=2,about {NUM} percentage points
+theory.mcse_10,manuscript:Section 4,0.30,pct:d=2,and {NUM} points at
+full_design.completed,manuscript:Section 4,200,int,Over all {NUM} conditions of the full
+full_design.corrected.mae_pp,manuscript:Section 4,0.26,pp:d=2,MC rate of {NUM} points
+full_design.corrected.rmse_pp,manuscript:Section 4,0.37,pp:d=2,difference of {NUM} points
+full_design.corrected.bias_pp,manuscript:Section 4,−0.04,pp:d=2,difference of {NUM} points
+full_design.corrected.res_mse_pp2,manuscript:Section 4,0.03,pp:d=2,leaves {NUM} squared points
+full_design.corrected.res_rmse_pp,manuscript:Section 4,0.18,pp:d=2,roughly {NUM} points beyond
+full_design.original.mae_pp,manuscript:Section 4,0.44,pp:d=2,"values were {NUM},"
+full_design.original.rmse_pp,manuscript:Section 4,0.88,pp:d=2,"values were 0.44, {NUM},"
+full_design.original.bias_pp,manuscript:Section 4,−0.08,pp:d=2,"0.88, {NUM} and"
+full_design.original.res_mse_pp2,manuscript:Section 4,0.67,pp:d=2,and {NUM} (about
+full_design.original.res_rmse_pp,manuscript:Section 4,0.82,pp:d=2,(about {NUM} points beyond
+calibration.K_welch.rmse_pp,manuscript:Section 4,1.05,pp:d=2,MC rate by {NUM} points
+calibration.K_pooled.rmse_pp,manuscript:Section 4,0.47,pp:d=2,"only {NUM} points, and"
+calibration.pooled.K_consistent,manuscript:Section 4,164,int,classified all {NUM} informative
+calibration.completed,manuscript:Section 4,200,int,on the same {NUM} conditions separates
+k_decomp.step_ncp.mean_abs_pp,manuscript:Section 4,.029,pp:d=3,rate by {NUM} points on average
+k_decomp.step_df.mean_abs_pp,manuscript:Section 4,.023,pp:d=3,degrees of freedom by {NUM} points
+k_decomp.step_skew.mean_abs_pp,manuscript:Section 4,.52,pp:d=2,skewness correction by {NUM} points
+k_decomp.K.mae_pp,manuscript:Section 4,.68,pp:d=2,error was {NUM} points for K
+k_decomp.corrected.mae_pp,manuscript:Section 4,.28,pp:d=2,and {NUM} points for the corrected
+recovery.n_shapes,manuscript:Section 4,76,int,left {NUM} of the
+recovery.n_shapes,manuscript:Section 4,76,int,of the {NUM} configurations met
+recovery.nr1000.reliable_count,manuscript:Section 4,36,int,all {NUM} with n_r
+recovery.nr1000.cov_min,manuscript:Section 4,.89,prop:d=2,risk was between {NUM} and
+recovery.nr1000.cov_max,manuscript:Section 4,.99,prop:d=2,and {NUM}. The
+recovery.unreliable_count,manuscript:Section 4,13,int,The {NUM} that did not
+recovery.low_cov.count,manuscript:Section 4,12,int,In {NUM} of these
+recovery.low_cov.min,manuscript:Section 4,.839,prop:d=3,({NUM} to
+recovery.low_cov.max,manuscript:Section 4,.880,prop:d=3,to {NUM}); in the
+recovery.low_cov.count,manuscript:Section 4,12,int,"one of the {NUM}, fewer"
+recovery.m_shape6,manuscript:Section 4,88,int,({NUM} and
+recovery.m_shape0,manuscript:Section 4,87,int,and {NUM}). In total
+recovery.total_failed_fits,manuscript:Section 4,56,int,"In total, {NUM} of the"
+recovery.total_fits,manuscript:Section 4,"7,600",int,of the {NUM} fits
+theory.recovery_cov_mcse,manuscript:Section 4,.03,prop:d=2,"is about {NUM}, and"
+recovery.low_cov.within_1se,manuscript:Section 4,11,int,and {NUM} of the
+recovery.low_cov.count,manuscript:Section 4,12,int,of the {NUM} configurations with low
+recovery.reliable.within_1se,manuscript:Section 4,15,int,and {NUM} of the
+recovery.reliable_count,manuscript:Section 4,63,int,of the {NUM} acceptable
+recovery.pos_bias_count,manuscript:Section 4,68,int,positive in {NUM} of the
+recovery.n_shapes,manuscript:Section 4,76,int,of the {NUM} configurations (average
+recovery.mean_bias,manuscript:Section 4,0.25,pct:d=2,average {NUM} percentage
+recovery.min_bias,manuscript:Section 4,−0.38,pct:d=2,range {NUM} to
+recovery.max_bias,manuscript:Section 4,0.95,pct:d=2,"to {NUM}), and the root"
+recovery.min_rmse,manuscript:Section 4,0.4,pct:d=1,ranged from {NUM} to
+recovery.max_rmse,manuscript:Section 4,3.6,pct:d=1,to {NUM} points.
+local_dep.n_cond,manuscript:Section 4,100,int,in {NUM} newly drawn conditions
+local_dep.true_corr.rho0.inside,manuscript:Section 4,95,int,"MC interval in {NUM},"
+local_dep.true_corr.rho1.inside,manuscript:Section 4,94,int,"95, {NUM}, 94 and"
+local_dep.true_corr.rho2.inside,manuscript:Section 4,94,int,", {NUM} and 94"
+local_dep.true_corr.rho3.inside,manuscript:Section 4,94,int,and {NUM} of 100
+local_dep.n_cond,manuscript:Section 4,100,int,of {NUM} conditions for
+local_dep.true_corr.max_diff,manuscript:Section 4,1.23,pct:d=2,≤ {NUM} points).
+local_dep.ignore_corr.rho0.inside,manuscript:Section 4,95,int,"counts were {NUM},"
+local_dep.ignore_corr.rho1.inside,manuscript:Section 4,93,int,"were 95, {NUM},"
+local_dep.ignore_corr.rho2.inside,manuscript:Section 4,90,int,"93, {NUM} and"
+local_dep.ignore_corr.rho3.inside,manuscript:Section 4,88,int,and {NUM} with maximal
+local_dep.ignore_corr.rho1.max_diff,manuscript:Section 4,1.36,pct:d=2,"differences {NUM},"
+local_dep.ignore_corr.rho2.max_diff,manuscript:Section 4,2.14,pct:d=2,"1.36, {NUM} and"
+local_dep.ignore_corr.rho3.max_diff,manuscript:Section 4,2.57,pct:d=2,and {NUM} points for
+local_dep.var_inc_rho3_max,manuscript:Section 4,8.4%,pct:d=1,at most {NUM} at
+robust_ll.L.denom,manuscript:Section 4,100,int,"models, {NUM} conditions were"
+robust_ll.L.true_corr.inside,manuscript:Section 4,100,int,interval in {NUM}/
+robust_ll.L.denom,manuscript:Section 4,100,int,/{NUM} (logit)
+robust_ll.S.true_corr.inside,manuscript:Section 4,99,int,", {NUM}/"
+robust_ll.S.denom,manuscript:Section 4,100,int,/{NUM} (skew-normal
+robust_ll.LS.true_corr.inside,manuscript:Section 4,96,int,and {NUM}/
+robust_ll.LS.denom,manuscript:Section 4,100,int,/{NUM} (both)
+robust_ll.true_corr.max_diff,manuscript:Section 4,1,lt_pct:1,below {NUM} point.
+robust_ll.misspec_corr.min_inside,manuscript:Section 4,61,int,only {NUM}–
+robust_ll.misspec_corr.max_inside,manuscript:Section 4,65,int,–{NUM}/
+robust_ll.misspec_corr.denom,manuscript:Section 4,100,int,/{NUM} fell inside
+robust_ll.misspec_corr.min_max_diff,manuscript:Section 4,8.2,pct:d=1,differences of {NUM}–
+robust_ll.misspec_corr.max_max_diff,manuscript:Section 4,16.9,pct:d=1,–{NUM} points.
+design.full_size,manuscript:Table 1,"46,080",int,; {NUM} conditions
+equal_groups.completed,manuscript:Table 1,100,int,Equal-group grid: {NUM} conditions
+full_design.completed,manuscript:Table 1,200,int,Full-design grid: {NUM} conditions
+calibration.completed,manuscript:Table 1,200,int,Calibration grid: {NUM} conditions
+calibration.pool_size,manuscript:Table 1,"6,238",int,from the {NUM} eligible
+pooled.completed,manuscript:Table 1,200,int,Pooled grid: {NUM} conditions
+pooled.pool_size,manuscript:Table 1,"44,967",int,from the {NUM} conditions
+development.completed,manuscript:Table 1,200,int,({NUM}
+partial_inv.total_conditions,manuscript:Table 1,516,int,Partial-invariance grid: {NUM} conditions
+theory.mcse_05,manuscript:Table 1,0.22,pct:d=2,≈ {NUM} points at
+theory.mcse_10,manuscript:Table 1,0.30,pct:d=2,", {NUM} at"
+recovery.n_shapes,manuscript:Table 1,76,int,; {NUM} of
+bfi.n_rows,manuscript:Section 5,"2,800",int,bfi data ({NUM} respondents
+bfi.n_items,manuscript:Section 5,25,int,", {NUM} six-point"
+bfi.wlsmv.m1_vs_m0.p_min,manuscript:Section 5,4 × 10^{−48},sci:d=0,from {NUM} for Neuroticism
+bfi.wlsmv.m1_vs_m0.p_max,manuscript:Section 5,.014,prop:d=3,to {NUM} for Conscientiousness
+bfi.wlsmv.m0.rmsea_min,manuscript:Section 5,.087,prop:d=3,RMSEA from {NUM} for Openness
+bfi.wlsmv.m0.rmsea_max,manuscript:Section 5,.202,prop:d=3,to {NUM} for Neuroticism
+bfi.wlsmv.m0.A.rmsea,manuscript:Section 5,.095,prop:d=3,; {NUM} for Agreeableness
+bfi.A.strict_invariance.LR,manuscript:Section 5,31.7,pp:d=1,2Δℓ = {NUM} for Agreeableness
+bfi.N.strict_invariance.LR,manuscript:Section 5,17.3,pp:d=1,and {NUM} for Neuroticism
+bfi.C.strict_invariance.LR,manuscript:Section 5,2.4,pp:d=1,"Openness ({NUM},"
+bfi.E.strict_invariance.LR,manuscript:Section 5,8.6,pp:d=1,", {NUM} and"
+bfi.O.strict_invariance.LR,manuscript:Section 5,9.7,pp:d=1,"and {NUM}, *p*"
+bfi.A.nr,manuscript:Section 5,896,int,A {NUM}/
+bfi.A.nf,manuscript:Section 5,"1,813",int,"/{NUM}, C"
+bfi.C.nr,manuscript:Section 5,888,int,C {NUM}/
+bfi.C.nf,manuscript:Section 5,"1,819",int,"/{NUM}, E"
+bfi.E.nr,manuscript:Section 5,890,int,E {NUM}/
+bfi.E.nf,manuscript:Section 5,"1,823",int,"/{NUM}, N"
+bfi.N.nr,manuscript:Section 5,889,int,N {NUM}/
+bfi.N.nf,manuscript:Section 5,"1,805",int,"/{NUM}, O"
+bfi.O.nr,manuscript:Section 5,901,int,O {NUM}/
+bfi.O.nf,manuscript:Section 5,"1,825",int,/{NUM} (men
+bfi.D_tol_010,manuscript:Section 5,.027,prop:d=3,≈ {NUM} for all five
+bfi.A.welch_p,manuscript:Section 5,5 × 10^{−26},sci:d=0,from {NUM} for Agreeableness
+bfi.O.welch_p,manuscript:Section 5,.003,prop:d=3,to {NUM} for Openness
+bfi.A.D_u,manuscript:Section 5,.035,prop:d=3,D_u = {NUM} is far
+bfi.A.nr,manuscript:Section 5,896,int,with {NUM} men and
+bfi.A.nf,manuscript:Section 5,"1,813",int,and {NUM} women the
+bfi.A.corrected,manuscript:Section 5,10.7%,pct:d=1,estimated at {NUM} (MC
+bfi.A.mc_rate,manuscript:Section 5,10.2%,pct:d=1,"parameters: {NUM},"
+bfi.A.mc_lo,manuscript:Section 5,9.5,pct:d=1,99% CI {NUM}–
+bfi.A.mc_hi,manuscript:Section 5,11.0%,pct:d=1,"–{NUM}), and the lower"
+bfi.A.boot_m,manuscript:Section 5,500,int,bootstrap with {NUM} resamples
+bfi.A.boot_lo,manuscript:Section 5,7.1,pct:d=1,interval ({NUM}–
+bfi.A.boot_hi,manuscript:Section 5,17.1%,pct:d=1,"–{NUM}), and"
+bfi.A.boot_p_gt_010,manuscript:Section 5,57%,pct:d=0,and {NUM} of the bootstrap
+bfi.A.nr,manuscript:Section 5,896,int,same {NUM} men and
+bfi.A.nf,manuscript:Section 5,"1,813",int,"and {NUM} women, each"
+bfi.A_models.Aw.corrected,manuscript:Section 5,6.8%,pct:d=1,corrected risk was {NUM} (MC
+bfi.A_models.Aw.mc_rate,manuscript:Section 5,6.8%,pct:d=1,"(MC {NUM},"
+bfi.A_models.Aw.mc_lo,manuscript:Section 5,6.6,pct:d=1,99% CI {NUM}–
+bfi.A_models.Aw.mc_hi,manuscript:Section 5,7.0%,pct:d=1,"–{NUM}), against"
+bfi.A.corrected,manuscript:Section 5,10.7%,pct:d=1,against {NUM} from the marginal
+bfi.A_models.B.corrected,manuscript:Section 5,31.8%,pct:d=1,corrected risk was {NUM} (MC
+bfi.A_models.B.mc_rate,manuscript:Section 5,31.8%,pct:d=1,"(MC {NUM},"
+bfi.A_models.B.mc_lo,manuscript:Section 5,31.5,pct:d=1,99% CI {NUM}–
+bfi.A_models.B.mc_hi,manuscript:Section 5,32.2%,pct:d=1,"–{NUM}), and freeing"
+bfi.A_models.Bpsi.corrected,manuscript:Section 5,33.9%,pct:d=1,well gave {NUM} (MC
+bfi.A_models.Bpsi.mc_rate,manuscript:Section 5,33.9%,pct:d=1,(MC {NUM}).
+bfi.A_models.Aw.corrected,manuscript:Section 5,6.8%,pct:d=1,increase from {NUM} therefore
+bfi.A_models.C.corrected,manuscript:Section 5,38.8%,pct:d=1,risk to {NUM} (MC
+bfi.A_models.C.mc_rate,manuscript:Section 5,39.0%,pct:d=1,(MC {NUM}; paired
+bfi.A_models.BC.paired_mc_diff_pp,manuscript:Section 5,7.2,pp:d=1,"difference {NUM} points,"
+bfi.A_models.BC.paired_mc_se_pp,manuscript:Section 5,0.08,pp:d=2,"SE {NUM}), and"
+bfi.A_models.D.corrected,manuscript:Section 5,5.0%,pct:d=1,invariance gave {NUM} (MC
+bfi.A_models.D.mc_rate,manuscript:Section 5,4.9%,pct:d=1,(MC {NUM}).
+bfi.A_models.B.rmsea_robust,manuscript:Section 5,.099,prop:d=3,RMSEA {NUM} and
+bfi.A_models.M0.rmsea_robust,manuscript:Section 5,.095,prop:d=3,"and {NUM}), so its"
+bfi.A_models.B.corrected,manuscript:Section 5,31.8%,pct:d=1,and {NUM} is the risk
+bfi.A_models.min_corrected,manuscript:Section 5,5%,pct:d=0,ranged from {NUM} to
+bfi.A_models.max_corrected,manuscript:Section 5,39%,pct:d=0,to {NUM}; a researcher
+bfi.M2.psi_min,manuscript:Section 5,.84,prop:d=2,between {NUM} and
+bfi.M2.psi_max,manuscript:Section 5,1.10,prop:d=2,and {NUM} across
+bfi.A.corrected,manuscript:Section 5,10.7%,pct:d=1,Agreeableness from {NUM} to
+bfi.A.M2.corrected,manuscript:Section 5,13.8%,pct:d=1,to {NUM} (MC under
+bfi.A.M2.mc_rate,manuscript:Section 5,13.3%,pct:d=1,"refitted model: {NUM},"
+bfi.A.M2.mc_lo,manuscript:Section 5,12.5,pct:d=1,99% CI {NUM}–
+bfi.A.M2.mc_hi,manuscript:Section 5,14.2%,pct:d=1,–{NUM}) and for Openness
+bfi.O.corrected,manuscript:Section 5,7.0%,pct:d=1,Openness from {NUM} to
+bfi.O.M2.corrected,manuscript:Section 5,11.3%,pct:d=1,to {NUM}; the other
+bfi.CEN.M2.max_dev_05,manuscript:Section 5,.001,lt:0.001,within {NUM} of
+plugin.n_datasets_per_cond,manuscript:Section 5,500,int,generated {NUM} data sets
+plugin.min_bias_i,manuscript:Section 5,0.09,pct:d=2,upward by {NUM} to
+plugin.max_bias_i,manuscript:Section 5,0.32,pct:d=2,to {NUM} percentage
+plugin.max_rmse_i,manuscript:Section 5,2.4,pct:d=1,"squared error {NUM} points,"
+plugin.min_cov_i,manuscript:Section 5,89.6%,pct:d=1,risk in {NUM} to
+plugin.max_cov_i,manuscript:Section 5,100%,pct:d=0,to {NUM} of data
+theory.plugin_cov_mcse,manuscript:Section 5,1,pct:d=0,about {NUM} point near
+plugin.min_cov_mc,manuscript:Section 5,89.0%,pct:d=1,parameters in {NUM} to
+plugin.max_cov_mc,manuscript:Section 5,99.4%,pct:d=1,to {NUM}; coverage
+plugin.cond1.cov_i,manuscript:Section 5,89.6%,pct:d=1,({NUM} and
+plugin.cond1.cov_ii,manuscript:Section 5,89.0%,pct:d=1,and {NUM}) and for
+plugin.cond2.cov_ii,manuscript:Section 5,89.2%,pct:d=1,"Carlo rate ({NUM}),"
+wlsmv_plugin.total_fits,manuscript:Section 5,"4,000",int,All {NUM} fits converged
+wlsmv_plugin.equal.min_bias_i,manuscript:Section 5,0.11,pct:d=2,upward by {NUM} to
+wlsmv_plugin.equal.max_bias_i,manuscript:Section 5,0.34,pct:d=2,to {NUM} percentage
+wlsmv_plugin.equal.min_cov_i,manuscript:Section 5,86.4%,pct:d=1,risk in {NUM} to
+wlsmv_plugin.equal.max_cov_i,manuscript:Section 5,99.8%,pct:d=1,to {NUM} of data
+wlsmv_plugin.cond0.cov_i,manuscript:Section 5,91.2%,pct:d=1,({NUM} at the observed
+wlsmv_plugin.cond1.cov_i,manuscript:Section 5,86.4%,pct:d=1,", {NUM} with"
+wlsmv_plugin.equal.max_cov_drop_vs_ml_pp,manuscript:Section 5,3.2,pp:d=1,up to {NUM} points lower
+wlsmv_plugin.cond6.bias_i,manuscript:Section 5,2.4,pct:d=1,upward by {NUM} points in both
+wlsmv_plugin.cond6.cov_i,manuscript:Section 5,93.8%,pct:d=1,"coverage was {NUM},"
+wlsmv_plugin.cond6.rmse_i,manuscript:Section 5,16.0,pct:d=1,error was {NUM} points
+wlsmv_plugin.cond6.mean_width,manuscript:Section 5,53,pct:d=0,"width {NUM} points,"
+wlsmv_plugin.cond7.cov_i,manuscript:Section 5,87.0%,pct:d=1,coverage was {NUM}.
+wlsmv_plugin.cond1.misses_above_i,manuscript:Section 5,63,int,({NUM} of
+wlsmv_plugin.cond1.misses_total_i,manuscript:Section 5,68,int,of {NUM} for Agreeableness
+wlsmv_plugin.cond7.misses_above_i,manuscript:Section 5,51,int,", {NUM} of"
+wlsmv_plugin.cond7.misses_total_i,manuscript:Section 5,65,int,of {NUM} under model B
+intervals.total_datasets,manuscript:Section 5,"7,000",int,same {NUM} data sets
+intervals.small_above05.d1.cov_i_min,manuscript:Section 5,86.4%,pct:d=1,risk in {NUM} to
+intervals.small_above05.d1.cov_i_max,manuscript:Section 5,89.6%,pct:d=1,to {NUM} of data
+intervals.small_above05.ps.cov_i_min,manuscript:Section 5,95.4%,pct:d=1,PS in {NUM} to
+intervals.small_above05.ps.cov_i_max,manuscript:Section 5,99.0%,pct:d=1,"to {NUM}, with intervals"
+intervals.k1.d2.cov_i,manuscript:Section 5,86.6%,pct:d=1,covered in {NUM} and
+intervals.k9.d2.cov_i,manuscript:Section 5,88.4%,pct:d=1,and {NUM} for Agreeableness
+intervals.k7.d2.cov_i,manuscript:Section 5,94.0%,pct:d=1,in {NUM} under model B
+intervals.near05.d1_d2.cov_i_min,manuscript:Section 5,98.0%,pct:d=1,covered in {NUM} to
+intervals.near05.d1_d2.cov_i_max,manuscript:Section 5,100%,pct:d=0,"to {NUM}, whereas"
+intervals.near05_obs.ps.cov_i_min,manuscript:Section 5,81.0%,pct:d=1,covered in {NUM} to
+intervals.near05_obs.ps.cov_i_max,manuscript:Section 5,96.8%,pct:d=1,to {NUM} at the observed
+intervals.near05_300.ps.cov_i_min,manuscript:Section 5,0%,pct:d=0,in {NUM} to
+intervals.near05_300.ps.cov_i_max,manuscript:Section 5,90.4%,pct:d=1,to {NUM} with
+intervals.k5.ps.cov_i,manuscript:Section 5,0%,pct:d=0,Coverage of PS was {NUM} in
+intervals.remaining_obs.cov_i_min,manuscript:Section 5,91.0%,pct:d=1,covered in {NUM} to
+intervals.remaining_obs.cov_i_max,manuscript:Section 5,95.6%,pct:d=1,to {NUM}.
+intervals.cpu.d1_max_s,manuscript:Section 5,0.6,pp:d=1,at most {NUM} s of CPU
+intervals.cpu.d2_ps_min_s,manuscript:Section 5,1.4,pp:d=1,PS {NUM} to
+intervals.cpu.d2_ps_max_s,manuscript:Section 5,25,pp:d=0,to {NUM} s. Near
+intervals.near05.truth_2mcse_pp,manuscript:Section 5,0.04,pp:d=2,({NUM} percentage points)
+intervals.near05.d1_mcse_shift_max_pp,manuscript:Section 5,12.2,pp:d=1,up to {NUM} points and
+intervals.near05.ps_switch_hi_min_pct,manuscript:Section 5,96%,gt:96,more than {NUM} in six
+bfi.A.D_s,manuscript:Table 2:Agreeableness:D_s,−.028,prop:d=3,table:Table 2|row=Agreeableness|col=D_s|idx=0
+bfi.A.D_u,manuscript:Table 2:Agreeableness:D_u,.035,prop:d=3,table:Table 2|row=Agreeableness|col=D_u|idx=0
+bfi.A.K,manuscript:Table 2:Agreeableness:K,.105,prop:d=3,table:Table 2|row=Agreeableness|col=K|idx=0
+bfi.A.original,manuscript:Table 2:Agreeableness:Original,.105,prop:d=3,table:Table 2|row=Agreeableness|col=Original|idx=0
+bfi.A.corrected,manuscript:Table 2:Agreeableness:Corrected,.107,prop:d=3,table:Table 2|row=Agreeableness|col=Corrected|idx=0
+bfi.A.delta_lo,"manuscript:Table 2:Agreeableness:95% CI (delta, corrected)",.068,prop:d=3,"table:Table 2|row=Agreeableness|col=95% CI (delta, corrected)|idx=0"
+bfi.A.delta_hi,"manuscript:Table 2:Agreeableness:95% CI (delta, corrected)",.163,prop:d=3,"table:Table 2|row=Agreeableness|col=95% CI (delta, corrected)|idx=1"
+bfi.A.mc_rate,manuscript:Table 2:Agreeableness:MC rate [99% CI],.102,prop:d=3,table:Table 2|row=Agreeableness|col=MC rate [99% CI]|idx=0
+bfi.A.mc_lo,manuscript:Table 2:Agreeableness:MC rate [99% CI],.095,prop:d=3,table:Table 2|row=Agreeableness|col=MC rate [99% CI]|idx=1
+bfi.A.mc_hi,manuscript:Table 2:Agreeableness:MC rate [99% CI],.110,prop:d=3,table:Table 2|row=Agreeableness|col=MC rate [99% CI]|idx=2
+bfi.C.D_s,manuscript:Table 2:Conscientiousness:D_s,−.001,prop:d=3,table:Table 2|row=Conscientiousness|col=D_s|idx=0
+bfi.C.D_u,manuscript:Table 2:Conscientiousness:D_u,.004,prop:d=3,table:Table 2|row=Conscientiousness|col=D_u|idx=0
+bfi.C.K,manuscript:Table 2:Conscientiousness:K,.050,prop:d=3,table:Table 2|row=Conscientiousness|col=K|idx=0
+bfi.C.original,manuscript:Table 2:Conscientiousness:Original,.050,prop:d=3,table:Table 2|row=Conscientiousness|col=Original|idx=0
+bfi.C.corrected,manuscript:Table 2:Conscientiousness:Corrected,.050,prop:d=3,table:Table 2|row=Conscientiousness|col=Corrected|idx=0
+bfi.C.delta_lo,"manuscript:Table 2:Conscientiousness:95% CI (delta, corrected)",.049,prop:d=3,"table:Table 2|row=Conscientiousness|col=95% CI (delta, corrected)|idx=0"
+bfi.C.delta_hi,"manuscript:Table 2:Conscientiousness:95% CI (delta, corrected)",.051,prop:d=3,"table:Table 2|row=Conscientiousness|col=95% CI (delta, corrected)|idx=1"
+bfi.C.mc_rate,manuscript:Table 2:Conscientiousness:MC rate [99% CI],.051,prop:d=3,table:Table 2|row=Conscientiousness|col=MC rate [99% CI]|idx=0
+bfi.C.mc_lo,manuscript:Table 2:Conscientiousness:MC rate [99% CI],.046,prop:d=3,table:Table 2|row=Conscientiousness|col=MC rate [99% CI]|idx=1
+bfi.C.mc_hi,manuscript:Table 2:Conscientiousness:MC rate [99% CI],.057,prop:d=3,table:Table 2|row=Conscientiousness|col=MC rate [99% CI]|idx=2
+bfi.E.D_s,manuscript:Table 2:Extraversion:D_s,−.007,prop:d=3,table:Table 2|row=Extraversion|col=D_s|idx=0
+bfi.E.D_u,manuscript:Table 2:Extraversion:D_u,.012,prop:d=3,table:Table 2|row=Extraversion|col=D_u|idx=0
+bfi.E.K,manuscript:Table 2:Extraversion:K,.053,prop:d=3,table:Table 2|row=Extraversion|col=K|idx=0
+bfi.E.original,manuscript:Table 2:Extraversion:Original,.053,prop:d=3,table:Table 2|row=Extraversion|col=Original|idx=0
+bfi.E.corrected,manuscript:Table 2:Extraversion:Corrected,.054,prop:d=3,table:Table 2|row=Extraversion|col=Corrected|idx=0
+bfi.E.delta_lo,"manuscript:Table 2:Extraversion:95% CI (delta, corrected)",.048,prop:d=3,"table:Table 2|row=Extraversion|col=95% CI (delta, corrected)|idx=0"
+bfi.E.delta_hi,"manuscript:Table 2:Extraversion:95% CI (delta, corrected)",.060,prop:d=3,"table:Table 2|row=Extraversion|col=95% CI (delta, corrected)|idx=1"
+bfi.E.mc_rate,manuscript:Table 2:Extraversion:MC rate [99% CI],.056,prop:d=3,table:Table 2|row=Extraversion|col=MC rate [99% CI]|idx=0
+bfi.E.mc_lo,manuscript:Table 2:Extraversion:MC rate [99% CI],.050,prop:d=3,table:Table 2|row=Extraversion|col=MC rate [99% CI]|idx=1
+bfi.E.mc_hi,manuscript:Table 2:Extraversion:MC rate [99% CI],.062,prop:d=3,table:Table 2|row=Extraversion|col=MC rate [99% CI]|idx=2
+bfi.N.D_s,manuscript:Table 2:Neuroticism:D_s,.006,prop:d=3,table:Table 2|row=Neuroticism|col=D_s|idx=0
+bfi.N.D_u,manuscript:Table 2:Neuroticism:D_u,.015,prop:d=3,table:Table 2|row=Neuroticism|col=D_u|idx=0
+bfi.N.K,manuscript:Table 2:Neuroticism:K,.053,prop:d=3,table:Table 2|row=Neuroticism|col=K|idx=0
+bfi.N.original,manuscript:Table 2:Neuroticism:Original,.053,prop:d=3,table:Table 2|row=Neuroticism|col=Original|idx=0
+bfi.N.corrected,manuscript:Table 2:Neuroticism:Corrected,.053,prop:d=3,table:Table 2|row=Neuroticism|col=Corrected|idx=0
+bfi.N.delta_lo,"manuscript:Table 2:Neuroticism:95% CI (delta, corrected)",.048,prop:d=3,"table:Table 2|row=Neuroticism|col=95% CI (delta, corrected)|idx=0"
+bfi.N.delta_hi,"manuscript:Table 2:Neuroticism:95% CI (delta, corrected)",.057,prop:d=3,"table:Table 2|row=Neuroticism|col=95% CI (delta, corrected)|idx=1"
+bfi.N.mc_rate,manuscript:Table 2:Neuroticism:MC rate [99% CI],.054,prop:d=3,table:Table 2|row=Neuroticism|col=MC rate [99% CI]|idx=0
+bfi.N.mc_lo,manuscript:Table 2:Neuroticism:MC rate [99% CI],.048,prop:d=3,table:Table 2|row=Neuroticism|col=MC rate [99% CI]|idx=1
+bfi.N.mc_hi,manuscript:Table 2:Neuroticism:MC rate [99% CI],.060,prop:d=3,table:Table 2|row=Neuroticism|col=MC rate [99% CI]|idx=2
+bfi.O.D_s,manuscript:Table 2:Openness:D_s,.018,prop:d=3,table:Table 2|row=Openness|col=D_s|idx=0
+bfi.O.D_u,manuscript:Table 2:Openness:D_u,.019,prop:d=3,table:Table 2|row=Openness|col=D_u|idx=0
+bfi.O.K,manuscript:Table 2:Openness:K,.072,prop:d=3,table:Table 2|row=Openness|col=K|idx=0
+bfi.O.original,manuscript:Table 2:Openness:Original,.072,prop:d=3,table:Table 2|row=Openness|col=Original|idx=0
+bfi.O.corrected,manuscript:Table 2:Openness:Corrected,.070,prop:d=3,table:Table 2|row=Openness|col=Corrected|idx=0
+bfi.O.delta_lo,"manuscript:Table 2:Openness:95% CI (delta, corrected)",.039,prop:d=3,"table:Table 2|row=Openness|col=95% CI (delta, corrected)|idx=0"
+bfi.O.delta_hi,"manuscript:Table 2:Openness:95% CI (delta, corrected)",.125,prop:d=3,"table:Table 2|row=Openness|col=95% CI (delta, corrected)|idx=1"
+bfi.O.mc_rate,manuscript:Table 2:Openness:MC rate [99% CI],.071,prop:d=3,table:Table 2|row=Openness|col=MC rate [99% CI]|idx=0
+bfi.O.mc_lo,manuscript:Table 2:Openness:MC rate [99% CI],.065,prop:d=3,table:Table 2|row=Openness|col=MC rate [99% CI]|idx=1
+bfi.O.mc_hi,manuscript:Table 2:Openness:MC rate [99% CI],.078,prop:d=3,table:Table 2|row=Openness|col=MC rate [99% CI]|idx=2
+timing.n_designs,manuscript:Section 6,36,int,timed {NUM} designs
+timing.evaluate.wall_min_s,manuscript:Section 6,0.007,pp:d=3,was {NUM} to
+timing.evaluate.wall_max_s,manuscript:Section 6,0.027,pp:d=3,to {NUM} seconds
+timing.mc1000.wall_min_s,manuscript:Section 6,0.09,pp:d=2,against {NUM} to
+timing.mc1000.wall_max_s,manuscript:Section 6,14.1,pp:d=1,to {NUM} seconds
+timing.speedup_mc1000.min,manuscript:Section 6,10,pp:d=0,"is, {NUM} to"
+timing.speedup_mc1000.max,manuscript:Section 6,554,pp:d=0,to {NUM} times
+timing.mc100000.wall_min_s,manuscript:Section 6,8,pp:d=0,took {NUM} to
+timing.mc100000.wall_max_s,manuscript:Section 6,570,pp:d=0,to {NUM} seconds
+timing.mc100000.measured_count,manuscript:Section 6,32,int,in the {NUM} designs
+timing.mc100000.corrected_med_abs_diff_pp,manuscript:Section 6,.09,pp:d=2,approximation was {NUM} percentage
+timing.mc100000.ref_mcse_med_pp,manuscript:Section 6,.12,pp:d=2,error of {NUM} points.
+timing.repeat32.mc100000_rel_increase,manuscript:Section 6,32%,pct:d=0,took {NUM} longer
+sec6_1.D_s,manuscript:Section 6.1,-0.0145,prop:d=4,"'D_s': {NUM},"
+sec6_1.D_u,manuscript:Section 6.1,0.0290,prop:d=4,"'D_u': {NUM},"
+sec6_1.K,manuscript:Section 6.1,0.0525,prop:d=4,"'K': {NUM},"
+sec6_1.original,manuscript:Section 6.1,0.0525,prop:d=4,"'original': {NUM},"
+sec6_1.corrected,manuscript:Section 6.1,0.0524,prop:d=4,"'corrected': {NUM},"
+sec6_1.D_tol,manuscript:Section 6.1,0.0639,prop:d=4,'D_tol': {NUM}}
+sec6_1.mc.rejected,manuscript:Section 6.1,60,int,"'rejected': {NUM},"
+sec6_1.mc.R,manuscript:Section 6.1,1000,int,"'R': {NUM},"
+sec6_1.mc.rate,manuscript:Section 6.1,0.06,prop:d=2,"'rate': {NUM},"
+sec6_1.mc.lo,manuscript:Section 6.1,0.0434,prop:d=4,"'interval': [{NUM},"
+sec6_1.mc.hi,manuscript:Section 6.1,0.0824,prop:d=4,", {NUM}],"
+sec6_1.corrected,manuscript:Section 6.1,5.2%,pct:d=1,risk is {NUM}.
+sec6_1.D_s,manuscript:Section 6.1,.0145,abs_prop:d=4,|D_s| = {NUM} is
+sec6_1.D_tol,manuscript:Section 6.1,.0639,prop:d=4,"D_tol(.10) = {NUM},"
+sec6_1.mc.R,manuscript:Section 6.1,"1,000",int,with {NUM} replications
+sec6_1.mc.rate,manuscript:Section 6.1,.060,prop:d=3,fraction of {NUM} with
+sec6_1.mc.lo,manuscript:Section 6.1,.043,prop:d=3,from {NUM} to
+sec6_1.mc.hi,manuscript:Section 6.1,.082,prop:d=3,"to {NUM}, which"
+sec6_1.cross.max_rel,manuscript:Section 6.1,7.1 × 10^{−13},sci:d=1,was {NUM}.
+software.reg.quantities,manuscript:Section 6.2,"11,875",int,in {NUM} compared
+software.reg.conditions,manuscript:Section 6.2,625,int,from {NUM} conditions
+software.reg.max_abs,manuscript:Section 6.2,5 × 10^{−12},sci:d=0,difference {NUM}).
+sec6_2.lavaan.D_s,manuscript:Section 6.2,−.0024,prop:d=4,"D_s = {NUM},"
+sec6_2.lavaan.D_u,manuscript:Section 6.2,.0140,prop:d=4,"D_u = {NUM},"
+sec6_2.lavaan.K,manuscript:Section 6.2,.0517,prop:d=4,K = {NUM} and
+sec6_2.lavaan.corrected,manuscript:Section 6.2,.0517,prop:d=4,risk of {NUM}.
+bfi.A.D_s,manuscript:Section 6.3,-0.0279,prop:d=4,"'D_s': {NUM},"
+bfi.A.D_u,manuscript:Section 6.3,0.0347,prop:d=4,"'D_u': {NUM},"
+bfi.A.K,manuscript:Section 6.3,0.1049,prop:d=4,"'K': {NUM},"
+bfi.A.original,manuscript:Section 6.3,0.1050,prop:d=4,"'original': {NUM},"
+bfi.A.corrected,manuscript:Section 6.3,0.1066,prop:d=4,"'corrected': {NUM},"
+sec6_3.bfi.D_tol,manuscript:Section 6.3,0.0266,prop:d=4,'D_tol': {NUM}}
+bfi.A.delta_lo,manuscript:Section 6.3,0.0683,prop:d=4,"[{NUM},"
+bfi.A.delta_hi,manuscript:Section 6.3,0.1626,prop:d=4,", {NUM}]"
+bfi.A.corrected,manuscript:Section 6.3,10.7%,pct:d=1,risk of {NUM} with
+bfi.A.delta_lo,manuscript:Section 6.3,6.8%,pct:d=1,from {NUM} to
+bfi.A.delta_hi,manuscript:Section 6.3,16.3%,pct:d=1,to {NUM}.
+full_design.corrected.max_diff,manuscript:Section 7.1,1.44,pct:d=2,difference of {NUM} percentage
+full_design.completed,manuscript:Section 7.1,200,int,in the {NUM} sealed
+equal_groups.original.inside,manuscript:Section 7.1,98,int,with {NUM} of
+equal_groups.completed,manuscript:Section 7.1,100,int,of {NUM} conditions
+equal_groups.original.max_diff,manuscript:Section 7.1,1.55,pct:d=2,difference of {NUM} points.
+pooled.normal_satt.inside,manuscript:Section 7.1,196,int,interval in {NUM} of
+pooled.completed,manuscript:Section 7.1,200,int,of {NUM} further
+partial_inv.main_noninv.corrected.inside,manuscript:Section 7.1,356,int,({NUM} of
+partial_inv.main_noninv.count,manuscript:Section 7.1,360,int,of {NUM} conditions
+partial_inv.main_p0.corrected.inside,manuscript:Section 7.1,27,int,against {NUM} of
+partial_inv.main_p0.count,manuscript:Section 7.1,27,int,of {NUM} controls;
+partial_inv.main_noninv.corrected.mae_pp,manuscript:Section 7.1,.078,pp:d=3,errors {NUM} and
+partial_inv.main_p0.corrected.mae_pp,manuscript:Section 7.1,.055,pp:d=3,and {NUM} points).
+bfi.A.300.corrected,manuscript:Section 7.2,6.3%,pct:d=1,risk of {NUM} with
+bfi.A.corrected,manuscript:Section 7.2,10.7%,pct:d=1,and {NUM} with
+bfi.A.nr,manuscript:Section 7.2,896,int,with {NUM} and
+bfi.A.nf,manuscript:Section 7.2,"1,813",int,and {NUM}; under
+bfi.A_models.B.corrected,manuscript:Section 7.2,31.8%,pct:d=1,it is {NUM} at
+fig3.D_tol_300_1_010,manuscript:Section 7.2,.053,prop:d=3,about {NUM} at
+fig3.D_tol_300_1_010,manuscript:Section 7.2,.053,prop:d=3,D_s of about {NUM} already
+tse_helpful.original_sizes.corrected.min,manuscript:Section 7.2,5.01%,pct:d=2,ranged from {NUM} to
+tse_helpful.original_sizes.corrected.max,manuscript:Section 7.2,5.15%,pct:d=2,to {NUM} across
+tse_helpful.n1000.corrected.max,manuscript:Section 7.2,5.9%,lt_pct:5.9,below {NUM}.
+stress.difficult.count,manuscript:Section 7.4,228,int,In {NUM} such conditions
+stress.difficult.exact.max_err_pp,manuscript:Section 7.4,14.4,pp:d=1,up to {NUM} percentage
+stress.difficult.mc.max_err_pp,manuscript:Section 7.4,15.6,pp:d=1,and {NUM} points against
+stress.difficult.diag_flagged_fail_count,manuscript:Section 7.4,30,int,flagged {NUM} of the
+stress.difficult.fail_gt2pp_count,manuscript:Section 7.4,32,int,of the {NUM} conditions
+stress.independent.count,manuscript:Section 7.4,160,int,In {NUM} independently
+stress.independent.diag_flagged_fail_count,manuscript:Section 7.4,4,int,flagged all {NUM} conditions
+robust_ll.misspec_corr.max_max_diff,manuscript:Section 7.4,16.9,pct:d=1,up to {NUM} percentage
+calibration.small_unbalanced.agreement,manuscript:Section 7.4,80.6%,pct:d=1,classified {NUM} of
+partial_inv.main_noninv.K.mae_pp,manuscript:Section 7.4,.18,pp:d=2,error of {NUM} points
+partial_inv.all.K.max_diff_pp,manuscript:Section 7.4,4.85,pp:d=2,up to {NUM} points
+partial_inv.total_conditions,manuscript:Section 7.4,516,int,two of {NUM} conditions
+pooled.completed,manuscript:Section 7.4,200,int,sealed grid of {NUM} conditions
+plugin.min_cov_mc,manuscript:Section 7.4,89%,pct:d=0,about {NUM} in some
+wlsmv_plugin.cond1.cov_i,manuscript:Section 7.4,86%,pct:d=0,to {NUM} to
+wlsmv_plugin.cond7.cov_i,manuscript:Section 7.4,87%,pct:d=0,to {NUM} with WLSMV
+intervals.small_above05.ps.cov_i_min,manuscript:Section 7.4,95%,pct:d=0,covered in {NUM} to
+intervals.small_above05.ps.cov_i_max,manuscript:Section 7.4,99%,pct:d=0,to {NUM} of data
+intervals.null_obs.ps.miss_pct_min,manuscript:Section 7.4,18%,pp:d=0,in {NUM} to
+intervals.null_obs.ps.miss_pct_max,manuscript:Section 7.4,19%,pp:d=0,to {NUM} of data
+recovery.n_shapes,manuscript:Section 7.4,76,int,covers {NUM} configurations
+recovery.low_cov.count,manuscript:Section 7.4,12,int,mildly in {NUM} of
+recovery.nr200.count,manuscript:Section 7.4,40,int,of {NUM} configurations
+recovery.low_cov.min,manuscript:Section 7.4,.839,prop:d=3,"down to {NUM}),"
+bfi.A.M1.alpha,supplement:Section S1,.50,prop:d=2,was {NUM} for Agreeableness
+bfi.A.M1.SE,supplement:Section S1,.048,prop:d=3,"(SE {NUM}),"
+bfi.C.M1.alpha,supplement:Section S1,.21,prop:d=2,", {NUM} for Conscientiousness"
+bfi.C.M1.SE,supplement:Section S1,.048,prop:d=3,"Conscientiousness ({NUM}),"
+bfi.E.M1.alpha,supplement:Section S1,.22,prop:d=2,", {NUM} for Extraversion"
+bfi.E.M1.SE,supplement:Section S1,.046,prop:d=3,"Extraversion ({NUM}),"
+bfi.N.M1.alpha,supplement:Section S1,−.27,prop:d=2,", {NUM} for Neuroticism"
+bfi.N.M1.SE,supplement:Section S1,.045,prop:d=3,"Neuroticism ({NUM},"
+bfi.O.M1.alpha,supplement:Section S1,−.19,prop:d=2,and {NUM} for Openness
+bfi.O.M1.SE,supplement:Section S1,.050,prop:d=3,Openness ({NUM});
+bfi.M1.LR_p_min,supplement:Section S1,2 × 10^{−26},sci:d=0,from {NUM} to
+bfi.M1.LR_p_max,supplement:Section S1,1.2 × 10^{−4},sci:d=1,"to {NUM}, in"
+bfi.M1_M0.max_alpha_diff,supplement:Section S1,.018,lt:0.018,less than {NUM}.
+intervals.all_available_count,supplement:Section S2,"7,000",int,all {NUM} data sets.
+bfi.A.nr,supplement:Section S2,896,int,sizes are {NUM} men
+bfi.A.nf,supplement:Section S2,"1,813",int,and {NUM} women
+bfi.C.nr,supplement:Section S2,888,int,({NUM} and
+bfi.C.nf,supplement:Section S2,"1,819",int,and {NUM} for Conscientiousness
+theory.plugin_cov_mcse,supplement:Section S2,1,pct:d=0,about {NUM} percentage point.
+intervals.near05.truth_dist_max_pp,supplement:Section S2,0.055,pp:d=3,within {NUM} percentage
+intervals.near05.truth_mcse_pp,supplement:Section S2,0.02,pp:d=2,about {NUM} percentage
+intervals.near05.d1_mcse_shift_max_pp,supplement:Section S2,12.2,pp:d=1,up to {NUM} points and
+intervals.near05.ps_switch_hi_min_pct,supplement:Section S2,96%,gt:96,more than {NUM} in six
+intervals.k0.truth_approx,supplement:Table S1:row=0:R(ϑ_0),.1066,prop:d=4,table:Table S1|row_idx=0|col=R(ϑ_0)|idx=0
+intervals.k0.d1.cov_i,supplement:Table S1:row=0:Coverage,pct1,pct:d=1,table:Table S1|row_idx=0|col=Coverage|idx=0
+intervals.k0.d1.width_pp,supplement:Table S1:row=0:Width,pp2,pp:d=2,table:Table S1|row_idx=0|col=Width|idx=0
+intervals.k0.d1.miss_above_i,supplement:Table S1:row=0:Misses above,pct1,pct:d=1,table:Table S1|row_idx=0|col=Misses above|idx=0
+intervals.k0.d1.miss_below_i,supplement:Table S1:row=0:Misses below,pct1,pct:d=1,table:Table S1|row_idx=0|col=Misses below|idx=0
+intervals.k0.d1.cov_ii,supplement:Table S1:row=0:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=0|col=Coverage of MC rate|idx=0
+intervals.k0.d2.cov_i,supplement:Table S1:row=1:Coverage,pct1,pct:d=1,table:Table S1|row_idx=1|col=Coverage|idx=0
+intervals.k0.d2.width_pp,supplement:Table S1:row=1:Width,pp2,pp:d=2,table:Table S1|row_idx=1|col=Width|idx=0
+intervals.k0.d2.miss_above_i,supplement:Table S1:row=1:Misses above,pct1,pct:d=1,table:Table S1|row_idx=1|col=Misses above|idx=0
+intervals.k0.d2.miss_below_i,supplement:Table S1:row=1:Misses below,pct1,pct:d=1,table:Table S1|row_idx=1|col=Misses below|idx=0
+intervals.k0.d2.cov_ii,supplement:Table S1:row=1:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=1|col=Coverage of MC rate|idx=0
+intervals.k0.ps.cov_i,supplement:Table S1:row=2:Coverage,pct1,pct:d=1,table:Table S1|row_idx=2|col=Coverage|idx=0
+intervals.k0.ps.width_pp,supplement:Table S1:row=2:Width,pp2,pp:d=2,table:Table S1|row_idx=2|col=Width|idx=0
+intervals.k0.ps.miss_above_i,supplement:Table S1:row=2:Misses above,pct1,pct:d=1,table:Table S1|row_idx=2|col=Misses above|idx=0
+intervals.k0.ps.miss_below_i,supplement:Table S1:row=2:Misses below,pct1,pct:d=1,table:Table S1|row_idx=2|col=Misses below|idx=0
+intervals.k0.ps.cov_ii,supplement:Table S1:row=2:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=2|col=Coverage of MC rate|idx=0
+intervals.k8.d1.cov_i,supplement:Table S1:row=3:Coverage,pct1,pct:d=1,table:Table S1|row_idx=3|col=Coverage|idx=0
+intervals.k8.d1.width_pp,supplement:Table S1:row=3:Width,pp2,pp:d=2,table:Table S1|row_idx=3|col=Width|idx=0
+intervals.k8.d1.miss_above_i,supplement:Table S1:row=3:Misses above,pct1,pct:d=1,table:Table S1|row_idx=3|col=Misses above|idx=0
+intervals.k8.d1.miss_below_i,supplement:Table S1:row=3:Misses below,pct1,pct:d=1,table:Table S1|row_idx=3|col=Misses below|idx=0
+intervals.k8.d1.cov_ii,supplement:Table S1:row=3:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=3|col=Coverage of MC rate|idx=0
+intervals.k8.d2.cov_i,supplement:Table S1:row=4:Coverage,pct1,pct:d=1,table:Table S1|row_idx=4|col=Coverage|idx=0
+intervals.k8.d2.width_pp,supplement:Table S1:row=4:Width,pp2,pp:d=2,table:Table S1|row_idx=4|col=Width|idx=0
+intervals.k8.d2.miss_above_i,supplement:Table S1:row=4:Misses above,pct1,pct:d=1,table:Table S1|row_idx=4|col=Misses above|idx=0
+intervals.k8.d2.miss_below_i,supplement:Table S1:row=4:Misses below,pct1,pct:d=1,table:Table S1|row_idx=4|col=Misses below|idx=0
+intervals.k8.d2.cov_ii,supplement:Table S1:row=4:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=4|col=Coverage of MC rate|idx=0
+intervals.k8.ps.cov_i,supplement:Table S1:row=5:Coverage,pct1,pct:d=1,table:Table S1|row_idx=5|col=Coverage|idx=0
+intervals.k8.ps.width_pp,supplement:Table S1:row=5:Width,pp2,pp:d=2,table:Table S1|row_idx=5|col=Width|idx=0
+intervals.k8.ps.miss_above_i,supplement:Table S1:row=5:Misses above,pct1,pct:d=1,table:Table S1|row_idx=5|col=Misses above|idx=0
+intervals.k8.ps.miss_below_i,supplement:Table S1:row=5:Misses below,pct1,pct:d=1,table:Table S1|row_idx=5|col=Misses below|idx=0
+intervals.k8.ps.cov_ii,supplement:Table S1:row=5:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=5|col=Coverage of MC rate|idx=0
+intervals.k1.truth_approx,supplement:Table S1:row=6:R(ϑ_0),.0635,prop:d=4,table:Table S1|row_idx=6|col=R(ϑ_0)|idx=0
+intervals.k1.d1.cov_i,supplement:Table S1:row=6:Coverage,pct1,pct:d=1,table:Table S1|row_idx=6|col=Coverage|idx=0
+intervals.k1.d1.width_pp,supplement:Table S1:row=6:Width,pp2,pp:d=2,table:Table S1|row_idx=6|col=Width|idx=0
+intervals.k1.d1.miss_above_i,supplement:Table S1:row=6:Misses above,pct1,pct:d=1,table:Table S1|row_idx=6|col=Misses above|idx=0
+intervals.k1.d1.miss_below_i,supplement:Table S1:row=6:Misses below,pct1,pct:d=1,table:Table S1|row_idx=6|col=Misses below|idx=0
+intervals.k1.d1.cov_ii,supplement:Table S1:row=6:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=6|col=Coverage of MC rate|idx=0
+intervals.k1.d2.cov_i,supplement:Table S1:row=7:Coverage,pct1,pct:d=1,table:Table S1|row_idx=7|col=Coverage|idx=0
+intervals.k1.d2.width_pp,supplement:Table S1:row=7:Width,pp2,pp:d=2,table:Table S1|row_idx=7|col=Width|idx=0
+intervals.k1.d2.miss_above_i,supplement:Table S1:row=7:Misses above,pct1,pct:d=1,table:Table S1|row_idx=7|col=Misses above|idx=0
+intervals.k1.d2.miss_below_i,supplement:Table S1:row=7:Misses below,pct1,pct:d=1,table:Table S1|row_idx=7|col=Misses below|idx=0
+intervals.k1.d2.cov_ii,supplement:Table S1:row=7:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=7|col=Coverage of MC rate|idx=0
+intervals.k1.ps.cov_i,supplement:Table S1:row=8:Coverage,pct1,pct:d=1,table:Table S1|row_idx=8|col=Coverage|idx=0
+intervals.k1.ps.width_pp,supplement:Table S1:row=8:Width,pp2,pp:d=2,table:Table S1|row_idx=8|col=Width|idx=0
+intervals.k1.ps.miss_above_i,supplement:Table S1:row=8:Misses above,pct1,pct:d=1,table:Table S1|row_idx=8|col=Misses above|idx=0
+intervals.k1.ps.miss_below_i,supplement:Table S1:row=8:Misses below,pct1,pct:d=1,table:Table S1|row_idx=8|col=Misses below|idx=0
+intervals.k1.ps.cov_ii,supplement:Table S1:row=8:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=8|col=Coverage of MC rate|idx=0
+intervals.k9.d1.cov_i,supplement:Table S1:row=9:Coverage,pct1,pct:d=1,table:Table S1|row_idx=9|col=Coverage|idx=0
+intervals.k9.d1.width_pp,supplement:Table S1:row=9:Width,pp2,pp:d=2,table:Table S1|row_idx=9|col=Width|idx=0
+intervals.k9.d1.miss_above_i,supplement:Table S1:row=9:Misses above,pct1,pct:d=1,table:Table S1|row_idx=9|col=Misses above|idx=0
+intervals.k9.d1.miss_below_i,supplement:Table S1:row=9:Misses below,pct1,pct:d=1,table:Table S1|row_idx=9|col=Misses below|idx=0
+intervals.k9.d1.cov_ii,supplement:Table S1:row=9:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=9|col=Coverage of MC rate|idx=0
+intervals.k9.d2.cov_i,supplement:Table S1:row=10:Coverage,pct1,pct:d=1,table:Table S1|row_idx=10|col=Coverage|idx=0
+intervals.k9.d2.width_pp,supplement:Table S1:row=10:Width,pp2,pp:d=2,table:Table S1|row_idx=10|col=Width|idx=0
+intervals.k9.d2.miss_above_i,supplement:Table S1:row=10:Misses above,pct1,pct:d=1,table:Table S1|row_idx=10|col=Misses above|idx=0
+intervals.k9.d2.miss_below_i,supplement:Table S1:row=10:Misses below,pct1,pct:d=1,table:Table S1|row_idx=10|col=Misses below|idx=0
+intervals.k9.d2.cov_ii,supplement:Table S1:row=10:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=10|col=Coverage of MC rate|idx=0
+intervals.k9.ps.cov_i,supplement:Table S1:row=11:Coverage,pct1,pct:d=1,table:Table S1|row_idx=11|col=Coverage|idx=0
+intervals.k9.ps.width_pp,supplement:Table S1:row=11:Width,pp2,pp:d=2,table:Table S1|row_idx=11|col=Width|idx=0
+intervals.k9.ps.miss_above_i,supplement:Table S1:row=11:Misses above,pct1,pct:d=1,table:Table S1|row_idx=11|col=Misses above|idx=0
+intervals.k9.ps.miss_below_i,supplement:Table S1:row=11:Misses below,pct1,pct:d=1,table:Table S1|row_idx=11|col=Misses below|idx=0
+intervals.k9.ps.cov_ii,supplement:Table S1:row=11:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=11|col=Coverage of MC rate|idx=0
+intervals.k2.truth_approx,supplement:Table S1:row=12:R(ϑ_0),.0501,prop:d=4,table:Table S1|row_idx=12|col=R(ϑ_0)|idx=0
+intervals.k2.d1.cov_i,supplement:Table S1:row=12:Coverage,pct1,pct:d=1,table:Table S1|row_idx=12|col=Coverage|idx=0
+intervals.k2.d1.width_pp,supplement:Table S1:row=12:Width,pp2,pp:d=2,table:Table S1|row_idx=12|col=Width|idx=0
+intervals.k2.d1.miss_above_i,supplement:Table S1:row=12:Misses above,pct1,pct:d=1,table:Table S1|row_idx=12|col=Misses above|idx=0
+intervals.k2.d1.miss_below_i,supplement:Table S1:row=12:Misses below,pct1,pct:d=1,table:Table S1|row_idx=12|col=Misses below|idx=0
+intervals.k2.d1.cov_ii,supplement:Table S1:row=12:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=12|col=Coverage of MC rate|idx=0
+intervals.k2.d2.cov_i,supplement:Table S1:row=13:Coverage,pct1,pct:d=1,table:Table S1|row_idx=13|col=Coverage|idx=0
+intervals.k2.d2.width_pp,supplement:Table S1:row=13:Width,pp2,pp:d=2,table:Table S1|row_idx=13|col=Width|idx=0
+intervals.k2.d2.miss_above_i,supplement:Table S1:row=13:Misses above,pct1,pct:d=1,table:Table S1|row_idx=13|col=Misses above|idx=0
+intervals.k2.d2.miss_below_i,supplement:Table S1:row=13:Misses below,pct1,pct:d=1,table:Table S1|row_idx=13|col=Misses below|idx=0
+intervals.k2.d2.cov_ii,supplement:Table S1:row=13:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=13|col=Coverage of MC rate|idx=0
+intervals.k2.ps.cov_i,supplement:Table S1:row=14:Coverage,pct1,pct:d=1,table:Table S1|row_idx=14|col=Coverage|idx=0
+intervals.k2.ps.width_pp,supplement:Table S1:row=14:Width,pp2,pp:d=2,table:Table S1|row_idx=14|col=Width|idx=0
+intervals.k2.ps.miss_above_i,supplement:Table S1:row=14:Misses above,pct1,pct:d=1,table:Table S1|row_idx=14|col=Misses above|idx=0
+intervals.k2.ps.miss_below_i,supplement:Table S1:row=14:Misses below,pct1,pct:d=1,table:Table S1|row_idx=14|col=Misses below|idx=0
+intervals.k2.ps.cov_ii,supplement:Table S1:row=14:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=14|col=Coverage of MC rate|idx=0
+intervals.k10.d1.cov_i,supplement:Table S1:row=15:Coverage,pct1,pct:d=1,table:Table S1|row_idx=15|col=Coverage|idx=0
+intervals.k10.d1.width_pp,supplement:Table S1:row=15:Width,pp2,pp:d=2,table:Table S1|row_idx=15|col=Width|idx=0
+intervals.k10.d1.miss_above_i,supplement:Table S1:row=15:Misses above,pct1,pct:d=1,table:Table S1|row_idx=15|col=Misses above|idx=0
+intervals.k10.d1.miss_below_i,supplement:Table S1:row=15:Misses below,pct1,pct:d=1,table:Table S1|row_idx=15|col=Misses below|idx=0
+intervals.k10.d1.cov_ii,supplement:Table S1:row=15:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=15|col=Coverage of MC rate|idx=0
+intervals.k10.d2.cov_i,supplement:Table S1:row=16:Coverage,pct1,pct:d=1,table:Table S1|row_idx=16|col=Coverage|idx=0
+intervals.k10.d2.width_pp,supplement:Table S1:row=16:Width,pp2,pp:d=2,table:Table S1|row_idx=16|col=Width|idx=0
+intervals.k10.d2.miss_above_i,supplement:Table S1:row=16:Misses above,pct1,pct:d=1,table:Table S1|row_idx=16|col=Misses above|idx=0
+intervals.k10.d2.miss_below_i,supplement:Table S1:row=16:Misses below,pct1,pct:d=1,table:Table S1|row_idx=16|col=Misses below|idx=0
+intervals.k10.d2.cov_ii,supplement:Table S1:row=16:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=16|col=Coverage of MC rate|idx=0
+intervals.k10.ps.cov_i,supplement:Table S1:row=17:Coverage,pct1,pct:d=1,table:Table S1|row_idx=17|col=Coverage|idx=0
+intervals.k10.ps.width_pp,supplement:Table S1:row=17:Width,pp2,pp:d=2,table:Table S1|row_idx=17|col=Width|idx=0
+intervals.k10.ps.miss_above_i,supplement:Table S1:row=17:Misses above,pct1,pct:d=1,table:Table S1|row_idx=17|col=Misses above|idx=0
+intervals.k10.ps.miss_below_i,supplement:Table S1:row=17:Misses below,pct1,pct:d=1,table:Table S1|row_idx=17|col=Misses below|idx=0
+intervals.k10.ps.cov_ii,supplement:Table S1:row=17:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=17|col=Coverage of MC rate|idx=0
+intervals.k3.truth_approx,supplement:Table S1:row=18:R(ϑ_0),.0500,prop:d=4,table:Table S1|row_idx=18|col=R(ϑ_0)|idx=0
+intervals.k3.d1.cov_i,supplement:Table S1:row=18:Coverage,pct1,pct:d=1,table:Table S1|row_idx=18|col=Coverage|idx=0
+intervals.k3.d1.width_pp,supplement:Table S1:row=18:Width,pp2,pp:d=2,table:Table S1|row_idx=18|col=Width|idx=0
+intervals.k3.d1.miss_above_i,supplement:Table S1:row=18:Misses above,pct1,pct:d=1,table:Table S1|row_idx=18|col=Misses above|idx=0
+intervals.k3.d1.miss_below_i,supplement:Table S1:row=18:Misses below,pct1,pct:d=1,table:Table S1|row_idx=18|col=Misses below|idx=0
+intervals.k3.d1.cov_ii,supplement:Table S1:row=18:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=18|col=Coverage of MC rate|idx=0
+intervals.k3.d2.cov_i,supplement:Table S1:row=19:Coverage,pct1,pct:d=1,table:Table S1|row_idx=19|col=Coverage|idx=0
+intervals.k3.d2.width_pp,supplement:Table S1:row=19:Width,pp2,pp:d=2,table:Table S1|row_idx=19|col=Width|idx=0
+intervals.k3.d2.miss_above_i,supplement:Table S1:row=19:Misses above,pct1,pct:d=1,table:Table S1|row_idx=19|col=Misses above|idx=0
+intervals.k3.d2.miss_below_i,supplement:Table S1:row=19:Misses below,pct1,pct:d=1,table:Table S1|row_idx=19|col=Misses below|idx=0
+intervals.k3.d2.cov_ii,supplement:Table S1:row=19:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=19|col=Coverage of MC rate|idx=0
+intervals.k3.ps.cov_i,supplement:Table S1:row=20:Coverage,pct1,pct:d=1,table:Table S1|row_idx=20|col=Coverage|idx=0
+intervals.k3.ps.width_pp,supplement:Table S1:row=20:Width,pp2,pp:d=2,table:Table S1|row_idx=20|col=Width|idx=0
+intervals.k3.ps.miss_above_i,supplement:Table S1:row=20:Misses above,pct1,pct:d=1,table:Table S1|row_idx=20|col=Misses above|idx=0
+intervals.k3.ps.miss_below_i,supplement:Table S1:row=20:Misses below,pct1,pct:d=1,table:Table S1|row_idx=20|col=Misses below|idx=0
+intervals.k3.ps.cov_ii,supplement:Table S1:row=20:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=20|col=Coverage of MC rate|idx=0
+intervals.k11.d1.cov_i,supplement:Table S1:row=21:Coverage,pct1,pct:d=1,table:Table S1|row_idx=21|col=Coverage|idx=0
+intervals.k11.d1.width_pp,supplement:Table S1:row=21:Width,pp2,pp:d=2,table:Table S1|row_idx=21|col=Width|idx=0
+intervals.k11.d1.miss_above_i,supplement:Table S1:row=21:Misses above,pct1,pct:d=1,table:Table S1|row_idx=21|col=Misses above|idx=0
+intervals.k11.d1.miss_below_i,supplement:Table S1:row=21:Misses below,pct1,pct:d=1,table:Table S1|row_idx=21|col=Misses below|idx=0
+intervals.k11.d1.cov_ii,supplement:Table S1:row=21:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=21|col=Coverage of MC rate|idx=0
+intervals.k11.d2.cov_i,supplement:Table S1:row=22:Coverage,pct1,pct:d=1,table:Table S1|row_idx=22|col=Coverage|idx=0
+intervals.k11.d2.width_pp,supplement:Table S1:row=22:Width,pp2,pp:d=2,table:Table S1|row_idx=22|col=Width|idx=0
+intervals.k11.d2.miss_above_i,supplement:Table S1:row=22:Misses above,pct1,pct:d=1,table:Table S1|row_idx=22|col=Misses above|idx=0
+intervals.k11.d2.miss_below_i,supplement:Table S1:row=22:Misses below,pct1,pct:d=1,table:Table S1|row_idx=22|col=Misses below|idx=0
+intervals.k11.d2.cov_ii,supplement:Table S1:row=22:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=22|col=Coverage of MC rate|idx=0
+intervals.k11.ps.cov_i,supplement:Table S1:row=23:Coverage,pct1,pct:d=1,table:Table S1|row_idx=23|col=Coverage|idx=0
+intervals.k11.ps.width_pp,supplement:Table S1:row=23:Width,pp2,pp:d=2,table:Table S1|row_idx=23|col=Width|idx=0
+intervals.k11.ps.miss_above_i,supplement:Table S1:row=23:Misses above,pct1,pct:d=1,table:Table S1|row_idx=23|col=Misses above|idx=0
+intervals.k11.ps.miss_below_i,supplement:Table S1:row=23:Misses below,pct1,pct:d=1,table:Table S1|row_idx=23|col=Misses below|idx=0
+intervals.k11.ps.cov_ii,supplement:Table S1:row=23:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=23|col=Coverage of MC rate|idx=0
+intervals.k4.truth_approx,supplement:Table S1:row=24:R(ϑ_0),.0500,prop:d=4,table:Table S1|row_idx=24|col=R(ϑ_0)|idx=0
+intervals.k4.d1.cov_i,supplement:Table S1:row=24:Coverage,pct1,pct:d=1,table:Table S1|row_idx=24|col=Coverage|idx=0
+intervals.k4.d1.width_pp,supplement:Table S1:row=24:Width,pp2,pp:d=2,table:Table S1|row_idx=24|col=Width|idx=0
+intervals.k4.d1.miss_above_i,supplement:Table S1:row=24:Misses above,pct1,pct:d=1,table:Table S1|row_idx=24|col=Misses above|idx=0
+intervals.k4.d1.miss_below_i,supplement:Table S1:row=24:Misses below,pct1,pct:d=1,table:Table S1|row_idx=24|col=Misses below|idx=0
+intervals.k4.d1.cov_ii,supplement:Table S1:row=24:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=24|col=Coverage of MC rate|idx=0
+intervals.k4.d2.cov_i,supplement:Table S1:row=25:Coverage,pct1,pct:d=1,table:Table S1|row_idx=25|col=Coverage|idx=0
+intervals.k4.d2.width_pp,supplement:Table S1:row=25:Width,pp2,pp:d=2,table:Table S1|row_idx=25|col=Width|idx=0
+intervals.k4.d2.miss_above_i,supplement:Table S1:row=25:Misses above,pct1,pct:d=1,table:Table S1|row_idx=25|col=Misses above|idx=0
+intervals.k4.d2.miss_below_i,supplement:Table S1:row=25:Misses below,pct1,pct:d=1,table:Table S1|row_idx=25|col=Misses below|idx=0
+intervals.k4.d2.cov_ii,supplement:Table S1:row=25:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=25|col=Coverage of MC rate|idx=0
+intervals.k4.ps.cov_i,supplement:Table S1:row=26:Coverage,pct1,pct:d=1,table:Table S1|row_idx=26|col=Coverage|idx=0
+intervals.k4.ps.width_pp,supplement:Table S1:row=26:Width,pp2,pp:d=2,table:Table S1|row_idx=26|col=Width|idx=0
+intervals.k4.ps.miss_above_i,supplement:Table S1:row=26:Misses above,pct1,pct:d=1,table:Table S1|row_idx=26|col=Misses above|idx=0
+intervals.k4.ps.miss_below_i,supplement:Table S1:row=26:Misses below,pct1,pct:d=1,table:Table S1|row_idx=26|col=Misses below|idx=0
+intervals.k4.ps.cov_ii,supplement:Table S1:row=26:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=26|col=Coverage of MC rate|idx=0
+intervals.k12.d1.cov_i,supplement:Table S1:row=27:Coverage,pct1,pct:d=1,table:Table S1|row_idx=27|col=Coverage|idx=0
+intervals.k12.d1.width_pp,supplement:Table S1:row=27:Width,pp2,pp:d=2,table:Table S1|row_idx=27|col=Width|idx=0
+intervals.k12.d1.miss_above_i,supplement:Table S1:row=27:Misses above,pct1,pct:d=1,table:Table S1|row_idx=27|col=Misses above|idx=0
+intervals.k12.d1.miss_below_i,supplement:Table S1:row=27:Misses below,pct1,pct:d=1,table:Table S1|row_idx=27|col=Misses below|idx=0
+intervals.k12.d1.cov_ii,supplement:Table S1:row=27:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=27|col=Coverage of MC rate|idx=0
+intervals.k12.d2.cov_i,supplement:Table S1:row=28:Coverage,pct1,pct:d=1,table:Table S1|row_idx=28|col=Coverage|idx=0
+intervals.k12.d2.width_pp,supplement:Table S1:row=28:Width,pp2,pp:d=2,table:Table S1|row_idx=28|col=Width|idx=0
+intervals.k12.d2.miss_above_i,supplement:Table S1:row=28:Misses above,pct1,pct:d=1,table:Table S1|row_idx=28|col=Misses above|idx=0
+intervals.k12.d2.miss_below_i,supplement:Table S1:row=28:Misses below,pct1,pct:d=1,table:Table S1|row_idx=28|col=Misses below|idx=0
+intervals.k12.d2.cov_ii,supplement:Table S1:row=28:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=28|col=Coverage of MC rate|idx=0
+intervals.k12.ps.cov_i,supplement:Table S1:row=29:Coverage,pct1,pct:d=1,table:Table S1|row_idx=29|col=Coverage|idx=0
+intervals.k12.ps.width_pp,supplement:Table S1:row=29:Width,pp2,pp:d=2,table:Table S1|row_idx=29|col=Width|idx=0
+intervals.k12.ps.miss_above_i,supplement:Table S1:row=29:Misses above,pct1,pct:d=1,table:Table S1|row_idx=29|col=Misses above|idx=0
+intervals.k12.ps.miss_below_i,supplement:Table S1:row=29:Misses below,pct1,pct:d=1,table:Table S1|row_idx=29|col=Misses below|idx=0
+intervals.k12.ps.cov_ii,supplement:Table S1:row=29:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=29|col=Coverage of MC rate|idx=0
+intervals.k5.truth_approx,supplement:Table S1:row=30:R(ϑ_0),.0500,prop:d=4,table:Table S1|row_idx=30|col=R(ϑ_0)|idx=0
+intervals.k5.d1.cov_i,supplement:Table S1:row=30:Coverage,pct1,pct:d=1,table:Table S1|row_idx=30|col=Coverage|idx=0
+intervals.k5.d1.width_pp,supplement:Table S1:row=30:Width,pp2,pp:d=2,table:Table S1|row_idx=30|col=Width|idx=0
+intervals.k5.d1.miss_above_i,supplement:Table S1:row=30:Misses above,pct1,pct:d=1,table:Table S1|row_idx=30|col=Misses above|idx=0
+intervals.k5.d1.miss_below_i,supplement:Table S1:row=30:Misses below,pct1,pct:d=1,table:Table S1|row_idx=30|col=Misses below|idx=0
+intervals.k5.d1.cov_ii,supplement:Table S1:row=30:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=30|col=Coverage of MC rate|idx=0
+intervals.k5.d2.cov_i,supplement:Table S1:row=31:Coverage,pct1,pct:d=1,table:Table S1|row_idx=31|col=Coverage|idx=0
+intervals.k5.d2.width_pp,supplement:Table S1:row=31:Width,pp2,pp:d=2,table:Table S1|row_idx=31|col=Width|idx=0
+intervals.k5.d2.miss_above_i,supplement:Table S1:row=31:Misses above,pct1,pct:d=1,table:Table S1|row_idx=31|col=Misses above|idx=0
+intervals.k5.d2.miss_below_i,supplement:Table S1:row=31:Misses below,pct1,pct:d=1,table:Table S1|row_idx=31|col=Misses below|idx=0
+intervals.k5.d2.cov_ii,supplement:Table S1:row=31:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=31|col=Coverage of MC rate|idx=0
+intervals.k5.ps.cov_i,supplement:Table S1:row=32:Coverage,pct1,pct:d=1,table:Table S1|row_idx=32|col=Coverage|idx=0
+intervals.k5.ps.width_pp,supplement:Table S1:row=32:Width,pp2,pp:d=2,table:Table S1|row_idx=32|col=Width|idx=0
+intervals.k5.ps.miss_above_i,supplement:Table S1:row=32:Misses above,pct1,pct:d=1,table:Table S1|row_idx=32|col=Misses above|idx=0
+intervals.k5.ps.miss_below_i,supplement:Table S1:row=32:Misses below,pct1,pct:d=1,table:Table S1|row_idx=32|col=Misses below|idx=0
+intervals.k5.ps.cov_ii,supplement:Table S1:row=32:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=32|col=Coverage of MC rate|idx=0
+intervals.k13.d1.cov_i,supplement:Table S1:row=33:Coverage,pct1,pct:d=1,table:Table S1|row_idx=33|col=Coverage|idx=0
+intervals.k13.d1.width_pp,supplement:Table S1:row=33:Width,pp2,pp:d=2,table:Table S1|row_idx=33|col=Width|idx=0
+intervals.k13.d1.miss_above_i,supplement:Table S1:row=33:Misses above,pct1,pct:d=1,table:Table S1|row_idx=33|col=Misses above|idx=0
+intervals.k13.d1.miss_below_i,supplement:Table S1:row=33:Misses below,pct1,pct:d=1,table:Table S1|row_idx=33|col=Misses below|idx=0
+intervals.k13.d1.cov_ii,supplement:Table S1:row=33:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=33|col=Coverage of MC rate|idx=0
+intervals.k13.d2.cov_i,supplement:Table S1:row=34:Coverage,pct1,pct:d=1,table:Table S1|row_idx=34|col=Coverage|idx=0
+intervals.k13.d2.width_pp,supplement:Table S1:row=34:Width,pp2,pp:d=2,table:Table S1|row_idx=34|col=Width|idx=0
+intervals.k13.d2.miss_above_i,supplement:Table S1:row=34:Misses above,pct1,pct:d=1,table:Table S1|row_idx=34|col=Misses above|idx=0
+intervals.k13.d2.miss_below_i,supplement:Table S1:row=34:Misses below,pct1,pct:d=1,table:Table S1|row_idx=34|col=Misses below|idx=0
+intervals.k13.d2.cov_ii,supplement:Table S1:row=34:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=34|col=Coverage of MC rate|idx=0
+intervals.k13.ps.cov_i,supplement:Table S1:row=35:Coverage,pct1,pct:d=1,table:Table S1|row_idx=35|col=Coverage|idx=0
+intervals.k13.ps.width_pp,supplement:Table S1:row=35:Width,pp2,pp:d=2,table:Table S1|row_idx=35|col=Width|idx=0
+intervals.k13.ps.miss_above_i,supplement:Table S1:row=35:Misses above,pct1,pct:d=1,table:Table S1|row_idx=35|col=Misses above|idx=0
+intervals.k13.ps.miss_below_i,supplement:Table S1:row=35:Misses below,pct1,pct:d=1,table:Table S1|row_idx=35|col=Misses below|idx=0
+intervals.k13.ps.cov_ii,supplement:Table S1:row=35:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=35|col=Coverage of MC rate|idx=0
+intervals.k6.truth_approx,supplement:Table S1:row=36:R(ϑ_0),.3177,prop:d=4,table:Table S1|row_idx=36|col=R(ϑ_0)|idx=0
+intervals.k6.d1.cov_i,supplement:Table S1:row=36:Coverage,pct1,pct:d=1,table:Table S1|row_idx=36|col=Coverage|idx=0
+intervals.k6.d1.width_pp,supplement:Table S1:row=36:Width,pp2,pp:d=2,table:Table S1|row_idx=36|col=Width|idx=0
+intervals.k6.d1.miss_above_i,supplement:Table S1:row=36:Misses above,pct1,pct:d=1,table:Table S1|row_idx=36|col=Misses above|idx=0
+intervals.k6.d1.miss_below_i,supplement:Table S1:row=36:Misses below,pct1,pct:d=1,table:Table S1|row_idx=36|col=Misses below|idx=0
+intervals.k6.d1.cov_ii,supplement:Table S1:row=36:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=36|col=Coverage of MC rate|idx=0
+intervals.k6.d2.cov_i,supplement:Table S1:row=37:Coverage,pct1,pct:d=1,table:Table S1|row_idx=37|col=Coverage|idx=0
+intervals.k6.d2.width_pp,supplement:Table S1:row=37:Width,pp2,pp:d=2,table:Table S1|row_idx=37|col=Width|idx=0
+intervals.k6.d2.miss_above_i,supplement:Table S1:row=37:Misses above,pct1,pct:d=1,table:Table S1|row_idx=37|col=Misses above|idx=0
+intervals.k6.d2.miss_below_i,supplement:Table S1:row=37:Misses below,pct1,pct:d=1,table:Table S1|row_idx=37|col=Misses below|idx=0
+intervals.k6.d2.cov_ii,supplement:Table S1:row=37:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=37|col=Coverage of MC rate|idx=0
+intervals.k6.ps.cov_i,supplement:Table S1:row=38:Coverage,pct1,pct:d=1,table:Table S1|row_idx=38|col=Coverage|idx=0
+intervals.k6.ps.width_pp,supplement:Table S1:row=38:Width,pp2,pp:d=2,table:Table S1|row_idx=38|col=Width|idx=0
+intervals.k6.ps.miss_above_i,supplement:Table S1:row=38:Misses above,pct1,pct:d=1,table:Table S1|row_idx=38|col=Misses above|idx=0
+intervals.k6.ps.miss_below_i,supplement:Table S1:row=38:Misses below,pct1,pct:d=1,table:Table S1|row_idx=38|col=Misses below|idx=0
+intervals.k6.ps.cov_ii,supplement:Table S1:row=38:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=38|col=Coverage of MC rate|idx=0
+intervals.k7.truth_approx,supplement:Table S1:row=39:R(ϑ_0),.1152,prop:d=4,table:Table S1|row_idx=39|col=R(ϑ_0)|idx=0
+intervals.k7.d1.cov_i,supplement:Table S1:row=39:Coverage,pct1,pct:d=1,table:Table S1|row_idx=39|col=Coverage|idx=0
+intervals.k7.d1.width_pp,supplement:Table S1:row=39:Width,pp2,pp:d=2,table:Table S1|row_idx=39|col=Width|idx=0
+intervals.k7.d1.miss_above_i,supplement:Table S1:row=39:Misses above,pct1,pct:d=1,table:Table S1|row_idx=39|col=Misses above|idx=0
+intervals.k7.d1.miss_below_i,supplement:Table S1:row=39:Misses below,pct1,pct:d=1,table:Table S1|row_idx=39|col=Misses below|idx=0
+intervals.k7.d1.cov_ii,supplement:Table S1:row=39:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=39|col=Coverage of MC rate|idx=0
+intervals.k7.d2.cov_i,supplement:Table S1:row=40:Coverage,pct1,pct:d=1,table:Table S1|row_idx=40|col=Coverage|idx=0
+intervals.k7.d2.width_pp,supplement:Table S1:row=40:Width,pp2,pp:d=2,table:Table S1|row_idx=40|col=Width|idx=0
+intervals.k7.d2.miss_above_i,supplement:Table S1:row=40:Misses above,pct1,pct:d=1,table:Table S1|row_idx=40|col=Misses above|idx=0
+intervals.k7.d2.miss_below_i,supplement:Table S1:row=40:Misses below,pct1,pct:d=1,table:Table S1|row_idx=40|col=Misses below|idx=0
+intervals.k7.d2.cov_ii,supplement:Table S1:row=40:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=40|col=Coverage of MC rate|idx=0
+intervals.k7.ps.cov_i,supplement:Table S1:row=41:Coverage,pct1,pct:d=1,table:Table S1|row_idx=41|col=Coverage|idx=0
+intervals.k7.ps.width_pp,supplement:Table S1:row=41:Width,pp2,pp:d=2,table:Table S1|row_idx=41|col=Width|idx=0
+intervals.k7.ps.miss_above_i,supplement:Table S1:row=41:Misses above,pct1,pct:d=1,table:Table S1|row_idx=41|col=Misses above|idx=0
+intervals.k7.ps.miss_below_i,supplement:Table S1:row=41:Misses below,pct1,pct:d=1,table:Table S1|row_idx=41|col=Misses below|idx=0
+intervals.k7.ps.cov_ii,supplement:Table S1:row=41:Coverage of MC rate,pct1,pct:d=1,table:Table S1|row_idx=41|col=Coverage of MC rate|idx=0
+pooled.selection.ii.inside,manuscript:Section 4,196,int,candidate (ii) with {NUM} of
+pooled.selection.ii.max_diff,manuscript:Section 4,1.10,pct:d=2,"of 200 (largest difference {NUM} points), against"
+pooled.selection.i.inside,manuscript:Section 4,195,int,"points), against {NUM} ("
+pooled.selection.i.max_diff,manuscript:Section 4,1.35,pct:d=2,against 195 ({NUM} points) for candidate (i)
+pooled.unselected.inside,manuscript:Section 4,197,int,candidates not selected in {NUM} (
+pooled.unselected.max_diff,manuscript:Section 4,1.67,pct:d=2,candidates not selected in 197 ({NUM} points)

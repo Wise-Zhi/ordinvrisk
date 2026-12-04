@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+for _env_key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
     os.environ.setdefault(_env_key, "1")
 
 CODE_DIR = Path(__file__).resolve().parents[1]
@@ -40,6 +40,10 @@ def run_one_replication(shape_row: dict, rep: int, cfg: dict, n_starts: int) -> 
         "ll": diag["best"]["ll"] if "best" in diag else None,
         "x": diag["best"]["x"] if "best" in diag else None,
         "nodes": diag["best"]["nodes"] if "best" in diag else None,
+        # Physical order: loadings, item-major thresholds, focal residual variances, alpha, psi.
+        "parameter_standard_errors": diag.get("SE"),
+        # Transformed order matches x above.
+        "transformed_standard_errors": diag.get("transformed_SE"),
     }
     if diag["usable"]:
         delta_res = num.delta(diag, nr, nf)

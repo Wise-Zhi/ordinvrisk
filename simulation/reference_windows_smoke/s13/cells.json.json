@@ -1,0 +1,94 @@
+[
+  {
+    "id": 0,
+    "shape": "skew",
+    "mode": "P0",
+    "J": 5,
+    "C": 2,
+    "k_ni": 0,
+    "nr": 100,
+    "nf": 100,
+    "seed_position": 0,
+    "R": 4,
+    "parameter_sha": "af8a1371be189452c4ea87cd93e54827d34087bcbdc7bfdf77ac373154c5fb5a",
+    "R_target": 4,
+    "status": "complete",
+    "Welch": 0,
+    "pooled": 0,
+    "zero_equal": 0,
+    "zero_unequal": 0,
+    "numerical_failures": [],
+    "r": {
+      "mean": 1.5426876936299343,
+      "variance": 1.8490594917484735,
+      "k3": 1.6111097791763505
+    },
+    "f": {
+      "mean": 1.5426876936299343,
+      "variance": 1.8490594917484735,
+      "k3": 1.6111097791763505
+    },
+    "D_s": 0.0,
+    "E_min": 30.853753872598688,
+    "original": 0.05000000000000002,
+    "pooled_original": 0.05000000000000002,
+    "clipped": false,
+    "corrected": 0.05000000000000002,
+    "rescaled": 0.05000000000000002,
+    "K": 0.05000000000000002,
+    "alarm": false,
+    "mc": {
+      "Welch": {
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.6238797470192704
+        ]
+      },
+      "pooled": {
+        "rate": 0.0,
+        "ci": [
+          0.0,
+          0.6238797470192704
+        ]
+      }
+    },
+    "comparison": {
+      "corrected": {
+        "error_pp": 5.000000000000002,
+        "inside": true,
+        "within_1pp": false,
+        "mismatch": false,
+        "straddles_10pct": true
+      },
+      "original": {
+        "error_pp": 5.000000000000002,
+        "inside": true,
+        "within_1pp": false,
+        "mismatch": false,
+        "straddles_10pct": true
+      },
+      "K": {
+        "error_pp": 5.000000000000002,
+        "inside": true,
+        "within_1pp": false,
+        "mismatch": false,
+        "straddles_10pct": true
+      },
+      "rescaled": {
+        "error_pp": 5.000000000000002,
+        "inside": true,
+        "within_1pp": false,
+        "mismatch": false,
+        "straddles_10pct": true
+      },
+      "pooled_original": {
+        "error_pp": 5.000000000000002,
+        "inside": true,
+        "within_1pp": false,
+        "mismatch": false,
+        "straddles_10pct": true
+      }
+    }
+  }
+]

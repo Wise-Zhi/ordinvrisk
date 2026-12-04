@@ -1,21 +1,16 @@
 # OrdInvRisk for R
 
-This package asks: how often could a total-score Welch test reject
-equal group means when the latent means are equal, but residual variances differ?
-It supplies numerical approximations and an independent Monte Carlo check.
+Version **1.1.1**. This package estimates the rejection probability of a total-score t test under equal latent means. It reports D_u when both groups share loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance baseline and a risk difference, with diagnostics for tail clipping, category probabilities, group variance and skewness, and range warnings. The package also provides a Monte Carlo check.
 
 Use this package for locally independent ordinal items with a probit link,
-normal latent variables of variance one, positive loadings, invariant loadings
-and thresholds, and positive residual variances. There are exactly two groups.
-The package calculates risks from parameters. It does not fit its own model or
-provide delta intervals.
+normal latent variables, positive loadings and positive residual variances. The reference latent variance is one. The package calculates risk from model parameters and can extract them from an identified two-group lavaan fit.
 
 ## What you can compute
 
 | Starting point | Items and response options | Risk point estimate | Interval |
 |---|---|---|---|
 | Parameters: Python `evaluate`, R `evaluate`, or Manual entry in the web application | any number of items and response options, with the same number of options for every item (web form: 1–40 items, 2–10 options) | yes | no (no estimation) |
-| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | no |
+| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | 95% delta interval for equal-measurement fits when available |
 
 The calculations accept these inputs.
 
@@ -23,28 +18,10 @@ R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub A
 
 ## Install a local source archive
 
-To build and install from the source directory's parent, run these commands.
-
-PowerShell
-
-```powershell
-[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; R.exe CMD build ordinvrisk-R
-[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; R.exe CMD INSTALL ordinvrisk_0.1.0.tar.gz
-```
-
-bash (macOS / Linux; tested on windows-latest, macos-latest, and ubuntu-latest in `.github/workflows/cross-platform.yml`)
-
-```bash
-R CMD build ordinvrisk-R
-R CMD INSTALL ordinvrisk_0.1.0.tar.gz
-```
-
-To install an existing archive from a running R session:
-
-```r
-archive <- "ordinvrisk_0.1.0.tar.gz"
-if (file.exists(archive)) install.packages(archive, repos = NULL, type = "source")
-```
+From the source directory's parent, create the archive with `R CMD build ordinvrisk-R`
+and install it with `R CMD INSTALL ordinvrisk_1.1.1.tar.gz`. On Windows, use
+`R.exe` in these commands. From an R session, install the local archive with
+`install.packages("ordinvrisk_1.1.1.tar.gz", repos = NULL, type = "source")`.
 
 The core uses only packages supplied with R. The lavaan interface is optional;
 install lavaan separately in your own environment if you need it.
@@ -56,6 +33,22 @@ this design was validated. It uses the same parameters as the Python README
 example. A row of `tau` contains one item's ordered thresholds. `theta_r` and
 `theta_f` contain residual **variances**, not standard deviations. Items are
 scored 1 through C.
+
+`lambda` and `tau` apply to the reference group. Supply `lambda_f` and
+`tau_f` on the same theta scale for the focal group. The focal values follow
+the same dimensions and validation rules. Each omitted key defaults to its
+reference counterpart. The effective focal loading is `lambda_f * sqrt(psi)`.
+
+The Welch `baseline` sets `theta_f = theta_r` while retaining both groups'
+loadings, thresholds and latent variances. `delta_risk` subtracts `baseline`
+from `corrected` and measures the residual variance difference's contribution.
+Specify a separate counterfactual to assess a loading or threshold difference.
+
+With group-specific inputs, `diagnostics$E_min` is the smallest expected
+category count across both groups and all items. The preset warning bounds
+check each `lambda_f / lambda` against [0.7, 1.3] and each
+`abs(tau_f - tau) / sqrt(lambda^2 + theta_r)` against a maximum of 0.4.
+Exceeding either bound triggers a recommendation to verify with `mc_check()`.
 
 ```r
 library(ordinvrisk)
@@ -88,9 +81,19 @@ Welch rejection approximation. `corrected` adds the skewness correction.
 All probabilities refer to a two-sided Welch test at significance .05.
 
 All risk functions, including `mc_check`, set the latent mean difference
-(`alpha`) to zero. They isolate residual-variance risk under equal latent means;
-they do not evaluate a supplied nonzero mean difference. Only
-`total_score_moments` uses the supplied `alpha` for focal-group moments.
+(`alpha`) to zero. `total_score_moments` uses the supplied `alpha` for focal-group moments.
+
+```r
+library(ordinvrisk)
+params <- list(lambda = rep(.7, 5), tau = matrix(rep(c(-.5, .6), each = 5), 5, 2),
+               theta_f = rep(1.2, 5), lambda_f = c(.75, rep(.7, 4)))
+params$tau_f <- params$tau
+params$tau_f[1, ] <- c(-.4, .7)
+out <- evaluate(params, 100, 100)
+stopifnot(is.na(out$D_u), out$diagnostics$E_min > 0,
+          out$delta_risk == out$corrected - out$baseline)
+print(out$D_u_note)
+```
 
 The MC result gives the number of rejections (`rejected`), number of repeats
 (`R`), fraction (`rate`), 99% Wilson limits (`interval`), confidence level
@@ -106,7 +109,7 @@ of a pooled-variance two-sample *t* test. It returns five elements:
 - `original`: equal-variance noncentral-*t* approximation.
 - `rescaled`: variance-rescaled Satterthwaite normal approximation (**recommended**).
 - `edgeworth`: `rescaled` plus first- and second-order non-normal cumulant terms (for reference only).
-- `h`: variance scale factor `sqrt(v_p / v)`.
+- `h`: ratio of the pooled-variance standard error to the actual standard error of the mean difference.
 - `df_effective`: Satterthwaite effective degrees of freedom.
 
 `evaluate`, `total_score_moments`, `mc_check`, and `pooled_risk` also accept an
@@ -162,6 +165,7 @@ if (requireNamespace("lavaan", quietly = TRUE)) {
     y4 ~~ c(1,NA)*y4
     y5 ~~ c(1,NA)*y5
   '
+  # lavaan_syntax(paste0("y", 1:5)) generates the same model string constraints.
   fit <- lavaan::cfa(model, data = data, group = "group",
                      group.label = c("reference", "focal"),
                      ordered = paste0("y", 1:5), estimator = "WLSMV",
@@ -173,14 +177,23 @@ if (requireNamespace("lavaan", quietly = TRUE)) {
 }
 ```
 
-Extraction checks the following in order: exactly two groups; a single factor;
-all indicators ordered with the same number of categories; theta
-parameterization; convergence; a proper solution; no residual covariances;
-equal loadings and thresholds (within 1e-8); both latent variances one; both
-groups' indicator intercepts zero; reference latent mean zero. It reports the
-first failed condition in English and does not silently rescale a model.
-The focal latent mean is returned as `alpha`; risk still uses zero.
-`risk_from_lavaan` uses the two group sizes reported by lavaan.
+**Identification.** The user must specify an identified model. The example fixes both latent variances and reference residual variances to one, fixes indicator intercepts and the reference latent mean to zero, and constrains loadings and thresholds equal.
+
+**Interface checks.** Extraction checks two groups, one factor, ordered items with equal category counts, theta parameterization, convergence, and lavaan admissibility (`post.check`). It requires positive variances, a finite parameter covariance matrix, no residual covariances, zero indicator intercepts, and a reference latent mean of zero and variance of one. The focal mean may be freely estimated and is returned as `alpha`. Risk sets it to zero and uses the fitted thresholds directly. A freely estimated focal variance maps to `psi` and requires at least one loading constrained equal across groups in the parameter table. Its anchor item must have fixed zero intercepts and either a shared threshold with equal positive fixed residual variances or two distinct shared thresholds. The reference latent mean and variance must be fixed to zero and one.
+
+`risk_from_lavaan(fit, reference, interval = TRUE)` uses the fitted group sizes.
+The 95% delta intervals support group-specific loadings or thresholds. The
+calculation uses `coef(fit)` and `vcov(fit)` and perturbs all positions sharing
+a free parameter ID together. An explicit `==` must equate two parameter labels
+directly. An equality with coefficients or arithmetic returns an
+`Unavailable` interval with reason `unsupported equality constraint`.
+If the expanded coordinates cannot be verified, the interval is
+`Unavailable` with reason `parameter coordinates could not be verified`.
+Probability intervals use the logit scale. D_s and D_u use Wald intervals,
+with the D_u lower bound truncated at zero when that interval is available.
+Use `interval = FALSE` for point estimates alone.
+
+`params_from_standardized` converts reference-group delta-scale loadings and thresholds to the theta parameterization and preserves the supplied focal variance `psi`.
 
 ## When to avoid interpreting these calculations as validation
 
@@ -194,15 +207,14 @@ approximation and a design-specific MC check.
 
 `K` is a calibration approximation; `D_tol` solves K(D)=e and is not an
 independently MC-validated boundary at every value. `D_u` has no such calibration
-interpretation. Misspecified links, latent distributions, residual dependence,
-or unequal loadings/thresholds fall outside the model. The calculations neither
+interpretation. Misspecified links, latent distributions and residual dependence
+fall outside the model. The historical grids used equal loadings and thresholds
+across groups. The calculations neither
 diagnose nor correct misspecification. Plug-in estimates ignore parameter
 uncertainty and numerical agreement alone does not validate a model.
 
 The Python package also has a built-in fitter (fit_m1, five items with six options) and delta intervals.
-Those intervals concern parameter-estimation uncertainty of an approximation,
-excluding approximation error and model misspecification. Neither that fitter
-nor those intervals nor the parametric bootstrap reported in the manuscript is included here.
+Delta intervals concern parameter-estimation uncertainty of an approximation. Approximation error and model misspecification are outside their scope.
 lavaan WLSMV fitting is a different estimator from the Python built-in fitter (marginal maximum likelihood).
 
 ## Common errors

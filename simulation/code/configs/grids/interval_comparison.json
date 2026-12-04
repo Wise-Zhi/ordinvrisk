@@ -1,0 +1,128 @@
+[
+  {
+    "k": 0,
+    "part": "L",
+    "truth": "equal_a",
+    "nr": 896,
+    "nf": 1813,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 1,
+    "part": "L",
+    "truth": "equal_a",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 2,
+    "part": "L",
+    "truth": "equal_c",
+    "nr": 888,
+    "nf": 1819,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 3,
+    "part": "L",
+    "truth": "equal_c",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 4,
+    "part": "L",
+    "truth": "invariant",
+    "nr": 896,
+    "nf": 1813,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 5,
+    "part": "L",
+    "truth": "invariant",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "equal",
+    "p_act": 35
+  },
+  {
+    "k": 6,
+    "part": "L",
+    "truth": "partial",
+    "nr": 896,
+    "nf": 1813,
+    "syntax_type": "partial",
+    "p_act": 45
+  },
+  {
+    "k": 7,
+    "part": "L",
+    "truth": "partial",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "partial",
+    "p_act": 45
+  },
+  {
+    "k": 8,
+    "part": "M",
+    "truth": "equal_a",
+    "nr": 896,
+    "nf": 1813,
+    "syntax_type": "M1",
+    "p_act": 35
+  },
+  {
+    "k": 9,
+    "part": "M",
+    "truth": "equal_a",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "M1",
+    "p_act": 35
+  },
+  {
+    "k": 10,
+    "part": "M",
+    "truth": "equal_c",
+    "nr": 888,
+    "nf": 1819,
+    "syntax_type": "M1",
+    "p_act": 35
+  },
+  {
+    "k": 11,
+    "part": "M",
+    "truth": "equal_c",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "M1",
+    "p_act": 35
+  },
+  {
+    "k": 12,
+    "part": "M",
+    "truth": "invariant",
+    "nr": 896,
+    "nf": 1813,
+    "syntax_type": "M1",
+    "p_act": 35
+  },
+  {
+    "k": 13,
+    "part": "M",
+    "truth": "invariant",
+    "nr": 300,
+    "nf": 300,
+    "syntax_type": "M1",
+    "p_act": 35
+  }
+]

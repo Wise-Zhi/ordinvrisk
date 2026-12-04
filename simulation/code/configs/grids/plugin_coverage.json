@@ -1,0 +1,58 @@
+[
+  {
+    "id": 0,
+    "truth_name": "TA",
+    "n_r": 896,
+    "n_f": 1813,
+    "model_type": "equal"
+  },
+  {
+    "id": 1,
+    "truth_name": "TA",
+    "n_r": 300,
+    "n_f": 300,
+    "model_type": "equal"
+  },
+  {
+    "id": 2,
+    "truth_name": "TC",
+    "n_r": 888,
+    "n_f": 1819,
+    "model_type": "equal"
+  },
+  {
+    "id": 3,
+    "truth_name": "TC",
+    "n_r": 300,
+    "n_f": 300,
+    "model_type": "equal"
+  },
+  {
+    "id": 4,
+    "truth_name": "T0",
+    "n_r": 896,
+    "n_f": 1813,
+    "model_type": "equal"
+  },
+  {
+    "id": 5,
+    "truth_name": "T0",
+    "n_r": 300,
+    "n_f": 300,
+    "model_type": "equal"
+  },
+  {
+    "id": 6,
+    "truth_name": "TB",
+    "n_r": 896,
+    "n_f": 1813,
+    "model_type": "partial"
+  },
+  {
+    "id": 7,
+    "truth_name": "TB",
+    "n_r": 300,
+    "n_f": 300,
+    "model_type": "partial"
+  }
+]

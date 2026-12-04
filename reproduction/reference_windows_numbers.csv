@@ -1,237 +1,608 @@
-id,location,value
-design.full_size,Section 4 / Table 1,46080
-calibration.pool_size,Table 1,6238
-pooled.pool_size,Table 1 / Section 4 (Pooled-variance t test),44967
-theory.mcse_05,Table 1 / Section 4 (Error distribution),0.0021794494717703367
-theory.mcse_10,Table 1 / Section 4 (Error distribution),0.003
-theory.recovery_cov_mcse,Section 4 (Recovery),0.03190219428189854
-theory.plugin_cov_mcse,Section 5 (Accuracy of estimated risk),0.009746794344808964
-equal_groups.completed,"Table 1 / Section 4 (Original approximation, equal groups)",100
-equal_groups.original.inside,"Section 4 (Original approximation, equal groups)",98
-equal_groups.original.max_diff,"Section 4 (Original approximation, equal groups)",0.015501863804025517
-full_design.completed,Abstract / Table 1 / Section 4 / Figure 4 caption,200
-full_design.corrected.inside,Abstract / Section 4 / Figure 4 caption,194
-full_design.corrected.max_diff,Abstract / Section 4 / Section 7.1,0.01438186219267118
-full_design.original.inside,Section 4 / Figure 4 caption,174
-full_design.original.max_diff,Section 4 (Skewness-corrected approximation),0.0726138410862304
-full_design.small_unbalanced.count,Section 4 (Skewness-corrected approximation),25
-full_design.small_unbalanced.corrected.inside,Section 4 (Skewness-corrected approximation),23
-full_design.small_unbalanced.original.inside,Section 4 (Skewness-corrected approximation),17
-full_design.corrected.mae_pp,Section 4 (Error distribution),0.25827490493619915
-full_design.corrected.rmse_pp,Section 4 (Error distribution),0.368421664495185
-full_design.corrected.bias_pp,Section 4 (Error distribution),-0.04202889546323305
-full_design.corrected.res_mse_pp2,Section 4 (Error distribution),0.03161477201940266
-full_design.corrected.res_rmse_pp,Section 4 (Error distribution),0.17780543304242044
-full_design.original.mae_pp,Section 4 (Error distribution),0.438128776750364
-full_design.original.rmse_pp,Section 4 (Error distribution),0.8795295822948113
-full_design.original.bias_pp,Section 4 (Error distribution),-0.07632208092167972
-full_design.original.res_mse_pp2,Section 4 (Error distribution),0.6694525352816851
-full_design.original.res_rmse_pp,Section 4 (Error distribution),0.818200791543057
-development.completed,Table 1,200
-development.corrected.max_diff,Section 4 (Skewness-corrected approximation),0.0528207187210567
-calibration.completed,Table 1 / Section 4 (Calibration formula),200
-calibration.informative_n,Section 4 (Calibration formula),166
-calibration.K.consistent,Section 4 (Calibration formula),158
-calibration.K.agreement,Abstract / Section 4 (Calibration formula),0.9518072289156626
-calibration.majority_baseline,Section 4 (Calibration formula),0.5602409638554217
-calibration.small_unbalanced.errors,Section 4 (Calibration formula),6
-calibration.total_errors,Section 4 (Calibration formula),8
-calibration.small_unbalanced.agreement,Section 4 / Section 7.4,0.8064516129032258
-calibration.corrected.consistent,Section 4 (Calibration formula),166
-calibration.K_welch.rmse_pp,Section 4 (Error distribution),1.054980188192188
-calibration.K_pooled.rmse_pp,Section 4 (Error distribution),0.47250742445419375
-calibration.pooled.K_consistent,Section 4 (Error distribution),164
-pooled.completed,Abstract / Table 1 / Section 4 / Section 7.1,200
-pooled.selected.inside,Abstract / Section 4 / Section 7.1,197
-pooled.selected.max_diff,Section 4 (Pooled-variance t test),0.016447531967739182
-pooled.original.inside,Section 4 (Pooled-variance t test),185
-pooled.original.max_diff,Section 4 (Pooled-variance t test),0.026650670217871306
-pooled.normal_satt.inside,Section 4 (Pooled-variance t test),196
-pooled.normal_satt.max_diff,Section 4 (Pooled-variance t test),0.01736140300436989
-pooled.ratio05.count,Section 4 (Pooled-variance t test),102
-pooled.ratio05.selected.inside,Section 4 (Pooled-variance t test),100
-pooled.ratio05.original.inside,Section 4 (Pooled-variance t test),88
-recovery.n_shapes,Table 1 / Section 4 / Section 7.4,76
-recovery.reliable_count,Section 4 (Recovery),63
-recovery.unreliable_count,Section 4 (Recovery),13
-recovery.nr1000.reliable_count,Section 4 (Recovery),36
-recovery.nr1000.cov_min,Section 4 (Recovery),0.89
-recovery.nr1000.cov_max,Section 4 (Recovery),0.99
-recovery.nr200.count,Section 7.4,40
-recovery.unrel.J3,Section 4 (Recovery),6
-recovery.unrel.J5,Section 4 (Recovery),6
-recovery.unrel.J10,Section 4 (Recovery),1
-recovery.unrel.ratio05,Section 4 (Recovery),8
-recovery.low_cov.count,Section 4 / Section 7.4,12
-recovery.low_cov.min,Section 4 / Section 7.4,0.8390804597701149
-recovery.low_cov.max,Section 4 (Recovery),0.88
-recovery.fail_a_only,Section 4 (Recovery),1
-recovery.fail_a_and_e_cov,Section 4 (Recovery),1
-recovery.m_shape6,Section 4 (Recovery),88
-recovery.m_shape0,Section 4 (Recovery),87
-recovery.total_failed_fits,Section 4 (Recovery),56
-recovery.total_fits,Section 4 (Recovery),7600
-recovery.low_cov.within_1se,Section 4 (Recovery),11
-recovery.reliable.within_1se,Section 4 (Recovery),15
-recovery.pos_bias_count,Section 4 (Recovery),68
-recovery.mean_bias,Section 4 (Recovery),0.0024813604920637033
-recovery.min_bias,Section 4 (Recovery),-0.0038246216495399915
-recovery.max_bias,Section 4 (Recovery),0.009481729472985052
-recovery.min_rmse,Section 4 (Recovery),0.004453076408081988
-recovery.max_rmse,Section 4 (Recovery),0.036190071728737415
-local_dep.n_cond,Section 4 (Robustness: local dependence),100
-local_dep.true_corr.rho0.inside,Section 4 (Robustness: local dependence),95
-local_dep.ignore_corr.rho0.inside,Section 4 (Robustness: local dependence),95
-local_dep.true_corr.rho1.inside,Section 4 (Robustness: local dependence),94
-local_dep.ignore_corr.rho1.inside,Section 4 (Robustness: local dependence),93
-local_dep.ignore_corr.rho1.max_diff,Section 4 (Robustness: local dependence),0.013553130351593001
-local_dep.true_corr.rho2.inside,Section 4 (Robustness: local dependence),94
-local_dep.ignore_corr.rho2.inside,Section 4 (Robustness: local dependence),90
-local_dep.ignore_corr.rho2.max_diff,Section 4 (Robustness: local dependence),0.02135313035159303
-local_dep.true_corr.rho3.inside,Section 4 (Robustness: local dependence),94
-local_dep.ignore_corr.rho3.inside,Section 4 (Robustness: local dependence),88
-local_dep.ignore_corr.rho3.max_diff,Section 4 (Robustness: local dependence),0.025706981947558827
-local_dep.true_corr.max_diff,Section 4 (Robustness: local dependence),0.012269915438755413
-local_dep.var_inc_rho3_max,Section 4 (Robustness: local dependence),0.08390821133168225
-robust_ll.L.true_corr.inside,Section 4 (Robustness: logit/skew),100
-robust_ll.L.denom,Section 4 (Robustness: logit/skew),100
-robust_ll.S.true_corr.inside,Section 4 (Robustness: logit/skew),99
-robust_ll.S.denom,Section 4 (Robustness: logit/skew),100
-robust_ll.LS.true_corr.inside,Section 4 (Robustness: logit/skew),96
-robust_ll.LS.denom,Section 4 (Robustness: logit/skew),100
-robust_ll.true_corr.max_diff,Section 4 (Robustness: logit/skew),0.009718383602292505
-robust_ll.misspec_corr.min_inside,Section 4 (Robustness: logit/skew),61
-robust_ll.misspec_corr.max_inside,Section 4 (Robustness: logit/skew),65
-robust_ll.misspec_corr.denom,Section 4 (Robustness: logit/skew),100
-robust_ll.misspec_corr.min_max_diff,Section 4 (Robustness: logit/skew),0.08210621211742652
-robust_ll.misspec_corr.max_max_diff,Section 4 / Section 7.4,0.16930411016711872
-bfi.n_rows,Section 5,2800
-bfi.n_items,Section 5,25
-bfi.n_scales,Section 5 / Figure 5 caption,5
-bfi.A.nr,Section 1 / Table 2 / Section 5,896
-bfi.A.nf,Section 1 / Table 2 / Section 5,1813
-bfi.A.D_s,Table 2 / Section 6.3,-0.0279052723385667
-bfi.A.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0346607006118913
-bfi.A.K,Table 2 / Section 6.3,0.1049321537798949
-bfi.A.original,Table 2 / Section 6.3,0.1049671531429029
-bfi.A.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.1065945510431885
-bfi.A.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0683049245306802
-bfi.A.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.1626021994108029
-bfi.A.mc_rate,Table 2 / Section 5,0.1024
-bfi.A.mc_lo,Table 2 / Section 5,0.09485253310935256
-bfi.A.mc_hi,Table 2 / Section 5,0.11047472403869472
-bfi.D_tol_010,Table 2 Note,0.0266496682334649
-bfi.A.welch_p,Section 5,5.441000006779025e-26
-bfi.C.nr,Section 1 / Table 2 / Section 5,888
-bfi.C.nf,Section 1 / Table 2 / Section 5,1819
-bfi.C.D_s,Table 2 / Section 6.3,-0.0009854719403573
-bfi.C.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0035344163430652
-bfi.C.K,Table 2 / Section 6.3,0.0500663362855578
-bfi.C.original,Table 2 / Section 6.3,0.0500663464563167
-bfi.C.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0501051232445805
-bfi.C.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0488634588326735
-bfi.C.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.051376635161359
-bfi.C.mc_rate,Table 2 / Section 5,0.0514
-bfi.C.mc_lo,Table 2 / Section 5,0.04600380920600799
-bfi.C.mc_hi,Table 2 / Section 5,0.05739107901485218
-bfi.E.nr,Section 1 / Table 2 / Section 5,890
-bfi.E.nf,Section 1 / Table 2 / Section 5,1823
-bfi.E.D_s,Table 2 / Section 6.3,-0.0071152080704312
-bfi.E.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0117348150757213
-bfi.E.K,Table 2 / Section 6.3,0.0534729715786013
-bfi.E.original,Table 2 / Section 6.3,0.0534703298308895
-bfi.E.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0537116740994333
-bfi.E.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0481316421670479
-bfi.E.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.0598979064988071
-bfi.E.mc_rate,Table 2 / Section 5,0.056
-bfi.E.mc_lo,Table 2 / Section 5,0.05036665176396598
-bfi.E.mc_hi,Table 2 / Section 5,0.06222213639934635
-bfi.N.nr,Section 1 / Table 2 / Section 5,889
-bfi.N.nf,Section 1 / Table 2 / Section 5,1805
-bfi.N.D_s,Table 2 / Section 6.3,0.0064823867770787
-bfi.N.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0147520314214385
-bfi.N.K,Table 2 / Section 6.3,0.0528700658662202
-bfi.N.original,Table 2 / Section 6.3,0.0528732260819751
-bfi.N.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0526816859470099
-bfi.N.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0482721179495971
-bfi.N.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.0574697364812933
-bfi.N.mc_rate,Table 2 / Section 5,0.0537
-bfi.N.mc_lo,Table 2 / Section 5,0.04818375005924495
-bfi.N.mc_hi,Table 2 / Section 5,0.059808088132841296
-bfi.O.nr,Section 1 / Table 2 / Section 5,901
-bfi.O.nf,Section 1 / Table 2 / Section 5,1825
-bfi.O.D_s,Table 2 / Section 6.3,0.0175726720943681
-bfi.O.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0191648071158156
-bfi.O.K,Table 2 / Section 6.3,0.0715827989182368
-bfi.O.original,Table 2 / Section 6.3,0.0715298109713458
-bfi.O.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0704073419143805
-bfi.O.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0385449169845601
-bfi.O.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.1251790338982861
-bfi.O.mc_rate,Table 2 / Section 5,0.071
-bfi.O.mc_lo,Table 2 / Section 5,0.06466515772223247
-bfi.O.mc_hi,Table 2 / Section 5,0.07790373894907607
-bfi.O.welch_p,Section 5,0.0027252473356447
-bfi.A.boot_m,Section 5,500
-bfi.A.boot_lo,Section 5,0.07072903407142928
-bfi.A.boot_hi,Section 5,0.17084610970405004
-bfi.A.boot_p_gt_010,Section 5,0.568
-bfi.M2.psi_min,Section 5 (Sensitivity to focal latent variance),0.8439278711201976
-bfi.M2.psi_max,Section 5 (Sensitivity to focal latent variance),1.095467051939479
-bfi.A.M2.corrected,Section 5 (Sensitivity to focal latent variance),0.1383169361756553
-bfi.A.M2.mc_rate,Section 5 (Sensitivity to focal latent variance),0.1331
-bfi.A.M2.mc_lo,Section 5 (Sensitivity to focal latent variance),0.12459314319035318
-bfi.A.M2.mc_hi,Section 5 (Sensitivity to focal latent variance),0.14209340270405965
-bfi.O.M2.corrected,Section 5 (Sensitivity to focal latent variance),0.1133468672985079
-bfi.CEN.M2.max_dev_05,Section 5 (Sensitivity to focal latent variance),0.00035791762327039983
-bfi.A.300.corrected,Section 1 / Section 7.2,0.0634991410226058
-plugin.n_datasets_per_cond,Section 5 (Accuracy of estimated risk),500
-plugin.min_bias_i,Section 5 (Accuracy of estimated risk),0.0008565627356209965
-plugin.max_bias_i,Section 5 (Accuracy of estimated risk),0.003232298830224378
-plugin.max_rmse_i,Section 5 (Accuracy of estimated risk),0.02382724862753102
-plugin.min_cov_i,Section 5 (Accuracy of estimated risk),0.896
-plugin.max_cov_i,Section 5 (Accuracy of estimated risk),1.0
-plugin.min_cov_mc,Section 5 / Section 7.4,0.89
-plugin.max_cov_mc,Section 5 (Accuracy of estimated risk),0.994
-plugin.cond1.cov_i,Section 5 (Accuracy of estimated risk),0.896
-plugin.cond1.cov_ii,Section 5 (Accuracy of estimated risk),0.89
-plugin.cond2.cov_ii,Section 5 (Accuracy of estimated risk),0.892
-bfi.A.M1.alpha,Section 5 (Latent mean comparison),0.5032525851430486
-bfi.A.M1.SE,Section 5 (Latent mean comparison),0.0477829448349014
-bfi.C.M1.alpha,Section 5 (Latent mean comparison),0.206970602115601
-bfi.C.M1.SE,Section 5 (Latent mean comparison),0.0476368927270244
-bfi.E.M1.alpha,Section 5 (Latent mean comparison),0.2232128486527079
-bfi.E.M1.SE,Section 5 (Latent mean comparison),0.0463453717241418
-bfi.N.M1.alpha,Section 5 (Latent mean comparison),-0.2657580311587541
-bfi.N.M1.SE,Section 5 (Latent mean comparison),0.0451096058242339
-bfi.O.M1.alpha,Section 5 (Latent mean comparison),-0.1934610824680306
-bfi.O.M1.SE,Section 5 (Latent mean comparison),0.0504160556849588
-bfi.M1.LR_p_min,Section 5 (Latent mean comparison),2.2545477809112395e-26
-bfi.M1.LR_p_max,Section 5 (Latent mean comparison),0.0001188725071658
-bfi.M1_M0.max_alpha_diff,Section 5 (Latent mean comparison),0.017029076541955623
-software.reg.quantities,Section 6.2,11875
-software.reg.conditions,Section 6.2,625
-software.reg.max_abs,Section 6.2,5.00222085975111e-12
-sec6_1.D_s,Section 6.1,-0.0145302351704657
-sec6_1.D_u,Section 6.1,0.0290077258349289
-sec6_1.K,Section 6.1,0.0525234818210261
-sec6_1.original,Section 6.1,0.0525275188370549
-sec6_1.corrected,Section 6.1,0.0523723959106806
-sec6_1.D_tol,Section 6.1,0.0639129686958855
-sec6_1.mc.rejected,Section 6.1,60
-sec6_1.mc.R,Section 6.1,1000
-sec6_1.mc.rate,Section 6.1,0.06
-sec6_1.mc.lo,Section 6.1,0.04340261647727607
-sec6_1.mc.hi,Section 6.1,0.08239760863772193
-sec6_1.cross.count,Section 6.1,16
-sec6_1.cross.max_rel,Section 6.1,7.12538939001951e-13
-sec6_2.lavaan.D_s,Section 6.2,-0.002426003
-sec6_2.lavaan.D_u,Section 6.2,0.01403127
-sec6_2.lavaan.K,Section 6.2,0.05168687
-sec6_2.lavaan.corrected,Section 6.2,0.05168733
-sec6_3.bfi.D_tol,Section 6.3,0.0266496682334649
-fig1.expected_diff,Figure 1 caption,0.11549549337062603
-fig3.D_tol_300_1_010,Section 7.2,0.05335045949862729
-fig3.D_tol_count,Figure 3 caption,36
-fig3.nr_count,Figure 3 caption,9
-fig3.nr_min,Figure 3 caption,30
-fig3.nr_max,Figure 3 caption,3000
+id,location,value,manuscript_text,rounding_rule
+design.full_size,Section 4 / Table 1,46080,"46,080",int
+calibration.pool_size,Table 1,6238,"6,238",int
+pooled.pool_size,Table 1 / Section 4 (Pooled-variance t test),44967,"44,967",int
+theory.mcse_05,Table 1 / Section 4 (Error distribution),0.0021794494717703367,0.22,pct:d=2
+theory.mcse_10,Table 1 / Section 4 (Error distribution),0.003,0.30,pct:d=2
+theory.recovery_cov_mcse,Section 4 (Recovery),0.03190219428189854,.03,prop:d=2
+theory.plugin_cov_mcse,Section 5 (Accuracy of estimated risk),0.009746794344808964,1,pct:d=0
+equal_groups.completed,"Table 1 / Section 4 (Original approximation, equal groups)",100,100,int
+equal_groups.original.inside,"Section 4 (Original approximation, equal groups)",98,98,int
+equal_groups.original.max_diff,"Section 4 (Original approximation, equal groups)",0.015501863804025517,1.55,pct:d=2
+full_design.completed,Abstract / Table 1 / Section 4 / Figure 4 caption,200,200,int
+full_design.corrected.inside,Abstract / Section 4 / Figure 4 caption,194,194,int
+full_design.corrected.max_diff,Abstract / Section 4 / Section 7.1,0.01438186219267118,1.44,pct:d=2
+full_design.original.inside,Section 4 / Figure 4 caption,174,174,int
+full_design.original.max_diff,Section 4 (Skewness-corrected approximation),0.0726138410862304,7.26,pct:d=2
+full_design.small_unbalanced.count,Section 4 (Skewness-corrected approximation),25,25,int
+full_design.small_unbalanced.corrected.inside,Section 4 (Skewness-corrected approximation),23,23,int
+full_design.small_unbalanced.original.inside,Section 4 (Skewness-corrected approximation),17,17,int
+full_design.corrected.mae_pp,Section 4 (Error distribution),0.25827490493619915,0.26,pp:d=2
+full_design.corrected.rmse_pp,Section 4 (Error distribution),0.368421664495185,0.37,pp:d=2
+full_design.corrected.bias_pp,Section 4 (Error distribution),-0.04202889546323305,−0.04,pp:d=2
+full_design.corrected.res_mse_pp2,Section 4 (Error distribution),0.03161477201940266,0.03,pp:d=2
+full_design.corrected.res_rmse_pp,Section 4 (Error distribution),0.17780543304242044,0.18,pp:d=2
+full_design.original.mae_pp,Section 4 (Error distribution),0.438128776750364,0.44,pp:d=2
+full_design.original.rmse_pp,Section 4 (Error distribution),0.8795295822948113,0.88,pp:d=2
+full_design.original.bias_pp,Section 4 (Error distribution),-0.07632208092167972,−0.08,pp:d=2
+full_design.original.res_mse_pp2,Section 4 (Error distribution),0.6694525352816851,0.67,pp:d=2
+full_design.original.res_rmse_pp,Section 4 (Error distribution),0.818200791543057,0.82,pp:d=2
+development.completed,Table 1,200,200,int
+development.corrected.max_diff,Section 4 (Skewness-corrected approximation),0.0528207187210567,5.28,pct:d=2
+calibration.completed,Table 1 / Section 4 (Calibration formula),200,200,int
+calibration.informative_n,Section 4 (Calibration formula),166,166,int
+calibration.K.consistent,Section 4 (Calibration formula),158,158,int
+calibration.K.agreement,Abstract / Section 4 (Calibration formula),0.9518072289156626,95.2%,pct:d=1
+calibration.majority_baseline,Section 4 (Calibration formula),0.5602409638554217,56%,pct:d=0
+calibration.small_unbalanced.errors,Section 4 (Calibration formula),6,,
+calibration.total_errors,Section 4 (Calibration formula),8,,
+calibration.small_unbalanced.agreement,Section 4 / Section 7.4,0.8064516129032258,80.6%,pct:d=1
+calibration.corrected.consistent,Section 4 (Calibration formula),166,166,int
+calibration.K_welch.rmse_pp,Section 4 (Error distribution),1.054980188192188,1.05,pp:d=2
+calibration.K_pooled.rmse_pp,Section 4 (Error distribution),0.47250742445419375,0.47,pp:d=2
+calibration.pooled.K_consistent,Section 4 (Error distribution),164,164,int
+pooled.completed,Abstract / Table 1 / Section 4 / Section 7.1,200,200,int
+pooled.selected.inside,Abstract / Section 4 / Section 7.1,197,197,int
+pooled.selected.max_diff,Section 4 (Pooled-variance t test),0.016447531967739182,1.64,pct:d=2
+pooled.original.inside,Section 4 (Pooled-variance t test),185,185,int
+pooled.original.max_diff,Section 4 (Pooled-variance t test),0.026650670217871306,2.67,pct:d=2
+pooled.normal_satt.inside,Section 4 (Pooled-variance t test),196,196,int
+pooled.normal_satt.max_diff,Section 4 (Pooled-variance t test),0.01736140300436989,1.74,pct:d=2
+pooled.ratio05.count,Section 4 (Pooled-variance t test),102,102,int
+pooled.ratio05.selected.inside,Section 4 (Pooled-variance t test),100,100,int
+pooled.ratio05.original.inside,Section 4 (Pooled-variance t test),88,88,int
+pooled.selection.i.inside,Section 4 (Pooled-variance t test),195,195,int
+pooled.selection.i.max_diff,Section 4 (Pooled-variance t test),0.01345194714422121,1.35,pct:d=2
+pooled.selection.ii.inside,Section 4 (Pooled-variance t test),196,196,int
+pooled.selection.ii.max_diff,Section 4 (Pooled-variance t test),0.011041938475072594,1.10,pct:d=2
+pooled.unselected.inside,Section 4 (Pooled-variance t test),197,197,int
+pooled.unselected.max_diff,Section 4 (Pooled-variance t test),0.016740313885623803,1.67,pct:d=2
+recovery.n_shapes,Table 1 / Section 4 / Section 7.4,76,76,int
+recovery.reliable_count,Section 4 (Recovery),63,63,int
+recovery.unreliable_count,Section 4 (Recovery),13,13,int
+recovery.nr1000.reliable_count,Section 4 (Recovery),36,36,int
+recovery.nr1000.cov_min,Section 4 (Recovery),0.89,.89,prop:d=2
+recovery.nr1000.cov_max,Section 4 (Recovery),0.99,.99,prop:d=2
+recovery.nr200.count,Section 7.4,40,40,int
+recovery.unrel.J3,Section 4 (Recovery),6,,
+recovery.unrel.J5,Section 4 (Recovery),6,,
+recovery.unrel.J10,Section 4 (Recovery),1,,
+recovery.unrel.ratio05,Section 4 (Recovery),8,,
+recovery.low_cov.count,Section 4 / Section 7.4,12,12,int
+recovery.low_cov.min,Section 4 / Section 7.4,0.8390804597701149,.839,prop:d=3
+recovery.low_cov.max,Section 4 (Recovery),0.88,.880,prop:d=3
+recovery.fail_a_only,Section 4 (Recovery),1,,
+recovery.fail_a_and_e_cov,Section 4 (Recovery),1,,
+recovery.m_shape6,Section 4 (Recovery),88,88,int
+recovery.m_shape0,Section 4 (Recovery),87,87,int
+recovery.total_failed_fits,Section 4 (Recovery),56,56,int
+recovery.total_fits,Section 4 (Recovery),7600,"7,600",int
+recovery.low_cov.within_1se,Section 4 (Recovery),11,11,int
+recovery.reliable.within_1se,Section 4 (Recovery),15,15,int
+recovery.pos_bias_count,Section 4 (Recovery),68,68,int
+recovery.mean_bias,Section 4 (Recovery),0.0024813604920637033,0.25,pct:d=2
+recovery.min_bias,Section 4 (Recovery),-0.0038246216495399915,−0.38,pct:d=2
+recovery.max_bias,Section 4 (Recovery),0.009481729472985052,0.95,pct:d=2
+recovery.min_rmse,Section 4 (Recovery),0.004453076408081988,0.4,pct:d=1
+recovery.max_rmse,Section 4 (Recovery),0.036190071728737415,3.6,pct:d=1
+local_dep.n_cond,Section 4 (Robustness: local dependence),100,100,int
+local_dep.true_corr.rho0.inside,Section 4 (Robustness: local dependence),95,95,int
+local_dep.ignore_corr.rho0.inside,Section 4 (Robustness: local dependence),95,95,int
+local_dep.true_corr.rho1.inside,Section 4 (Robustness: local dependence),94,94,int
+local_dep.ignore_corr.rho1.inside,Section 4 (Robustness: local dependence),93,93,int
+local_dep.ignore_corr.rho1.max_diff,Section 4 (Robustness: local dependence),0.013553130351593001,1.36,pct:d=2
+local_dep.true_corr.rho2.inside,Section 4 (Robustness: local dependence),94,94,int
+local_dep.ignore_corr.rho2.inside,Section 4 (Robustness: local dependence),90,90,int
+local_dep.ignore_corr.rho2.max_diff,Section 4 (Robustness: local dependence),0.02135313035159303,2.14,pct:d=2
+local_dep.true_corr.rho3.inside,Section 4 (Robustness: local dependence),94,94,int
+local_dep.ignore_corr.rho3.inside,Section 4 (Robustness: local dependence),88,88,int
+local_dep.ignore_corr.rho3.max_diff,Section 4 (Robustness: local dependence),0.025706981947558827,2.57,pct:d=2
+local_dep.true_corr.max_diff,Section 4 (Robustness: local dependence),0.012269915438755413,1.23,pct:d=2
+local_dep.var_inc_rho3_max,Section 4 (Robustness: local dependence),0.08390821133168225,8.4%,pct:d=1
+robust_ll.L.true_corr.inside,Section 4 (Robustness: logit/skew),100,100,int
+robust_ll.L.denom,Section 4 (Robustness: logit/skew),100,100,int
+robust_ll.S.true_corr.inside,Section 4 (Robustness: logit/skew),99,99,int
+robust_ll.S.denom,Section 4 (Robustness: logit/skew),100,100,int
+robust_ll.LS.true_corr.inside,Section 4 (Robustness: logit/skew),96,96,int
+robust_ll.LS.denom,Section 4 (Robustness: logit/skew),100,100,int
+robust_ll.true_corr.max_diff,Section 4 (Robustness: logit/skew),0.009718383602292505,1,lt_pct:1
+robust_ll.misspec_corr.min_inside,Section 4 (Robustness: logit/skew),61,61,int
+robust_ll.misspec_corr.max_inside,Section 4 (Robustness: logit/skew),65,65,int
+robust_ll.misspec_corr.denom,Section 4 (Robustness: logit/skew),100,100,int
+robust_ll.misspec_corr.min_max_diff,Section 4 (Robustness: logit/skew),0.08210621211742652,8.2,pct:d=1
+robust_ll.misspec_corr.max_max_diff,Section 4 / Section 7.4,0.16930411016711872,16.9,pct:d=1
+bfi.n_rows,Section 5,2800,"2,800",int
+bfi.n_items,Section 5,25,25,int
+bfi.n_scales,Section 5 / Figure 5 caption,5,,
+bfi.A.nr,Section 1 / Table 2 / Section 5,896,896,int
+bfi.A.nf,Section 1 / Table 2 / Section 5,1813,"1,813",int
+bfi.A.D_s,Table 2 / Section 6.3,-0.0279052723385667,−.028,prop:d=3
+bfi.A.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0346607006118913,.035,prop:d=3
+bfi.A.K,Table 2 / Section 6.3,0.1049321537798949,.105,prop:d=3
+bfi.A.original,Table 2 / Section 6.3,0.1049671531429029,.105,prop:d=3
+bfi.A.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.1065945510431885,10.7%,pct:d=1
+bfi.A.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0683049245306802,6.8,pct:d=1
+bfi.A.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.1626021994108029,16.3%,pct:d=1
+bfi.A.mc_rate,Table 2 / Section 5,0.1024,10.2%,pct:d=1
+bfi.A.mc_lo,Table 2 / Section 5,0.09485253310935256,9.5,pct:d=1
+bfi.A.mc_hi,Table 2 / Section 5,0.11047472403869472,11.0%,pct:d=1
+bfi.D_tol_010,Table 2 Note,0.0266496682334649,.027,prop:d=3
+bfi.A.welch_p,Section 5,5.441000006779025e-26,5 × 10^{−26},sci:d=0
+bfi.C.nr,Section 1 / Table 2 / Section 5,888,888,int
+bfi.C.nf,Section 1 / Table 2 / Section 5,1819,"1,819",int
+bfi.C.D_s,Table 2 / Section 6.3,-0.0009854719403573,−.001,prop:d=3
+bfi.C.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0035344163430652,.004,prop:d=3
+bfi.C.K,Table 2 / Section 6.3,0.0500663362855578,.050,prop:d=3
+bfi.C.original,Table 2 / Section 6.3,0.0500663464563167,.050,prop:d=3
+bfi.C.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0501051232445805,.050,prop:d=3
+bfi.C.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0488634588326735,.049,prop:d=3
+bfi.C.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.051376635161359,.051,prop:d=3
+bfi.C.mc_rate,Table 2 / Section 5,0.0514,.051,prop:d=3
+bfi.C.mc_lo,Table 2 / Section 5,0.04600380920600799,.046,prop:d=3
+bfi.C.mc_hi,Table 2 / Section 5,0.05739107901485218,.057,prop:d=3
+bfi.E.nr,Section 1 / Table 2 / Section 5,890,890,int
+bfi.E.nf,Section 1 / Table 2 / Section 5,1823,"1,823",int
+bfi.E.D_s,Table 2 / Section 6.3,-0.0071152080704312,−.007,prop:d=3
+bfi.E.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0117348150757213,.012,prop:d=3
+bfi.E.K,Table 2 / Section 6.3,0.0534729715786013,.053,prop:d=3
+bfi.E.original,Table 2 / Section 6.3,0.0534703298308895,.053,prop:d=3
+bfi.E.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0537116740994333,.054,prop:d=3
+bfi.E.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0481316421670479,.048,prop:d=3
+bfi.E.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.0598979064988071,.060,prop:d=3
+bfi.E.mc_rate,Table 2 / Section 5,0.056,.056,prop:d=3
+bfi.E.mc_lo,Table 2 / Section 5,0.05036665176396598,.050,prop:d=3
+bfi.E.mc_hi,Table 2 / Section 5,0.06222213639934635,.062,prop:d=3
+bfi.N.nr,Section 1 / Table 2 / Section 5,889,889,int
+bfi.N.nf,Section 1 / Table 2 / Section 5,1805,"1,805",int
+bfi.N.D_s,Table 2 / Section 6.3,0.0064823867770787,.006,prop:d=3
+bfi.N.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0147520314214385,.015,prop:d=3
+bfi.N.K,Table 2 / Section 6.3,0.0528700658662202,.053,prop:d=3
+bfi.N.original,Table 2 / Section 6.3,0.0528732260819751,.053,prop:d=3
+bfi.N.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0526816859470099,.053,prop:d=3
+bfi.N.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0482721179495971,.048,prop:d=3
+bfi.N.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.0574697364812933,.057,prop:d=3
+bfi.N.mc_rate,Table 2 / Section 5,0.0537,.054,prop:d=3
+bfi.N.mc_lo,Table 2 / Section 5,0.04818375005924495,.048,prop:d=3
+bfi.N.mc_hi,Table 2 / Section 5,0.059808088132841296,.060,prop:d=3
+bfi.O.nr,Section 1 / Table 2 / Section 5,901,901,int
+bfi.O.nf,Section 1 / Table 2 / Section 5,1825,"1,825",int
+bfi.O.D_s,Table 2 / Section 6.3,0.0175726720943681,.018,prop:d=3
+bfi.O.D_u,Abstract / Section 1 / Table 2 / Section 6.3,0.0191648071158156,.019,prop:d=3
+bfi.O.K,Table 2 / Section 6.3,0.0715827989182368,.072,prop:d=3
+bfi.O.original,Table 2 / Section 6.3,0.0715298109713458,.072,prop:d=3
+bfi.O.corrected,Abstract / Section 1 / Table 2 / Section 5 / Section 6.3,0.0704073419143805,7.0%,pct:d=1
+bfi.O.delta_lo,Abstract / Section 1 / Table 2 / Section 6.3,0.0385449169845601,.039,prop:d=3
+bfi.O.delta_hi,Abstract / Section 1 / Table 2 / Section 6.3,0.1251790338982861,.125,prop:d=3
+bfi.O.mc_rate,Table 2 / Section 5,0.071,.071,prop:d=3
+bfi.O.mc_lo,Table 2 / Section 5,0.06466515772223247,.065,prop:d=3
+bfi.O.mc_hi,Table 2 / Section 5,0.07790373894907607,.078,prop:d=3
+bfi.O.welch_p,Section 5,0.0027252473356447,.003,prop:d=3
+bfi.A.boot_m,Section 5,500,500,int
+bfi.A.boot_lo,Section 5,0.07072903407142928,7.1,pct:d=1
+bfi.A.boot_hi,Section 5,0.17084610970405004,17.1%,pct:d=1
+bfi.A.boot_p_gt_010,Section 5,0.568,57%,pct:d=0
+bfi.M2.psi_min,Section 5 (Sensitivity to focal latent variance),0.8439278711201976,.84,prop:d=2
+bfi.M2.psi_max,Section 5 (Sensitivity to focal latent variance),1.095467051939479,1.10,prop:d=2
+bfi.A.M2.corrected,Section 5 (Sensitivity to focal latent variance),0.1383169361756553,13.8%,pct:d=1
+bfi.A.M2.mc_rate,Section 5 (Sensitivity to focal latent variance),0.1331,13.3%,pct:d=1
+bfi.A.M2.mc_lo,Section 5 (Sensitivity to focal latent variance),0.12459314319035318,12.5,pct:d=1
+bfi.A.M2.mc_hi,Section 5 (Sensitivity to focal latent variance),0.14209340270405965,14.2%,pct:d=1
+bfi.O.M2.corrected,Section 5 (Sensitivity to focal latent variance),0.1133468672985079,11.3%,pct:d=1
+bfi.CEN.M2.max_dev_05,Section 5 (Sensitivity to focal latent variance),0.00035791762327039983,.001,lt:0.001
+bfi.A.300.corrected,Section 1 / Section 7.2,0.0634991410226058,6.3%,pct:d=1
+plugin.n_datasets_per_cond,Section 5 (Accuracy of estimated risk),500,500,int
+plugin.min_bias_i,Section 5 (Accuracy of estimated risk),0.0008565627356209965,0.09,pct:d=2
+plugin.max_bias_i,Section 5 (Accuracy of estimated risk),0.003232298830224378,0.32,pct:d=2
+plugin.max_rmse_i,Section 5 (Accuracy of estimated risk),0.02382724862753102,2.4,pct:d=1
+plugin.min_cov_i,Section 5 (Accuracy of estimated risk),0.896,89.6%,pct:d=1
+plugin.max_cov_i,Section 5 (Accuracy of estimated risk),1.0,100%,pct:d=0
+plugin.min_cov_mc,Section 5 / Section 7.4,0.89,89.0%,pct:d=1
+plugin.max_cov_mc,Section 5 (Accuracy of estimated risk),0.994,99.4%,pct:d=1
+plugin.cond1.cov_i,Section 5 (Accuracy of estimated risk),0.896,89.6%,pct:d=1
+plugin.cond1.cov_ii,Section 5 (Accuracy of estimated risk),0.89,89.0%,pct:d=1
+plugin.cond2.cov_ii,Section 5 (Accuracy of estimated risk),0.892,89.2%,pct:d=1
+bfi.A.M1.alpha,Section 5 (Latent mean comparison),0.5032525851430486,.50,prop:d=2
+bfi.A.M1.SE,Section 5 (Latent mean comparison),0.0477829448349014,.048,prop:d=3
+bfi.C.M1.alpha,Section 5 (Latent mean comparison),0.206970602115601,.21,prop:d=2
+bfi.C.M1.SE,Section 5 (Latent mean comparison),0.0476368927270244,.048,prop:d=3
+bfi.E.M1.alpha,Section 5 (Latent mean comparison),0.2232128486527079,.22,prop:d=2
+bfi.E.M1.SE,Section 5 (Latent mean comparison),0.0463453717241418,.046,prop:d=3
+bfi.N.M1.alpha,Section 5 (Latent mean comparison),-0.2657580311587541,−.27,prop:d=2
+bfi.N.M1.SE,Section 5 (Latent mean comparison),0.0451096058242339,.045,prop:d=3
+bfi.O.M1.alpha,Section 5 (Latent mean comparison),-0.1934610824680306,−.19,prop:d=2
+bfi.O.M1.SE,Section 5 (Latent mean comparison),0.0504160556849588,.050,prop:d=3
+bfi.M1.LR_p_min,Section 5 (Latent mean comparison),2.2545477809112395e-26,2 × 10^{−26},sci:d=0
+bfi.M1.LR_p_max,Section 5 (Latent mean comparison),0.0001188725071658,1.2 × 10^{−4},sci:d=1
+bfi.M1_M0.max_alpha_diff,Section 5 (Latent mean comparison),0.017029076541955623,.018,lt:0.018
+software.reg.quantities,Section 6.2,11875,"11,875",int
+software.reg.conditions,Section 6.2,625,625,int
+software.reg.max_abs,Section 6.2,5.00222085975111e-12,5 × 10^{−12},sci:d=0
+sec6_1.D_s,Section 6.1,-0.0145302351704657,-0.0145,prop:d=4
+sec6_1.D_u,Section 6.1,0.0290077258349289,0.0290,prop:d=4
+sec6_1.K,Section 6.1,0.0525234818210261,0.0525,prop:d=4
+sec6_1.original,Section 6.1,0.0525275188370549,0.0525,prop:d=4
+sec6_1.corrected,Section 6.1,0.0523723959106806,0.0524,prop:d=4
+sec6_1.D_tol,Section 6.1,0.0639129686958855,0.0639,prop:d=4
+sec6_1.mc.rejected,Section 6.1,60,60,int
+sec6_1.mc.R,Section 6.1,1000,1000,int
+sec6_1.mc.rate,Section 6.1,0.06,0.06,prop:d=2
+sec6_1.mc.lo,Section 6.1,0.04340261647727607,0.0434,prop:d=4
+sec6_1.mc.hi,Section 6.1,0.08239760863772193,0.0824,prop:d=4
+sec6_1.cross.count,Section 6.1,16,,
+sec6_1.cross.max_rel,Section 6.1,7.12538939001951e-13,7.1 × 10^{−13},sci:d=1
+sec6_2.lavaan.D_s,Section 6.2,-0.002426003,−.0024,prop:d=4
+sec6_2.lavaan.D_u,Section 6.2,0.01403127,.0140,prop:d=4
+sec6_2.lavaan.K,Section 6.2,0.05168687,.0517,prop:d=4
+sec6_2.lavaan.corrected,Section 6.2,0.05168733,.0517,prop:d=4
+sec6_3.bfi.D_tol,Section 6.3,0.0266496682334649,0.0266,prop:d=4
+fig1.expected_diff,Figure 1 caption,0.11549549337062603,,
+fig3.D_tol_300_1_010,Section 7.2,0.05335045949862729,.053,prop:d=3
+fig3.D_tol_count,Figure 3 caption,36,,
+fig3.nr_count,Figure 3 caption,9,,
+fig3.nr_min,Figure 3 caption,30,,
+fig3.nr_max,Figure 3 caption,3000,,
+calibration.K.agreement.wilson95.lo,Section 4 (Calibration formula),0.9077960561172188,90.8,pct:d=1
+calibration.K.agreement.wilson95.hi,Section 4 (Calibration formula),0.975380531281025,97.5%,pct:d=1
+bfi.A.strict_invariance.LR,"Section 5 (Strict invariance, 5 df)",31.71047383575933,31.7,pp:d=1
+bfi.C.strict_invariance.LR,"Section 5 (Strict invariance, 5 df)",2.3752957173710456,2.4,pp:d=1
+bfi.E.strict_invariance.LR,"Section 5 (Strict invariance, 5 df)",8.563078131868679,8.6,pp:d=1
+bfi.N.strict_invariance.LR,"Section 5 (Strict invariance, 5 df)",17.27205646163202,17.3,pp:d=1
+bfi.O.strict_invariance.LR,"Section 5 (Strict invariance, 5 df)",9.702131317942985,9.7,pp:d=1
+tse_helpful.original_sizes.corrected.min,Tse Helpful example,0.050053178705467126,5.01%,pct:d=2
+tse_helpful.original_sizes.corrected.max,Tse Helpful example,0.051503893599929976,5.15%,pct:d=2
+tse_helpful.n1000.corrected.max,Tse Helpful example,0.058927748840418744,5.9%,lt_pct:5.9
+tse_helpful.mc.inside_99,Tse Helpful example,11,,
+pooled.ratio05.normal_satt.inside,Section 4 (Pooled-variance t test),99,99,int
+validation.total_known_param_conditions,Section 1,1216,"1,216",int
+partial_inv.total_conditions,Table 1 / Section 4 (Group-specific loadings and thresholds),516,516,int
+partial_inv.main_noninv.count,Abstract / Section 4 / Section 7.1,360,360,int
+partial_inv.main_p0.count,Section 4 / Section 7.1,27,27,int
+partial_inv.supp.count,Section 4 (Group-specific loadings and thresholds),129,129,int
+partial_inv.main_noninv.corrected.inside,Abstract / Section 4 / Section 7.1,356,356,int
+partial_inv.main_noninv.corrected.mae_pp,Abstract / Section 4 / Section 7.1,0.0780323747158048,.08,pp:d=2
+partial_inv.main_noninv.corrected.max_diff_pp,Section 4 (Group-specific loadings and thresholds),0.4668174716527862,.47,pp:d=2
+partial_inv.main_p0.corrected.inside,Section 4 / Section 7.1,27,27,int
+partial_inv.main_p0.corrected.mae_pp,Section 4 / Section 7.1,0.055370370370370306,.055,pp:d=3
+partial_inv.all.corrected.inside,Section 4 (Group-specific loadings and thresholds),511,511,int
+partial_inv.all.corrected.max_diff_pp,Section 4 (Group-specific loadings and thresholds),0.4668174716527862,.47,pp:d=2
+partial_inv.main_noninv.original.mae_pp,Section 4 (Group-specific loadings and thresholds),0.1340037667812732,.134,pp:d=3
+partial_inv.main_noninv.original.inside,Section 4 (Group-specific loadings and thresholds),309,309,int
+partial_inv.main_noninv.K.mae_pp,Section 4 / Section 7.4,0.1767723592927577,.177,pp:d=3
+partial_inv.main_noninv.K.inside,Section 4 (Group-specific loadings and thresholds),292,292,int
+partial_inv.all.K.max_diff_pp,Section 4 / Section 7.4,4.852747641941435,4.85,pp:d=2
+partial_inv.all.corrected.cls10_misclass,Section 4 (Group-specific loadings and thresholds),0,,
+partial_inv.all.original.cls10_misclass,Section 4 (Group-specific loadings and thresholds),1,,
+partial_inv.all.K.cls10_misclass,Section 4 / Section 7.4,2,,
+partial_inv.all.rescaled_pooled.inside,Section 4 (Group-specific loadings and thresholds),502,502,int
+partial_inv.all.rescaled_pooled.mae_pp,Section 4 (Group-specific loadings and thresholds),0.08593619943553016,.086,pp:d=3
+partial_inv.all.E_min_min,Section 4 (Group-specific loadings and thresholds),2.4558737015636045,2.46,pp:d=2
+partial_inv.all.alarm_count,Section 4 (Group-specific loadings and thresholds),0,,
+k_decomp.step_ncp.mean_abs_pp,Section 4 (Error distribution),0.028632168683624854,.029,pp:d=3
+k_decomp.step_df.mean_abs_pp,Section 4 (Error distribution),0.022504020802717482,.023,pp:d=3
+k_decomp.step_skew.mean_abs_pp,Section 4 (Error distribution),0.5224116824095192,.52,pp:d=2
+k_decomp.K.mae_pp,Section 4 (Error distribution),0.6836068839493836,.68,pp:d=2
+k_decomp.original.mae_pp,Section 4 (Error distribution),0.6814312821010742,,
+k_decomp.corrected.mae_pp,Section 4 (Error distribution),0.27754672598390223,.28,pp:d=2
+timing.n_designs,Section 6 (Computing time),36,36,int
+timing.evaluate.wall_min_s,Section 6 (Computing time),0.0071025416252846,0.007,pp:d=3
+timing.evaluate.wall_max_s,Section 6 (Computing time),0.0266426437592599,0.027,pp:d=3
+timing.mc1000.wall_min_s,Section 6 (Computing time),0.0907879333244636,0.09,pp:d=2
+timing.mc1000.wall_max_s,Section 6 (Computing time),14.050367849995382,14.1,pp:d=1
+timing.speedup_mc1000.min,Section 6 (Computing time),10.187291125849693,10,pp:d=0
+timing.speedup_mc1000.max,Section 6 (Computing time),554.4615614422939,554,pp:d=0
+timing.mc100000.measured_count,Section 6 (Computing time),32,32,int
+timing.mc100000.extrapolated_count,Section 6 (Computing time),4,,
+timing.mc100000.wall_min_s,Section 6 (Computing time),8.262158800032921,8,pp:d=0
+timing.mc100000.wall_max_s,Section 6 (Computing time),570.1438753000693,570,pp:d=0
+timing.mc100000.corrected_med_abs_diff_pp,Section 6 (Computing time),0.09171782583933946,.09,pp:d=2
+timing.mc100000.ref_mcse_med_pp,Section 6 (Computing time),0.12480307661908077,.12,pp:d=2
+timing.repeat32.mc100000_rel_increase,Section 6 (Computing time),0.3196707867677848,32%,pct:d=0
+bfi.wlsmv.m1_vs_m0.p_min,Section 5,4.1029618131859004e-48,4 × 10^{−48},sci:d=0
+bfi.wlsmv.m1_vs_m0.p_max,Section 5,0.0136679600282543,.014,prop:d=3
+bfi.wlsmv.m0.rmsea_min,Section 5,0.0865470452685193,.087,prop:d=3
+bfi.wlsmv.m0.rmsea_max,Section 5,0.202151973272378,.202,prop:d=3
+bfi.wlsmv.m0.A.rmsea,Section 5,0.095092513509822,.095,prop:d=3
+bfi.A_models.Aw.corrected,Section 5 (Agreeableness under other measurement models),0.0679598923744616,6.8%,pct:d=1
+bfi.A_models.Aw.mc_rate,Section 5 (Agreeableness under other measurement models),0.06768,6.8%,pct:d=1
+bfi.A_models.Aw.mc_lo,Section 5 (Agreeableness under other measurement models),0.06566243526924731,6.6,pct:d=1
+bfi.A_models.Aw.mc_hi,Section 5 (Agreeableness under other measurement models),0.0697549288946708,7.0%,pct:d=1
+bfi.A_models.B.corrected,Section 5 (Agreeableness under other measurement models),0.3176617599460545,31.8%,pct:d=1
+bfi.A_models.B.mc_rate,Section 5 (Agreeableness under other measurement models),0.31832,31.8%,pct:d=1
+bfi.A_models.B.mc_lo,Section 5 (Agreeableness under other measurement models),0.3145377933423885,31.5,pct:d=1
+bfi.A_models.B.mc_hi,Section 5 (Agreeableness under other measurement models),0.322126313618429,32.2%,pct:d=1
+bfi.A_models.Bpsi.corrected,Section 5 (Agreeableness under other measurement models),0.3385588964568749,33.9%,pct:d=1
+bfi.A_models.Bpsi.mc_rate,Section 5 (Agreeableness under other measurement models),0.33907,33.9%,pct:d=1
+bfi.A_models.Bpsi.mc_lo,Section 5 (Agreeableness under other measurement models),0.3352247680326545,,
+bfi.A_models.Bpsi.mc_hi,Section 5 (Agreeableness under other measurement models),0.3429365856287521,,
+bfi.A_models.C.corrected,Section 5 (Agreeableness under other measurement models),0.3882639861001192,38.8%,pct:d=1
+bfi.A_models.C.mc_rate,Section 5 (Agreeableness under other measurement models),0.39,39.0%,pct:d=1
+bfi.A_models.C.mc_lo,Section 5 (Agreeableness under other measurement models),0.38603446200526526,,
+bfi.A_models.C.mc_hi,Section 5 (Agreeableness under other measurement models),0.39398013379884056,,
+bfi.A_models.D.corrected,Section 5 (Agreeableness under other measurement models),0.05,5.0%,pct:d=1
+bfi.A_models.D.mc_rate,Section 5 (Agreeableness under other measurement models),0.04925,4.9%,pct:d=1
+bfi.A_models.D.mc_lo,Section 5 (Agreeableness under other measurement models),0.04751711123566001,,
+bfi.A_models.D.mc_hi,Section 5 (Agreeableness under other measurement models),0.05104269838889145,,
+bfi.A_models.BC.paired_mc_diff_pp,Section 5 (Agreeableness under other measurement models),7.167999999999999,7.2,pp:d=1
+bfi.A_models.BC.paired_mc_se_pp,Section 5 (Agreeableness under other measurement models),0.08173288544181972,0.08,pp:d=2
+bfi.A_models.B.rmsea_robust,Section 5 (Agreeableness under other measurement models),0.0987416673663414,.099,prop:d=3
+bfi.A_models.M0.rmsea_robust,Section 5 (Agreeableness under other measurement models),0.095092513509822,.095,prop:d=3
+bfi.A_models.min_corrected,Section 5 (Agreeableness under other measurement models),0.05,5%,pct:d=0
+bfi.A_models.max_corrected,Section 5 (Agreeableness under other measurement models),0.3882639861001192,39%,pct:d=0
+wlsmv_plugin.total_fits,Section 5 (Accuracy with lavaan WLSMV estimates),4000,"4,000",int
+wlsmv_plugin.usable_fits,Section 5 (Accuracy with lavaan WLSMV estimates),4000,,
+wlsmv_plugin.equal.min_bias_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.0011479078280609216,0.11,pct:d=2
+wlsmv_plugin.equal.max_bias_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.00344396900639883,0.34,pct:d=2
+wlsmv_plugin.equal.min_cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.864,86.4%,pct:d=1
+wlsmv_plugin.equal.max_cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.998,99.8%,pct:d=1
+wlsmv_plugin.cond0.cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.912,91.2%,pct:d=1
+wlsmv_plugin.cond1.cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.864,86.4%,pct:d=1
+wlsmv_plugin.equal.max_cov_drop_vs_ml_pp,Section 5 (Accuracy with lavaan WLSMV estimates),3.200000000000003,3.2,pp:d=1
+wlsmv_plugin.cond6.bias_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.02421988305361752,2.4,pct:d=1
+wlsmv_plugin.cond7.bias_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.024297924990618044,,
+wlsmv_plugin.cond6.cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.938,93.8%,pct:d=1
+wlsmv_plugin.cond6.rmse_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.15980611225291036,16.0,pct:d=1
+wlsmv_plugin.cond6.mean_width,Section 5 (Accuracy with lavaan WLSMV estimates),0.5292793016750189,53,pct:d=0
+wlsmv_plugin.cond7.cov_i,Section 5 (Accuracy with lavaan WLSMV estimates),0.87,87.0%,pct:d=1
+wlsmv_plugin.cond1.misses_above_i,Section 5 (Accuracy with lavaan WLSMV estimates),63,63,int
+wlsmv_plugin.cond1.misses_total_i,Section 5 (Accuracy with lavaan WLSMV estimates),68,68,int
+wlsmv_plugin.cond7.misses_above_i,Section 5 (Accuracy with lavaan WLSMV estimates),51,51,int
+wlsmv_plugin.cond7.misses_total_i,Section 5 (Accuracy with lavaan WLSMV estimates),65,65,int
+intervals.total_datasets,Section 5 / Online Resource 1 (Section S2),7000,"7,000",int
+intervals.all_available_count,Online Resource 1 (Section S2),7000,"7,000",int
+intervals.k0.truth_approx,Table S1 (k=0),0.1065945510432937,.1066,prop:d=4
+intervals.k0.d1.cov_i,"Table S1 (k=0, D1)",0.912,pct1,pct:d=1
+intervals.k0.d1.width_pp,"Table S1 (k=0, D1)",10.291393248474714,pp2,pp:d=2
+intervals.k0.d1.miss_above_i,"Table S1 (k=0, D1)",0.046,pct1,pct:d=1
+intervals.k0.d1.miss_below_i,"Table S1 (k=0, D1)",0.042,pct1,pct:d=1
+intervals.k0.d1.cov_ii,"Table S1 (k=0, D1)",0.912,pct1,pct:d=1
+intervals.k0.d2.cov_i,"Table S1 (k=0, D2)",0.91,pct1,pct:d=1
+intervals.k0.d2.width_pp,"Table S1 (k=0, D2)",10.606990076831819,pp2,pp:d=2
+intervals.k0.d2.miss_above_i,"Table S1 (k=0, D2)",0.038,pct1,pct:d=1
+intervals.k0.d2.miss_below_i,"Table S1 (k=0, D2)",0.052,pct1,pct:d=1
+intervals.k0.d2.cov_ii,"Table S1 (k=0, D2)",0.91,pct1,pct:d=1
+intervals.k0.ps.cov_i,"Table S1 (k=0, PS)",0.93,pct1,pct:d=1
+intervals.k0.ps.width_pp,"Table S1 (k=0, PS)",9.789621090596622,pp2,pp:d=2
+intervals.k0.ps.miss_above_i,"Table S1 (k=0, PS)",0.044,pct1,pct:d=1
+intervals.k0.ps.miss_below_i,"Table S1 (k=0, PS)",0.026,pct1,pct:d=1
+intervals.k0.ps.cov_ii,"Table S1 (k=0, PS)",0.93,pct1,pct:d=1
+intervals.k1.truth_approx,Table S1 (k=1),0.0634991410230025,.0635,prop:d=4
+intervals.k1.d1.cov_i,"Table S1 (k=1, D1)",0.864,pct1,pct:d=1
+intervals.k1.d1.width_pp,"Table S1 (k=1, D1)",5.0714203505251145,pp2,pp:d=2
+intervals.k1.d1.miss_above_i,"Table S1 (k=1, D1)",0.126,pct1,pct:d=1
+intervals.k1.d1.miss_below_i,"Table S1 (k=1, D1)",0.01,pct1,pct:d=1
+intervals.k1.d1.cov_ii,"Table S1 (k=1, D1)",0.864,pct1,pct:d=1
+intervals.k1.d2.cov_i,"Table S1 (k=1, D2)",0.866,86.6%,pct:d=1
+intervals.k1.d2.width_pp,"Table S1 (k=1, D2)",5.445147811854598,pp2,pp:d=2
+intervals.k1.d2.miss_above_i,"Table S1 (k=1, D2)",0.112,pct1,pct:d=1
+intervals.k1.d2.miss_below_i,"Table S1 (k=1, D2)",0.022,pct1,pct:d=1
+intervals.k1.d2.cov_ii,"Table S1 (k=1, D2)",0.862,pct1,pct:d=1
+intervals.k1.ps.cov_i,"Table S1 (k=1, PS)",0.99,pct1,pct:d=1
+intervals.k1.ps.width_pp,"Table S1 (k=1, PS)",4.610567324072779,pp2,pp:d=2
+intervals.k1.ps.miss_above_i,"Table S1 (k=1, PS)",0.006,pct1,pct:d=1
+intervals.k1.ps.miss_below_i,"Table S1 (k=1, PS)",0.004,pct1,pct:d=1
+intervals.k1.ps.cov_ii,"Table S1 (k=1, PS)",0.99,pct1,pct:d=1
+intervals.k2.truth_approx,Table S1 (k=2),0.0501051232454041,.0501,prop:d=4
+intervals.k2.d1.cov_i,"Table S1 (k=2, D1)",0.982,pct1,pct:d=1
+intervals.k2.d1.width_pp,"Table S1 (k=2, D1)",0.7319431825461798,pp2,pp:d=2
+intervals.k2.d1.miss_above_i,"Table S1 (k=2, D1)",0.018,pct1,pct:d=1
+intervals.k2.d1.miss_below_i,"Table S1 (k=2, D1)",0.0,pct1,pct:d=1
+intervals.k2.d1.cov_ii,"Table S1 (k=2, D1)",0.91,pct1,pct:d=1
+intervals.k2.d2.cov_i,"Table S1 (k=2, D2)",1.0,pct1,pct:d=1
+intervals.k2.d2.width_pp,"Table S1 (k=2, D2)",0.9759539592984368,pp2,pp:d=2
+intervals.k2.d2.miss_above_i,"Table S1 (k=2, D2)",0.0,pct1,pct:d=1
+intervals.k2.d2.miss_below_i,"Table S1 (k=2, D2)",0.0,pct1,pct:d=1
+intervals.k2.d2.cov_ii,"Table S1 (k=2, D2)",1.0,pct1,pct:d=1
+intervals.k2.ps.cov_i,"Table S1 (k=2, PS)",0.968,pct1,pct:d=1
+intervals.k2.ps.width_pp,"Table S1 (k=2, PS)",0.92408117049838,pp2,pp:d=2
+intervals.k2.ps.miss_above_i,"Table S1 (k=2, PS)",0.0,pct1,pct:d=1
+intervals.k2.ps.miss_below_i,"Table S1 (k=2, PS)",0.032,pct1,pct:d=1
+intervals.k2.ps.cov_ii,"Table S1 (k=2, PS)",0.988,pct1,pct:d=1
+intervals.k3.truth_approx,Table S1 (k=3),0.0500164988144096,.0500,prop:d=4
+intervals.k3.d1.cov_i,"Table S1 (k=3, D1)",0.996,pct1,pct:d=1
+intervals.k3.d1.width_pp,"Table S1 (k=3, D1)",0.7144097968481338,pp2,pp:d=2
+intervals.k3.d1.miss_above_i,"Table S1 (k=3, D1)",0.004,pct1,pct:d=1
+intervals.k3.d1.miss_below_i,"Table S1 (k=3, D1)",0.0,pct1,pct:d=1
+intervals.k3.d1.cov_ii,"Table S1 (k=3, D1)",0.91,pct1,pct:d=1
+intervals.k3.d2.cov_i,"Table S1 (k=3, D2)",1.0,pct1,pct:d=1
+intervals.k3.d2.width_pp,"Table S1 (k=3, D2)",0.9823027934471189,pp2,pp:d=2
+intervals.k3.d2.miss_above_i,"Table S1 (k=3, D2)",0.0,pct1,pct:d=1
+intervals.k3.d2.miss_below_i,"Table S1 (k=3, D2)",0.0,pct1,pct:d=1
+intervals.k3.d2.cov_ii,"Table S1 (k=3, D2)",1.0,pct1,pct:d=1
+intervals.k3.ps.cov_i,"Table S1 (k=3, PS)",0.89,pct1,pct:d=1
+intervals.k3.ps.width_pp,"Table S1 (k=3, PS)",1.0039995356704146,pp2,pp:d=2
+intervals.k3.ps.miss_above_i,"Table S1 (k=3, PS)",0.0,pct1,pct:d=1
+intervals.k3.ps.miss_below_i,"Table S1 (k=3, PS)",0.11,pct1,pct:d=1
+intervals.k3.ps.cov_ii,"Table S1 (k=3, PS)",0.0,pct1,pct:d=1
+intervals.k4.truth_approx,Table S1 (k=4),0.05,.0500,prop:d=4
+intervals.k4.d1.cov_i,"Table S1 (k=4, D1)",0.998,pct1,pct:d=1
+intervals.k4.d1.width_pp,"Table S1 (k=4, D1)",1.534841146547363,pp2,pp:d=2
+intervals.k4.d1.miss_above_i,"Table S1 (k=4, D1)",0.002,pct1,pct:d=1
+intervals.k4.d1.miss_below_i,"Table S1 (k=4, D1)",0.0,pct1,pct:d=1
+intervals.k4.d1.cov_ii,"Table S1 (k=4, D1)",0.972,pct1,pct:d=1
+intervals.k4.d2.cov_i,"Table S1 (k=4, D2)",1.0,pct1,pct:d=1
+intervals.k4.d2.width_pp,"Table S1 (k=4, D2)",2.1162382556314996,pp2,pp:d=2
+intervals.k4.d2.miss_above_i,"Table S1 (k=4, D2)",0.0,pct1,pct:d=1
+intervals.k4.d2.miss_below_i,"Table S1 (k=4, D2)",0.0,pct1,pct:d=1
+intervals.k4.d2.cov_ii,"Table S1 (k=4, D2)",1.0,pct1,pct:d=1
+intervals.k4.ps.cov_i,"Table S1 (k=4, PS)",0.81,pct1,pct:d=1
+intervals.k4.ps.width_pp,"Table S1 (k=4, PS)",2.143603258254599,pp2,pp:d=2
+intervals.k4.ps.miss_above_i,"Table S1 (k=4, PS)",0.0,pct1,pct:d=1
+intervals.k4.ps.miss_below_i,"Table S1 (k=4, PS)",0.19,pct1,pct:d=1
+intervals.k4.ps.cov_ii,"Table S1 (k=4, PS)",0.972,pct1,pct:d=1
+intervals.k5.truth_approx,Table S1 (k=5),0.05,.0500,prop:d=4
+intervals.k5.d1.cov_i,"Table S1 (k=5, D1)",0.998,pct1,pct:d=1
+intervals.k5.d1.width_pp,"Table S1 (k=5, D1)",1.7879240758527488,pp2,pp:d=2
+intervals.k5.d1.miss_above_i,"Table S1 (k=5, D1)",0.0,pct1,pct:d=1
+intervals.k5.d1.miss_below_i,"Table S1 (k=5, D1)",0.002,pct1,pct:d=1
+intervals.k5.d1.cov_ii,"Table S1 (k=5, D1)",0.998,pct1,pct:d=1
+intervals.k5.d2.cov_i,"Table S1 (k=5, D2)",0.998,pct1,pct:d=1
+intervals.k5.d2.width_pp,"Table S1 (k=5, D2)",2.3336110649882604,pp2,pp:d=2
+intervals.k5.d2.miss_above_i,"Table S1 (k=5, D2)",0.0,pct1,pct:d=1
+intervals.k5.d2.miss_below_i,"Table S1 (k=5, D2)",0.002,pct1,pct:d=1
+intervals.k5.d2.cov_ii,"Table S1 (k=5, D2)",0.998,pct1,pct:d=1
+intervals.k5.ps.cov_i,"Table S1 (k=5, PS)",0.0,0%,pct:d=0
+intervals.k5.ps.width_pp,"Table S1 (k=5, PS)",2.512357045806515,pp2,pp:d=2
+intervals.k5.ps.miss_above_i,"Table S1 (k=5, PS)",0.0,pct1,pct:d=1
+intervals.k5.ps.miss_below_i,"Table S1 (k=5, PS)",1.0,pct1,pct:d=1
+intervals.k5.ps.cov_ii,"Table S1 (k=5, PS)",0.0,pct1,pct:d=1
+intervals.k6.truth_approx,Table S1 (k=6),0.3176617599460122,.3177,prop:d=4
+intervals.k6.d1.cov_i,"Table S1 (k=6, D1)",0.938,pct1,pct:d=1
+intervals.k6.d1.width_pp,"Table S1 (k=6, D1)",52.9279301675017,pp2,pp:d=2
+intervals.k6.d1.miss_above_i,"Table S1 (k=6, D1)",0.03,pct1,pct:d=1
+intervals.k6.d1.miss_below_i,"Table S1 (k=6, D1)",0.032,pct1,pct:d=1
+intervals.k6.d1.cov_ii,"Table S1 (k=6, D1)",0.938,pct1,pct:d=1
+intervals.k6.d2.cov_i,"Table S1 (k=6, D2)",0.946,pct1,pct:d=1
+intervals.k6.d2.width_pp,"Table S1 (k=6, D2)",52.86011532249306,pp2,pp:d=2
+intervals.k6.d2.miss_above_i,"Table S1 (k=6, D2)",0.034,pct1,pct:d=1
+intervals.k6.d2.miss_below_i,"Table S1 (k=6, D2)",0.02,pct1,pct:d=1
+intervals.k6.d2.cov_ii,"Table S1 (k=6, D2)",0.944,pct1,pct:d=1
+intervals.k6.ps.cov_i,"Table S1 (k=6, PS)",0.94,pct1,pct:d=1
+intervals.k6.ps.width_pp,"Table S1 (k=6, PS)",52.850241119572615,pp2,pp:d=2
+intervals.k6.ps.miss_above_i,"Table S1 (k=6, PS)",0.028,pct1,pct:d=1
+intervals.k6.ps.miss_below_i,"Table S1 (k=6, PS)",0.032,pct1,pct:d=1
+intervals.k6.ps.cov_ii,"Table S1 (k=6, PS)",0.94,pct1,pct:d=1
+intervals.k7.truth_approx,Table S1 (k=7),0.1151911031770452,.1152,prop:d=4
+intervals.k7.d1.cov_i,"Table S1 (k=7, D1)",0.87,pct1,pct:d=1
+intervals.k7.d1.width_pp,"Table S1 (k=7, D1)",33.30696567058348,pp2,pp:d=2
+intervals.k7.d1.miss_above_i,"Table S1 (k=7, D1)",0.102,pct1,pct:d=1
+intervals.k7.d1.miss_below_i,"Table S1 (k=7, D1)",0.028,pct1,pct:d=1
+intervals.k7.d1.cov_ii,"Table S1 (k=7, D1)",0.87,pct1,pct:d=1
+intervals.k7.d2.cov_i,"Table S1 (k=7, D2)",0.94,94.0%,pct:d=1
+intervals.k7.d2.width_pp,"Table S1 (k=7, D2)",33.573550045603305,pp2,pp:d=2
+intervals.k7.d2.miss_above_i,"Table S1 (k=7, D2)",0.036,pct1,pct:d=1
+intervals.k7.d2.miss_below_i,"Table S1 (k=7, D2)",0.024,pct1,pct:d=1
+intervals.k7.d2.cov_ii,"Table S1 (k=7, D2)",0.94,pct1,pct:d=1
+intervals.k7.ps.cov_i,"Table S1 (k=7, PS)",0.976,pct1,pct:d=1
+intervals.k7.ps.width_pp,"Table S1 (k=7, PS)",33.602099965409984,pp2,pp:d=2
+intervals.k7.ps.miss_above_i,"Table S1 (k=7, PS)",0.0,pct1,pct:d=1
+intervals.k7.ps.miss_below_i,"Table S1 (k=7, PS)",0.024,pct1,pct:d=1
+intervals.k7.ps.cov_ii,"Table S1 (k=7, PS)",0.976,pct1,pct:d=1
+intervals.k8.truth_approx,Table S1 (k=8),0.1065945510432937,,
+intervals.k8.d1.cov_i,"Table S1 (k=8, D1)",0.944,pct1,pct:d=1
+intervals.k8.d1.width_pp,"Table S1 (k=8, D1)",9.397882517540884,pp2,pp:d=2
+intervals.k8.d1.miss_above_i,"Table S1 (k=8, D1)",0.03,pct1,pct:d=1
+intervals.k8.d1.miss_below_i,"Table S1 (k=8, D1)",0.026,pct1,pct:d=1
+intervals.k8.d1.cov_ii,"Table S1 (k=8, D1)",0.944,pct1,pct:d=1
+intervals.k8.d2.cov_i,"Table S1 (k=8, D2)",0.94,pct1,pct:d=1
+intervals.k8.d2.width_pp,"Table S1 (k=8, D2)",9.483625577876504,pp2,pp:d=2
+intervals.k8.d2.miss_above_i,"Table S1 (k=8, D2)",0.032,pct1,pct:d=1
+intervals.k8.d2.miss_below_i,"Table S1 (k=8, D2)",0.028,pct1,pct:d=1
+intervals.k8.d2.cov_ii,"Table S1 (k=8, D2)",0.94,pct1,pct:d=1
+intervals.k8.ps.cov_i,"Table S1 (k=8, PS)",0.956,pct1,pct:d=1
+intervals.k8.ps.width_pp,"Table S1 (k=8, PS)",9.136804480075012,pp2,pp:d=2
+intervals.k8.ps.miss_above_i,"Table S1 (k=8, PS)",0.02,pct1,pct:d=1
+intervals.k8.ps.miss_below_i,"Table S1 (k=8, PS)",0.024,pct1,pct:d=1
+intervals.k8.ps.cov_ii,"Table S1 (k=8, PS)",0.956,pct1,pct:d=1
+intervals.k9.truth_approx,Table S1 (k=9),0.0634991410230025,,
+intervals.k9.d1.cov_i,"Table S1 (k=9, D1)",0.896,pct1,pct:d=1
+intervals.k9.d1.width_pp,"Table S1 (k=9, D1)",4.623441809580516,pp2,pp:d=2
+intervals.k9.d1.miss_above_i,"Table S1 (k=9, D1)",0.084,pct1,pct:d=1
+intervals.k9.d1.miss_below_i,"Table S1 (k=9, D1)",0.02,pct1,pct:d=1
+intervals.k9.d1.cov_ii,"Table S1 (k=9, D1)",0.89,pct1,pct:d=1
+intervals.k9.d2.cov_i,"Table S1 (k=9, D2)",0.884,88.4%,pct:d=1
+intervals.k9.d2.width_pp,"Table S1 (k=9, D2)",4.776597283755036,pp2,pp:d=2
+intervals.k9.d2.miss_above_i,"Table S1 (k=9, D2)",0.092,pct1,pct:d=1
+intervals.k9.d2.miss_below_i,"Table S1 (k=9, D2)",0.024,pct1,pct:d=1
+intervals.k9.d2.cov_ii,"Table S1 (k=9, D2)",0.88,pct1,pct:d=1
+intervals.k9.ps.cov_i,"Table S1 (k=9, PS)",0.954,pct1,pct:d=1
+intervals.k9.ps.width_pp,"Table S1 (k=9, PS)",4.496087581558188,pp2,pp:d=2
+intervals.k9.ps.miss_above_i,"Table S1 (k=9, PS)",0.018,pct1,pct:d=1
+intervals.k9.ps.miss_below_i,"Table S1 (k=9, PS)",0.028,pct1,pct:d=1
+intervals.k9.ps.cov_ii,"Table S1 (k=9, PS)",0.952,pct1,pct:d=1
+intervals.k10.truth_approx,Table S1 (k=10),0.0501051232454041,,
+intervals.k10.d1.cov_i,"Table S1 (k=10, D1)",0.98,pct1,pct:d=1
+intervals.k10.d1.width_pp,"Table S1 (k=10, D1)",0.5916741985680837,pp2,pp:d=2
+intervals.k10.d1.miss_above_i,"Table S1 (k=10, D1)",0.02,pct1,pct:d=1
+intervals.k10.d1.miss_below_i,"Table S1 (k=10, D1)",0.0,pct1,pct:d=1
+intervals.k10.d1.cov_ii,"Table S1 (k=10, D1)",0.892,pct1,pct:d=1
+intervals.k10.d2.cov_i,"Table S1 (k=10, D2)",1.0,pct1,pct:d=1
+intervals.k10.d2.width_pp,"Table S1 (k=10, D2)",0.8157824032134479,pp2,pp:d=2
+intervals.k10.d2.miss_above_i,"Table S1 (k=10, D2)",0.0,pct1,pct:d=1
+intervals.k10.d2.miss_below_i,"Table S1 (k=10, D2)",0.0,pct1,pct:d=1
+intervals.k10.d2.cov_ii,"Table S1 (k=10, D2)",1.0,pct1,pct:d=1
+intervals.k10.ps.cov_i,"Table S1 (k=10, PS)",0.966,pct1,pct:d=1
+intervals.k10.ps.width_pp,"Table S1 (k=10, PS)",0.7557344346646508,pp2,pp:d=2
+intervals.k10.ps.miss_above_i,"Table S1 (k=10, PS)",0.0,pct1,pct:d=1
+intervals.k10.ps.miss_below_i,"Table S1 (k=10, PS)",0.034,pct1,pct:d=1
+intervals.k10.ps.cov_ii,"Table S1 (k=10, PS)",0.992,pct1,pct:d=1
+intervals.k11.truth_approx,Table S1 (k=11),0.0500164988144096,,
+intervals.k11.d1.cov_i,"Table S1 (k=11, D1)",1.0,pct1,pct:d=1
+intervals.k11.d1.width_pp,"Table S1 (k=11, D1)",0.6169281038362816,pp2,pp:d=2
+intervals.k11.d1.miss_above_i,"Table S1 (k=11, D1)",0.0,pct1,pct:d=1
+intervals.k11.d1.miss_below_i,"Table S1 (k=11, D1)",0.0,pct1,pct:d=1
+intervals.k11.d1.cov_ii,"Table S1 (k=11, D1)",0.918,pct1,pct:d=1
+intervals.k11.d2.cov_i,"Table S1 (k=11, D2)",1.0,pct1,pct:d=1
+intervals.k11.d2.width_pp,"Table S1 (k=11, D2)",0.8478007111315796,pp2,pp:d=2
+intervals.k11.d2.miss_above_i,"Table S1 (k=11, D2)",0.0,pct1,pct:d=1
+intervals.k11.d2.miss_below_i,"Table S1 (k=11, D2)",0.0,pct1,pct:d=1
+intervals.k11.d2.cov_ii,"Table S1 (k=11, D2)",1.0,pct1,pct:d=1
+intervals.k11.ps.cov_i,"Table S1 (k=11, PS)",0.904,pct1,pct:d=1
+intervals.k11.ps.width_pp,"Table S1 (k=11, PS)",0.7781309839833396,pp2,pp:d=2
+intervals.k11.ps.miss_above_i,"Table S1 (k=11, PS)",0.0,pct1,pct:d=1
+intervals.k11.ps.miss_below_i,"Table S1 (k=11, PS)",0.096,pct1,pct:d=1
+intervals.k11.ps.cov_ii,"Table S1 (k=11, PS)",0.0,pct1,pct:d=1
+intervals.k12.truth_approx,Table S1 (k=12),0.05,,
+intervals.k12.d1.cov_i,"Table S1 (k=12, D1)",0.998,pct1,pct:d=1
+intervals.k12.d1.width_pp,"Table S1 (k=12, D1)",1.3577182665209748,pp2,pp:d=2
+intervals.k12.d1.miss_above_i,"Table S1 (k=12, D1)",0.002,pct1,pct:d=1
+intervals.k12.d1.miss_below_i,"Table S1 (k=12, D1)",0.0,pct1,pct:d=1
+intervals.k12.d1.cov_ii,"Table S1 (k=12, D1)",0.978,pct1,pct:d=1
+intervals.k12.d2.cov_i,"Table S1 (k=12, D2)",1.0,pct1,pct:d=1
+intervals.k12.d2.width_pp,"Table S1 (k=12, D2)",1.7918938667598718,pp2,pp:d=2
+intervals.k12.d2.miss_above_i,"Table S1 (k=12, D2)",0.0,pct1,pct:d=1
+intervals.k12.d2.miss_below_i,"Table S1 (k=12, D2)",0.0,pct1,pct:d=1
+intervals.k12.d2.cov_ii,"Table S1 (k=12, D2)",1.0,pct1,pct:d=1
+intervals.k12.ps.cov_i,"Table S1 (k=12, PS)",0.818,pct1,pct:d=1
+intervals.k12.ps.width_pp,"Table S1 (k=12, PS)",1.7147511572234975,pp2,pp:d=2
+intervals.k12.ps.miss_above_i,"Table S1 (k=12, PS)",0.0,pct1,pct:d=1
+intervals.k12.ps.miss_below_i,"Table S1 (k=12, PS)",0.182,pct1,pct:d=1
+intervals.k12.ps.cov_ii,"Table S1 (k=12, PS)",0.98,pct1,pct:d=1
+intervals.k13.truth_approx,Table S1 (k=13),0.05,,
+intervals.k13.d1.cov_i,"Table S1 (k=13, D1)",0.998,pct1,pct:d=1
+intervals.k13.d1.width_pp,"Table S1 (k=13, D1)",1.1918263994713771,pp2,pp:d=2
+intervals.k13.d1.miss_above_i,"Table S1 (k=13, D1)",0.0,pct1,pct:d=1
+intervals.k13.d1.miss_below_i,"Table S1 (k=13, D1)",0.002,pct1,pct:d=1
+intervals.k13.d1.cov_ii,"Table S1 (k=13, D1)",0.994,pct1,pct:d=1
+intervals.k13.d2.cov_i,"Table S1 (k=13, D2)",0.998,pct1,pct:d=1
+intervals.k13.d2.width_pp,"Table S1 (k=13, D2)",1.6870279797869159,pp2,pp:d=2
+intervals.k13.d2.miss_above_i,"Table S1 (k=13, D2)",0.0,pct1,pct:d=1
+intervals.k13.d2.miss_below_i,"Table S1 (k=13, D2)",0.002,pct1,pct:d=1
+intervals.k13.d2.cov_ii,"Table S1 (k=13, D2)",0.998,pct1,pct:d=1
+intervals.k13.ps.cov_i,"Table S1 (k=13, PS)",0.0,pct1,pct:d=1
+intervals.k13.ps.width_pp,"Table S1 (k=13, PS)",1.5756167368721263,pp2,pp:d=2
+intervals.k13.ps.miss_above_i,"Table S1 (k=13, PS)",0.0,pct1,pct:d=1
+intervals.k13.ps.miss_below_i,"Table S1 (k=13, PS)",1.0,pct1,pct:d=1
+intervals.k13.ps.cov_ii,"Table S1 (k=13, PS)",0.0,pct1,pct:d=1
+intervals.small_above05.d1.cov_i_min,Section 5 (Second-order and parameter-sampling intervals),0.864,86.4%,pct:d=1
+intervals.small_above05.d1.cov_i_max,Section 5 (Second-order and parameter-sampling intervals),0.896,89.6%,pct:d=1
+intervals.small_above05.ps.cov_i_min,Section 5 / Section 7.4,0.954,95.4%,pct:d=1
+intervals.small_above05.ps.cov_i_max,Section 5 / Section 7.4,0.99,99.0%,pct:d=1
+intervals.near05.d1_d2.cov_i_min,Section 5 (Second-order and parameter-sampling intervals),0.98,98.0%,pct:d=1
+intervals.near05.d1_d2.cov_i_max,Section 5 (Second-order and parameter-sampling intervals),1.0,100%,pct:d=0
+intervals.near05_obs.ps.cov_i_min,Section 5 (Second-order and parameter-sampling intervals),0.81,81.0%,pct:d=1
+intervals.near05_obs.ps.cov_i_max,Section 5 (Second-order and parameter-sampling intervals),0.968,96.8%,pct:d=1
+intervals.near05_300.ps.cov_i_min,Section 5 (Second-order and parameter-sampling intervals),0.0,0%,pct:d=0
+intervals.near05_300.ps.cov_i_max,Section 5 (Second-order and parameter-sampling intervals),0.904,90.4%,pct:d=1
+intervals.null_obs.ps.miss_pct_min,Section 7.4,18.200000000000006,18%,pp:d=0
+intervals.null_obs.ps.miss_pct_max,Section 7.4,18.999999999999993,19%,pp:d=0
+intervals.remaining_obs.cov_i_min,Section 5 (Second-order and parameter-sampling intervals),0.91,91.0%,pct:d=1
+intervals.remaining_obs.cov_i_max,Section 5 (Second-order and parameter-sampling intervals),0.956,95.6%,pct:d=1
+intervals.cpu.d1_max_s,Section 5 (Second-order and parameter-sampling intervals),0.5518799999999999,0.6,pp:d=1
+intervals.cpu.d2_ps_min_s,Section 5 (Second-order and parameter-sampling intervals),1.35659375,1.4,pp:d=1
+intervals.cpu.d2_ps_max_s,Section 5 (Second-order and parameter-sampling intervals),25.1861,25,pp:d=0
+intervals.near05.truth_dist_max_pp,Online Resource 1 (Table S1 Note),0.05479999999999999,0.055,pp:d=3
+intervals.near05.truth_mcse_pp,Online Resource 1 (Table S1 Note),0.02181510218436856,0.02,pp:d=2
+intervals.near05.truth_2mcse_pp,Section 5 (Second-order and parameter-sampling intervals),0.04363020436873712,0.04,pp:d=2
+intervals.near05.d1_mcse_shift_max_pp,Section 5 / Table S1 Note,12.2,12.2,pp:d=1
+intervals.near05.ps_switch_count,Section 5 / Table S1 Note,6,,
+intervals.near05.ps_switch_hi_min_pct,Section 5 / Table S1 Note,96.6,96%,gt:96
+stress.difficult.count,Section 7.4,228,228,int
+stress.difficult.exact.max_err_pp,Section 7.4,14.42809752895671,14.4,pp:d=1
+stress.difficult.mc.max_err_pp,Section 7.4,15.64394328988363,15.6,pp:d=1
+stress.difficult.fail_gt2pp_count,Section 7.4,32,32,int
+stress.difficult.diag_flagged_fail_count,Section 7.4,30,30,int
+stress.independent.count,Section 7.4,160,160,int
+stress.independent.fail_gt2pp_count,Section 7.4,4,,
+stress.independent.diag_flagged_fail_count,Section 7.4,4,4,int
+stress.independent.diag_flagged_count,Section 7.4,80,,
+stress.independent.diag_flagged_rate,Section 7.4,0.5,,

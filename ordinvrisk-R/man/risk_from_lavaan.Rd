@@ -1,13 +1,28 @@
 \name{risk_from_lavaan}
 \alias{risk_from_lavaan}
-\title{Calculate Residual Variance Risk from a lavaan Fit}
-\description{What risk follows from a constrained fitted ordinal model? Extracts admissible parameters and calls \code{evaluate} with the fitted group sizes and alpha zero.}
-\usage{risk_from_lavaan(fit, reference)}
+\title{Calculate Total-Score Test Risk from a lavaan Fit}
+\description{What risk follows from a fitted ordinal model? Extracts admissible parameters and calls \code{evaluate} with the fitted group sizes and alpha zero.}
+\usage{risk_from_lavaan(fit, reference, interval = TRUE)}
 \arguments{
 \item{fit}{A fitted model meeting every \code{params_from_lavaan} admission condition.}
-\item{reference}{The reference group's label or index (1 or 2).}}
-\value{The \code{evaluate} list: D_s (signed discrepancy), D_u (unsigned discrepancy), K (calibration probability), original and corrected (Welch rejection approximations), and D_tol (calibration boundary at probability .10). Risks use equal latent means regardless of fitted alpha.}
-\details{The optional lavaan package is required. Group sizes come from lavaan's nobs. These plug-in approximations ignore estimation uncertainty and misspecification. WLSMV fitting differs from the Python built-in fitter (marginal maximum likelihood).}
+\item{reference}{The reference group's label or index (1 or 2).}
+\item{interval}{Whether to compute a 95\% delta interval.}}
+\value{The \code{evaluate} list: D_s (signed discrepancy), D_u (unsigned discrepancy), K (calibration probability), original and corrected (Welch rejection approximations), and D_tol (calibration boundary at probability .10). Risks use equal latent means regardless of fitted alpha. With \code{interval = TRUE}, the \code{interval} field gives estimates, standard errors and interval limits, or an \dQuote{Unavailable} label and reason.}
+\details{
+The optional lavaan package is required. Group sizes come from lavaan's nobs.
+Delta intervals support fits with group-specific loadings or thresholds.
+The calculation uses central differences with step 1e-5 and uses
+\code{coef(fit)} and \code{vcov(fit)}. All positions sharing a free parameter
+ID are perturbed together. Each explicit \code{==} must equate two parameter
+labels directly. Equalities with coefficients or arithmetic return an
+\dQuote{Unavailable} interval with reason \dQuote{unsupported equality constraint}.
+If the expanded coordinates cannot be verified, the interval is
+\dQuote{Unavailable} with reason \dQuote{parameter coordinates could not be verified}.
+Probability intervals use the logit scale before back-transformation.
+The D_s and D_u Wald intervals use the original scale. When the D_u interval
+is available, its lower bound is truncated at zero. Intervals quantify
+estimation uncertainty of the approximation. WLSMV fitting differs from
+the Python built-in fitter (marginal maximum likelihood).}
 \examples{
 if (requireNamespace("lavaan", quietly = TRUE)) {
   data <- read.csv(system.file("extdata", "example.csv", package = "ordinvrisk"))

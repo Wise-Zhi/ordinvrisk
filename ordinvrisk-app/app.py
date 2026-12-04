@@ -24,7 +24,13 @@ ROOT=Path(os.environ.get('ORDINVRISK_ROOT',Path(__file__).resolve().parents[1]))
 AUDIT=Path(os.environ.get('ORDINVRISK_AUDIT',ROOT/'.ordinvrisk/submissions'))
 LOCK=threading.Lock()
 FALLBACK='The calculation could not be completed with these inputs. Please check the values and try again.'
+WEB_PSI_ERROR='The web application supports only psi = 1; use the Python or R package for psi != 1.'
+GROUP_D_U_NOTE='Loadings or thresholds differ between groups; D_u is not reported.'
 MESSAGES={
+ WEB_PSI_ERROR:WEB_PSI_ERROR,
+ 'The latent distribution must be normal.':'The latent distribution must be normal.',
+ 'psi must be a finite positive scalar.':'psi must be a finite positive scalar.',
+ 'The sum-score variance is zero or not finite; risk is undefined.':'The sum-score variance is zero or not finite; risk is undefined.',
  'Available':'Available', 'Unavailable':'Unavailable', 'Estimation failed':'Estimation failed',
  'Parameters must be a JSON object.':'Parameters must be a JSON object.',
  'Only the probit link is supported.':'Only the probit link is supported.',
@@ -36,6 +42,12 @@ MESSAGES={
  'Each loading (lambda) must be greater than zero.':'Each loading must be greater than zero.',
  'Each residual variance (theta_r and theta_f) must be greater than zero.':'Each residual variance must be greater than zero.',
  'Thresholds must be strictly increasing within each item.':'Thresholds must be strictly increasing within each item.',
+ 'Focal lambda_f must be a numeric array with reference dimensions.':'Focal lambda_f must be a numeric array with reference dimensions.',
+ 'Focal tau_f must be a numeric array with reference dimensions.':'Focal tau_f must be a numeric array with reference dimensions.',
+ 'Focal lambda_f values must be finite.':'Focal lambda_f values must be finite.',
+ 'Focal tau_f values must be finite.':'Focal tau_f values must be finite.',
+ 'Focal loadings (lambda_f) must be greater than zero.':'Focal loadings (lambda_f) must be greater than zero.',
+ 'Focal thresholds (tau_f) must be strictly increasing within each item.':'Focal thresholds (tau_f) must be strictly increasing within each item.',
  'n_r must be a finite integer of at least two.':'Reference group size must be a finite integer of at least two.',
  'n_f must be a finite integer of at least two.':'Focal group size must be a finite integer of at least two.',
  'The number of Monte Carlo repeats must be a positive integer.':'The number of Monte Carlo repeats must be a positive integer.',
@@ -69,7 +81,7 @@ LIMITS=[
  'The parametric bootstrap reported in the manuscript is not used in this tool.',
 ]
 METRICS={
- 'D_s':('Signed score impact (D<sub>s</sub>)','A signed standardized summary of item response differences due to different residual variances; positive and negative item effects can cancel.'),
+ 'D_s':('Signed score impact (D<sub>s</sub>)','A signed standardized summary of group differences in expected item scores, arising from unequal loadings, thresholds or residual variances; positive and negative item effects can cancel.'),
  'D_u':('Unsigned score impact (D<sub>u</sub>)','An unsigned summary of item response differences; it does not have the calibration interpretation of the signed summary.'),
  'K':('Calibrated risk (K)','A calibration approximation based on the signed score impact and group sizes; it ignores differences in item noise patterns, skewness and item structure.'),
  'original':('Original approximate risk (original)','The original model-based approximate rejection probability for a two-sided Welch test at 5%, assuming equal latent means.'),
@@ -165,10 +177,11 @@ app_ui=ui.page_fluid(
  ui.tags.head(ui.tags.style(CSS)),
  ui.tags.main(
   ui.h1('Ordinal scale total-score risk'),
-  ui.h2('What this tool does'),ui.p('Estimate how differences in item noise between two groups can affect a comparison of their total scores, even when their latent (true) means are equal.'),
+  ui.h2('What this tool does'),ui.p('Estimate how differences in item loadings, thresholds or residual variances may affect a comparison of total scores between groups with equal latent means.'),
   ui.h2('When not to use it'),ui.p('Do not use this as a test of a real group mean difference or as a check that your measurement model is correct. Use it only when the assumptions below are appropriate.'),
   ui.tags.details(ui.tags.summary('How to use this tool'),
    ui.tags.ol(ui.tags.li('Describe your scale: choose the number of items and response options, then enter item properties or load a file.'),ui.tags.li('Enter group sizes: enter the number of people in each group; data-file mode counts complete cases for you.'),ui.tags.li('Read the result: click Calculate, read the corrected approximate risk and limitations, and consider a Monte Carlo check.')),
+   ui.p('A parameter file can set focal loadings (lambda_f) and thresholds (tau_f). Omitted values use the corresponding reference-group values. The web calculation uses psi = 1. Preset warnings flag loading ratios outside [0.7, 1.3] or absolute threshold differences above 0.4 reference item standard deviations.'),
    button('load_example','Load example','Load an artificial five-item, six-option example with 100 reference and 50 focal people. Then click Calculate.')),
   ui.tags.details(ui.tags.summary('Assumptions and limitations'),ui.tags.aside(*[ui.p(ui.HTML(t),**{'data-limit':f'L{i}'}) for i,t in enumerate(LIMITS,1)],id='limits',class_='limits')),
   ui.div(
@@ -181,7 +194,7 @@ app_ui=ui.page_fluid(
      control(ui.input_select('pattern','Response pattern',{'symmetric':'Symmetric','higher':'Shifted toward higher responses','lower':'Shifted toward lower responses','manual':'Edit manually'},selected='manual'),'Response pattern','Generate common cut points, or choose Edit manually to enter your own thresholds.'),
      ui.output_ui('item_fields')),
     ui.panel_conditional("input.mode === 'json'",
-     ui.p('Parameter file: upload a JSON object with lambda, tau, theta_r, theta_f and optional alpha. A params wrapper can also supply n_r and n_f, overriding the group-size fields.'),
+     ui.p('Parameter file: upload a JSON object with lambda, tau, theta_r, theta_f and optional lambda_f, tau_f and alpha. A params wrapper can also supply n_r and n_f, overriding the group-size fields.'),
      control(ui.input_file('params_file','Parameter file (JSON)',accept=['.json'],button_label='Browse',placeholder='No file selected'),'Parameter file (JSON)','Choose a JSON parameter file in the existing input format.')),
     ui.panel_conditional("input.mode === 'csv'",
      ui.p('Data file: use one row per person, five item columns scored 1 through 6, and a column identifying exactly two groups. Select the reference group. Mark reverse-scored items or upload a scoring dictionary; either method reverses an item once using C + 1 - x. Incomplete item rows are removed within this scale.'),
@@ -203,13 +216,31 @@ app_ui=ui.page_fluid(
   ui.tags.details(ui.tags.summary('Glossary'),ui.tags.dl(*[ui.TagList(ui.tags.dt(k),ui.tags.dd(v)) for k,v in GLOSSARY.items()]))
  ),title='OrdInvRisk - total-score risk',lang='en')
 
-def curve_svg(nr,nf):
+def curve_svg(nr,nf,d_s):
     ns=[30,50,100,200,300,500,1000,2000]
+    ticks=(30,100,300,1000,2000)
     values=[tolerable_D(n,max(2,round(n*nf/nr)),.10) for n in ns]
-    ymax=max(values)*1.1
-    points=' '.join(f'{55+460*(n-30)/1970:.4f},{210-175*v/ymax:.4f}' for n,v in zip(ns,values))
-    labels=''.join(f'<text x="{55+460*(n-30)/1970:.2f}" y="230" font-size="12" text-anchor="middle">{n}</text>' for n in [30,500,1000,2000])
-    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="Tolerable signed impact at calibrated risk 10 percent"><path d="M55 25V210H525" fill="none" stroke="#49636b"/><polyline points="{points}" fill="none" stroke="#23685e" stroke-width="3"/>{labels}<text x="270" y="258" text-anchor="middle">Reference group size</text><text x="8" y="24">|D<tspan font-size="75%" dy="3">s</tspan><tspan dy="-3">|</tspan></text><text x="4" y="40" font-size="12">{ymax:.3g}</text><text x="30" y="214" font-size="12">0</text></svg>'
+    log_min=math.log(min(ns[0],nr))
+    log_span=math.log(max(ns[-1],nr))-log_min
+    ymax=max(*values,abs(d_s))*1.1
+
+    def x_coord(n):
+        return 55+460*(math.log(n)-log_min)/log_span
+
+    def y_coord(value):
+        return 210-175*value/ymax
+
+    points=' '.join(f'{x_coord(n):.4f},{y_coord(v):.4f}' for n,v in zip(ns,values))
+    labels=''.join(
+        f'<text class="curve-x-tick" x="{x_coord(n):.2f}" y="230" font-size="12" text-anchor="middle">{n}</text>'
+        for n in ticks
+    )
+    point=f'<circle id="current-design-point" cx="{x_coord(nr):.4f}" cy="{y_coord(abs(d_s)):.4f}" r="5" fill="#9d4017"><title>Current design: n_r = {nr:.0f}, |D_s| = {abs(d_s):.6g}</title></circle>'
+    svg=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" role="img" aria-label="Tolerable signed impact at calibrated risk 10 percent and current design">'
+         f'<path d="M55 25V210H525" fill="none" stroke="#49636b"/><polyline points="{points}" fill="none" stroke="#23685e" stroke-width="3"/>'
+         f'{point}{labels}<text x="270" y="258" text-anchor="middle">Reference group size (log scale)</text>'
+         '<text x="8" y="24">|D<tspan font-size="75%" dy="3">s</tspan><tspan dy="-3">|</tspan></text>'
+         f'<text x="4" y="{y_coord(ymax):.4f}" dominant-baseline="middle" font-size="12">{ymax:.3g}</text><text x="30" y="{y_coord(0):.4f}" dominant-baseline="middle" font-size="12">0</text></svg>')
     return ui.TagList(ui.HTML(svg),ui.tags.details(ui.tags.summary('View curve values'),ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(ui.HTML(x)) for x in ['Reference group size (n<sub>r</sub>)','Focal group size (n<sub>f</sub>)','Tolerable impact (D<sub>tol</sub>)']])),ui.tags.tbody(*[ui.tags.tr(ui.tags.td(n),ui.tags.td(max(2,round(n*nf/nr))),ui.tags.td(f'{v:.6g}')) for n,v in zip(ns,values)])),class_='table-scroll')))
 
 def interpretation(nr,nf,risk):
@@ -311,9 +342,11 @@ def server(input,output,session):
                             params[k].append(value)
                     params['alpha']=0.
                 params=validate_params(params)
+                if input.mode()=='json' and params['psi']!=1:
+                    raise ValueError(WEB_PSI_ERROR)
                 atomic(AUDIT/f'submission-{uuid4().hex}.json',dict(mode=input.mode(),params=params,nr=nr,nf=nf))
                 values=await asyncio.to_thread(evaluate,params,nr,nf)
-            chart=await asyncio.to_thread(curve_svg,nr,nf)
+            chart=await asyncio.to_thread(curve_svg,nr,nf,values['D_s'])
             state.set(dict(params=params,nr=int(nr),nf=int(nf),values=values,delta=delta,chart=chart))
             message.set('Calculation complete.')
         except Exception as exc:
@@ -328,7 +361,11 @@ def server(input,output,session):
         if result is None:
             msg=message()
             return ui.TagList(ui.div(msg,role='alert' if msg.startswith('Error:') else 'status',class_='error' if msg.startswith('Error:') else '',id='result-message'),ui.p('Unavailable until a calculation completes.',id='delta-status'))
-        rows=[ui.tags.tr(ui.tags.th(ui.HTML(label),scope='row'),ui.tags.td(f"{result['values'][k]:.6g}",id='metric-'+k),ui.tags.td(ui.HTML(meaning))) for k,(label,meaning) in METRICS.items()]
+        values=result['values']
+        rows=[ui.tags.tr(ui.tags.th(ui.HTML(label),scope='row'),ui.tags.td('not reported' if values[k] is None else f"{values[k]:.6g}",id='metric-'+k),ui.tags.td(ui.HTML(meaning))) for k,(label,meaning) in METRICS.items()]
+        warning=result['values']['diagnostics']['warning']
+        rows.append(ui.tags.tr(ui.tags.th('Approximation check',scope='row'),
+                                ui.tags.td(warning or 'Within the bounds of the validation grids (each dimension checked separately)',id='approximation-check',colspan=2)))
         delta=result['delta']
         if delta is None:
             rows.append(ui.tags.tr(ui.tags.th('Parameter uncertainty (delta interval)'),ui.tags.td('Unavailable: parameter files and manual entries have no observed information matrix.',id='delta-status')))
@@ -339,7 +376,8 @@ def server(input,output,session):
             for k in ['D_s','D_u','K','original','corrected']:
                 lo,hi=delta['outputs'][k]['interval']
                 rows.append(ui.tags.tr(ui.tags.th(ui.HTML('Parameter uncertainty for '+METRICS[k][0]+' (95% delta interval)')),ui.tags.td(f'[{lo:.6g}, {hi:.6g}]',id='delta-'+k),ui.tags.td(GLOSSARY['Delta interval'])))
-        return ui.TagList(ui.p(interpretation(result['nr'],result['nf'],result['values']['corrected']),id='result-message',role='status'),ui.div(ui.tags.table(ui.tags.caption('Score impact and approximate rejection risk'),ui.tags.tbody(*rows)),class_='table-scroll'))
+        note=ui.p(GROUP_D_U_NOTE,id='group-d-u-note') if values.get('D_u_note')==GROUP_D_U_NOTE else None
+        return ui.TagList(ui.p(interpretation(result['nr'],result['nf'],values['corrected']),id='result-message',role='status'),ui.div(ui.tags.table(ui.tags.caption('Score impact and approximate rejection risk'),ui.tags.tbody(*rows)),class_='table-scroll'),note)
 
     @render.ui
     def curve(): return state()['chart'] if state() else ui.p('Calculate to view the curve.')

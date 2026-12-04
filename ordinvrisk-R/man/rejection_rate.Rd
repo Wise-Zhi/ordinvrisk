@@ -1,10 +1,10 @@
 \name{rejection_rate}
 \alias{rejection_rate}
 \title{Select a Welch Rejection Approximation}
-\description{What is the baseline or corrected rejection probability under equal latent means? Selects one output of \code{evaluate}.}
+\description{What is the original or corrected rejection approximation under equal latent means? Selects one output of \code{evaluate}.}
 \usage{rejection_rate(params, n_r, n_f, method = "corrected")}
 \arguments{
-\item{params}{An ordinal parameter list; alpha is set to zero.}
+\item{params}{An ordinal parameter list as in \code{evaluate}, including optional \code{lambda_f}, \code{tau_f}, and \code{psi}. Alpha is set to zero.}
 \item{n_r}{The reference sample size, an integer at least two.}
 \item{n_f}{The focal sample size, an integer at least two.}
 \item{method}{The approximation to select: \code{"original"} or \code{"corrected"}.}}

@@ -2,7 +2,12 @@
 # Cross-platform reference calculation and comparison script (R, base-R JSON).
 
 FORMULA_KEYS <- c("D_s", "D_u", "K", "original", "corrected", "D_tol")
-PROB_KEYS <- c("K", "original", "corrected")
+DIAGNOSTIC_KEYS <- c("min_category_prob", "var_r", "var_f", "skew_r", "skew_f")
+POOLED_KEYS <- c("original", "rescaled", "edgeworth", "h", "df_effective")
+EXTRA_KEYS <- c("baseline", "delta_risk", paste0("diagnostics.", DIAGNOSTIC_KEYS),
+                paste0("pooled.", POOLED_KEYS))
+PROB_KEYS <- c("K", "original", "corrected", "baseline", "pooled.original",
+               "pooled.rescaled", "pooled.edgeworth", "diagnostics.min_category_prob")
 ABS_TOL <- 1e-9
 REL_TOL <- 1e-9
 REL_THRESHOLD <- 1e-6
@@ -219,13 +224,21 @@ compare_numeric_objs <- function(cur_obj, ref_obj) {
 to_r_params <- function(p) {
   tau_rows <- lapply(p$tau, function(r) as.numeric(unlist(r, use.names = FALSE)))
   tau_mat <- do.call(rbind, tau_rows)
-  list(
+  result <- list(
     lambda = as.numeric(unlist(p$lambda, use.names = FALSE)),
     tau = unname(tau_mat),
     theta_r = as.numeric(unlist(p$theta_r, use.names = FALSE)),
     theta_f = as.numeric(unlist(p$theta_f, use.names = FALSE)),
-    alpha = as.numeric(p$alpha)
+    alpha = as.numeric(p$alpha),
+    psi = if (is.null(p$psi)) 1 else as.numeric(p$psi)
   )
+  if (!is.null(p$lambda_f))
+    result$lambda_f <- as.numeric(unlist(p$lambda_f, use.names = FALSE))
+  if (!is.null(p$tau_f)) {
+    focal_rows <- lapply(p$tau_f, function(row) as.numeric(unlist(row, use.names = FALSE)))
+    result$tau_f <- unname(do.call(rbind, focal_rows))
+  }
+  result
 }
 
 compute_current <- function(inputs_path) {
@@ -236,14 +249,26 @@ compute_current <- function(inputs_path) {
   for (cs in inputs$cases) {
     cid <- cs$id
     p <- to_r_params(cs$params)
+    expanded <- isTRUE(cs$check_pooled)
     res <- tryCatch({
-      ev <- ordinvrisk::evaluate(p, n_r = as.numeric(cs$n_r), n_f = as.numeric(cs$n_f))
+      nr <- as.numeric(cs$n_r)
+      nf <- as.numeric(cs$n_f)
+      ev <- ordinvrisk::evaluate(p, n_r = nr, n_f = nf)
       out <- list()
       for (k in FORMULA_KEYS) out[[k]] <- as.numeric(ev[[k]])
+      if (expanded) {
+        if (is.na(out$D_u) && (p$psi != 1 || !is.null(p$lambda_f) || !is.null(p$tau_f)))
+          out$D_u <- "not_applicable"
+        pooled <- ordinvrisk::pooled_risk(p, nr, nf)
+        out <- c(out, ev[c("baseline", "delta_risk")],
+                 setNames(ev$diagnostics[DIAGNOSTIC_KEYS], paste0("diagnostics.", DIAGNOSTIC_KEYS)),
+                 setNames(pooled[POOLED_KEYS], paste0("pooled.", POOLED_KEYS)))
+      }
       out
     }, error = function(e) {
       out <- list(error = conditionMessage(e))
-      for (k in FORMULA_KEYS) out[[k]] <- "numerical_failure"
+      keys <- if (expanded) c(FORMULA_KEYS, EXTRA_KEYS) else FORMULA_KEYS
+      for (k in keys) out[[k]] <- "numerical_failure"
       out
     })
     formula_res[[cid]] <- res
@@ -373,7 +398,9 @@ compare_results <- function(current, reference, lavaan_ref = NULL) {
     cur_case <- current$formula[[cid]]
     ref_case <- reference$formula[[cid]]
     case_out <- list()
-    for (k in FORMULA_KEYS) {
+    expanded <- any(EXTRA_KEYS %in% c(names(cur_case), names(ref_case)))
+    keys <- if (expanded) c(FORMULA_KEYS, EXTRA_KEYS) else FORMULA_KEYS
+    for (k in keys) {
       if (!k %in% names(ref_case)) {
         return(list(report = list(error = paste("Reference missing key", k, "in case", cid), exit_code = 2L), code = 2L))
       }
@@ -381,6 +408,9 @@ compare_results <- function(current, reference, lavaan_ref = NULL) {
         return(list(report = list(error = paste("Current missing key", k, "in case", cid), exit_code = 2L), code = 2L))
       }
       entry <- compare_formula_value(k, cur_case[[k]], ref_case[[k]])
+      if (expanded && entry$status == "not_compared" && !identical(cur_case[[k]], ref_case[[k]])) {
+        entry$status <- "inconsistent"
+      }
       case_out[[k]] <- entry
       st <- entry$status
       if (st == "consistent") {

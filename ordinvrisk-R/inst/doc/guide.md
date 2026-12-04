@@ -3,22 +3,37 @@
 R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub Actions runners, R 4.6.2).
 
 Read the README first. These calculations describe total-score testing under
-equal latent means and unequal residual variances. They assume invariant
-loadings and thresholds, local independence, a probit link, normal latent
-variables, and unit latent variances.
+equal latent means. They assume local independence, a probit link, normal latent
+variables, and a unit reference latent variance. The packages support Welch and
+pooled-variance t tests. Supply optional focal `lambda_f` and `tau_f` in theta
+units. Each omitted key uses its reference counterpart. The effective focal
+loading is `lambda_f * sqrt(psi)`. D_u is available when both groups have the
+same loadings and thresholds and `psi` equals one.
+
+The Welch baseline replaces focal residual variances with reference residual
+variances and retains both groups' loadings and thresholds and the focal `psi`.
+`delta_risk` is corrected risk minus this baseline. Comparing the contribution
+of loadings or thresholds requires a separate counterfactual. For different
+group loadings or thresholds, the diagnostics report the minimum expected
+category count across items and groups. The preset warning bounds are [0.7, 1.3]
+for each focal-to-reference loading ratio and 0.4 for each absolute threshold
+difference divided by the reference response standard deviation.
 
 ## What is extracted from lavaan?
 
-The interface returns unstandardized loadings (`lambda`), thresholds (`tau`),
-reference and focal residual variances (`theta_r`, `theta_f`), focal latent mean
-(`alpha`), and category count (`C`). The reference mean must be zero. Threshold
+The interface returns unstandardized reference loadings (`lambda`) and
+thresholds (`tau`), their focal counterparts when they differ, both groups'
+residual variances (`theta_r`, `theta_f`), the focal latent mean (`alpha`), the
+focal latent variance (`psi`), and the category count (`C`). The reference mean
+must be zero and the reference latent variance must be one. Estimating focal
+`psi` requires at least one loading constrained equal across the groups. Threshold
 rows follow lavaan's indicator order; threshold columns follow t1, t2, and so
 on. No change of latent or residual units is performed. Use the complete model
 and data example in the README; a fit must satisfy every admission condition
 there before extraction is meaningful.
 
-With unit latent variance, the unscaled response covariance is
-lambda lambda' + diag(theta). Its diagonal gives response variances. Thresholds
+The unscaled response covariance in either group is
+psi lambda lambda' + diag(theta), using that group's values. Its diagonal gives response variances. Thresholds
 relative to the latent mean are tau - lambda alpha. lavaan's ordered implied
 covariance and thresholds are scaled: divide each response by its standard
 deviation before comparing them. In particular, the implied covariance diagonal
@@ -27,8 +42,8 @@ thresholds. Category probabilities use the normal CDF at adjacent scaled
 thresholds, with endpoints minus and plus infinity.
 
 `params_from_lavaan` preserves the fitted focal latent mean. In contrast,
-`risk_from_lavaan` evaluates residual-variance risk at alpha=0, with group sizes
-from the fitted model. These are different questions. WLSMV estimates and the
+`risk_from_lavaan` evaluates risk with alpha set to zero, using the fitted
+thresholds and group sizes. WLSMV estimates and the
 Python package's full-information estimates from the built-in fitter need not agree.
 
 ## Plan a calibration boundary

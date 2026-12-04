@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ordinvrisk"
-version = "0.1.0"
+version = "1.1.1"
 license = "MIT"
 authors = [{ name = "Jeehun Son" }]
 description = "Probit-normal ordinal total-score noninvariance risk"
@@ -12,7 +12,7 @@ requires-python = ">=3.12"
 dependencies = ["numpy", "scipy", "pandas"]
 
 [project.optional-dependencies]
-app = ["shiny==1.9.0"]
+app = ["shiny>=1.9"]
 test = ["pytest", "pytest-playwright", "playwright"]
 
 [tool.setuptools.packages.find]

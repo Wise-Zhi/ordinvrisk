@@ -1,0 +1,18 @@
+eta =~ c(NA,NA)*ITEM1 + c(NA,NA)*ITEM2 + c(NA,NA)*ITEM3 + c(NA,NA)*ITEM4 + c(NA,NA)*ITEM5
+eta ~ c(0,0)*1
+eta ~~ c(1,1)*eta
+ITEM1 ~ c(0,0)*1
+ITEM1 ~~ c(1,1)*ITEM1
+ITEM1 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+ITEM2 ~ c(0,0)*1
+ITEM2 ~~ c(1,1)*ITEM2
+ITEM2 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+ITEM3 ~ c(0,0)*1
+ITEM3 ~~ c(1,1)*ITEM3
+ITEM3 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+ITEM4 ~ c(0,0)*1
+ITEM4 ~~ c(1,1)*ITEM4
+ITEM4 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5
+ITEM5 ~ c(0,0)*1
+ITEM5 ~~ c(1,1)*ITEM5
+ITEM5 | c(NA,NA)*t1 + c(NA,NA)*t2 + c(NA,NA)*t3 + c(NA,NA)*t4 + c(NA,NA)*t5

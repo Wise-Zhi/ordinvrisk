@@ -1,0 +1,18 @@
+eta =~ c(NA,NA)*ITEM1 + c(NA,NA)*ITEM2 + c(NA,NA)*ITEM3 + c(NA,NA)*ITEM4 + c(NA,NA)*ITEM5
+eta ~ c(0,NA)*1
+eta ~~ c(1,1)*eta
+ITEM1 ~ c(0,0)*1
+ITEM1 ~~ c(1,NA)*ITEM1
+ITEM1 | c(th1_1,th1_1)*t1 + c(th1_2,th1_2)*t2 + c(th1_3,th1_3)*t3 + c(th1_4,th1_4)*t4 + c(th1_5,th1_5)*t5
+ITEM2 ~ c(0,0)*1
+ITEM2 ~~ c(1,NA)*ITEM2
+ITEM2 | c(th2_1,th2_1)*t1 + c(th2_2,th2_2)*t2 + c(th2_3,th2_3)*t3 + c(th2_4,th2_4)*t4 + c(th2_5,th2_5)*t5
+ITEM3 ~ c(0,0)*1
+ITEM3 ~~ c(1,NA)*ITEM3
+ITEM3 | c(th3_1,th3_1)*t1 + c(th3_2,th3_2)*t2 + c(th3_3,th3_3)*t3 + c(th3_4,th3_4)*t4 + c(th3_5,th3_5)*t5
+ITEM4 ~ c(0,0)*1
+ITEM4 ~~ c(1,NA)*ITEM4
+ITEM4 | c(th4_1,th4_1)*t1 + c(th4_2,th4_2)*t2 + c(th4_3,th4_3)*t3 + c(th4_4,th4_4)*t4 + c(th4_5,th4_5)*t5
+ITEM5 ~ c(0,0)*1
+ITEM5 ~~ c(1,NA)*ITEM5
+ITEM5 | c(th5_1,th5_1)*t1 + c(th5_2,th5_2)*t2 + c(th5_3,th5_3)*t3 + c(th5_4,th5_4)*t4 + c(th5_5,th5_5)*t5

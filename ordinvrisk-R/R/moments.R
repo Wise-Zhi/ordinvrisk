@@ -10,8 +10,8 @@ validate_params <- function(params) {
   if (!is.numeric(psi) || length(psi) != 1 || !is.null(dim(psi)) ||
       !is.finite(psi) || psi <= 0)
     stop("psi must be a finite positive scalar.")
-  lam <- params$lambda
-  tau <- params$tau
+  lam <- params[["lambda"]]
+  tau <- params[["tau"]]
   tr <- params$theta_r
   tf <- params$theta_f
   alpha <- params$alpha
@@ -34,8 +34,62 @@ validate_params <- function(params) {
   if (ncol(tau) > 1 && any(tau[, -1, drop = FALSE] -
       tau[, -ncol(tau), drop = FALSE] <= 0))
     stop("Thresholds for each item must be strictly increasing.")
-  list(lambda = lam, tau = tau, theta_r = tr, theta_f = tf,
-       alpha = as.numeric(alpha), psi = as.numeric(psi), C = ncol(tau) + 1L)
+  validated <- list(lambda = lam, tau = tau, theta_r = tr, theta_f = tf,
+                    alpha = as.numeric(alpha), psi = as.numeric(psi), C = ncol(tau) + 1L)
+  if ("lambda_f" %in% names(params)) {
+    lam_f <- params[["lambda_f"]]
+    if (!is.numeric(lam_f) || !is.null(dim(lam_f)) || length(lam_f) != length(lam))
+      stop("Focal lambda_f must be a numeric array with reference dimensions.")
+    if (any(!is.finite(lam_f))) stop("Focal lambda_f values must be finite.")
+    if (any(lam_f <= 0)) stop("Focal loadings (lambda_f) must be greater than zero.")
+    if (any(lam_f != lam)) validated$lambda_f <- lam_f
+  }
+  if ("tau_f" %in% names(params)) {
+    tau_f <- params[["tau_f"]]
+    if (!is.matrix(tau_f) || !is.numeric(tau_f) || !identical(dim(tau_f), dim(tau)))
+      stop("Focal tau_f must be a numeric array with reference dimensions.")
+    if (any(!is.finite(tau_f))) stop("Focal tau_f values must be finite.")
+    if (ncol(tau_f) > 1 && any(tau_f[, -1, drop = FALSE] <=
+        tau_f[, -ncol(tau_f), drop = FALSE]))
+      stop("Focal thresholds (tau_f) must be strictly increasing within each item.")
+    if (any(tau_f != tau)) validated$tau_f <- tau_f
+  }
+  validated
+}
+
+.group_specific <- function(p) {
+  "lambda_f" %in% names(p) || "tau_f" %in% names(p)
+}
+
+.focal_parameters <- function(p, scale_loading = TRUE) {
+  if ("lambda_f" %in% names(p)) p$lambda <- p[["lambda_f"]]
+  if ("tau_f" %in% names(p)) p$tau <- p[["tau_f"]]
+  if (scale_loading && p$psi != 1) p$lambda <- p$lambda * sqrt(p$psi)
+  p
+}
+
+params_from_standardized <- function(std_loading, thresholds, theta_ratio, psi = 1) {
+  if (!is.numeric(std_loading) || !is.null(dim(std_loading)) || !length(std_loading))
+    stop("std_loading must be a non-empty numeric vector.")
+  if (any(!is.finite(std_loading)) || any(std_loading <= 0) || any(std_loading >= 1))
+    stop("Each standardized loading must be strictly between 0 and 1.")
+  if (!is.matrix(thresholds) || !is.numeric(thresholds) ||
+      nrow(thresholds) != length(std_loading) || ncol(thresholds) < 1)
+    stop("thresholds must be a J by C-1 numeric matrix matching std_loading.")
+  if (!is.numeric(theta_ratio) || !is.null(dim(theta_ratio)) ||
+      length(theta_ratio) != length(std_loading))
+    stop("theta_ratio must be a numeric vector with the same length as std_loading.")
+  scale <- 1 / sqrt(1 - std_loading^2)
+  lam <- std_loading * scale
+  tau <- thresholds * scale
+  validate_params(list(
+    lambda = lam,
+    tau = tau,
+    theta_r = rep(1, length(std_loading)),
+    theta_f = theta_ratio,
+    alpha = 0,
+    psi = psi
+  ))
 }
 
 # Non-overlapping partials with the final half-even correction used by math.fsum.
@@ -121,14 +175,9 @@ total_score_moments <- function(params, group) {
   if (length(group) != 1 || !group %in% c("r", "f"))
     stop("group must be 'r' or 'f'.")
   theta <- if (group == "r") p$theta_r else p$theta_f
-  if (group == "r" || p$psi == 1) {
-    lam <- p$lambda
-    alpha <- if (group == "r") 0 else p$alpha
-  } else {
-    s <- sqrt(p$psi)
-    lam <- p$lambda * s
-    alpha <- p$alpha / s
-  }
+  if (group == "f") p <- .focal_parameters(p)
+  lam <- p$lambda
+  alpha <- if (group == "r") 0 else if (p$psi == 1) p$alpha else p$alpha / sqrt(p$psi)
   previous <- NULL
   for (nodes in c(32L, 64L, 128L, 256L, 512L, 1024L, 2048L, 4096L)) {
     q <- .quadrature(nodes)

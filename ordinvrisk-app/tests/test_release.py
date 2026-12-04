@@ -137,7 +137,9 @@ def test_documented_parameter_risk(example, params):
         path = Path(__file__).resolve().parents[1] / 'examples' / 'parameters.json'
         wrapped = json.loads(path.read_text(encoding='utf-8'))
         params, nr, nf = wrapped['params'], wrapped['n_r'], wrapped['n_f']
-    assert risk_dicts_close(evaluate(params, nr, nf), EXPECTED[example])
+    actual = evaluate(params, nr, nf)
+    assert risk_dicts_close({k: actual[k] for k in EXPECTED[example]}, EXPECTED[example])
+    assert 'baseline' in actual and 'delta_risk' in actual and 'diagnostics' in actual
 
 
 def test_documented_csv_risk(tmp_path):
@@ -150,4 +152,4 @@ def test_documented_csv_risk(tmp_path):
     data = pd.read_csv(inputs['bfi.csv'], index_col=0)
     fit = fit_m1(data, ['A1', 'A2', 'A3', 'A4', 'A5'], 'gender',
                  reference=1, keying=inputs['bfi_dictionary.csv'], work_dir=tmp_path)
-    assert risk_dicts_close(fit['risk'], EXPECTED_CSV_RISK)
+    assert risk_dicts_close({k: fit['risk'][k] for k in EXPECTED_CSV_RISK}, EXPECTED_CSV_RISK)
