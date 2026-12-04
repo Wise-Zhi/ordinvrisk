@@ -124,7 +124,7 @@ See `simulation/README.md` for the original studies 01–12, the second-edition 
 
 ## Tested platforms
 
-On macOS and Linux, lavaan robust fit statistics (scaled and robust chi-square, CFI, TLI, RMSEA) differed from the Windows reference by up to 3.6200674e-07 in relative terms; they are compared across platforms with a relative tolerance of 4e-06. Windows-to-Windows reruns use the original tolerance.
+On macOS and Linux, lavaan-derived quantities in the R simulation smoke outputs with Windows references of magnitude at least 1e-6 differed from those references by up to 0.000102190408 in relative terms and are compared with a relative tolerance of 0.001. Near-zero references use the original absolute tolerance of 1e-9. Windows-to-Windows reruns use the original tolerance.
 
 For the previous edition of this repository, GitHub Actions tested `windows-latest`, `ubuntu-latest`, and `macos-latest` runners (Python 3.12, R 4.6.2) using `.github/workflows/cross-platform.yml`: Python package tests, `R CMD check` of the R package with and without `lavaan`, replay of the 236 numerical summaries in that edition's Windows reference (236 of 236 within 1e-9), a reduced-scale smoke run of the simulation code, and a Python–R cross-language comparison. Closed-form results agreed with the Windows reference to within 2e-13 (relative) on all three platforms; the built-in model fitter uses numerical optimization, so its estimates differed slightly across platforms (parameters by up to 3e-7, the resulting risk by up to 5e-9).
 

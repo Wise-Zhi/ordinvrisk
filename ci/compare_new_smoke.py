@@ -129,16 +129,21 @@ def compare_field(key, expected, observed, shared, relative_tol):
     if not (math.isfinite(expected) and math.isfinite(observed)):
         return row
     absolute = abs(observed - expected)
-    difference = absolute / abs(expected) if expected else absolute
-    return {**row, "rel_diff": difference if expected else None, "tolerance": relative_tol,
-            "status": "consistent" if difference <= relative_tol else "inconsistent"}
+    if abs(expected) < shared.REL_REF_MIN:
+        return {**row, "rel_diff": None, "tolerance": shared.ABS_TOL,
+                "status": "consistent" if absolute <= shared.ABS_TOL else "inconsistent"}
+    relative = absolute / abs(expected)
+    return {**row, "rel_diff": relative, "tolerance": relative_tol,
+            "status": "consistent" if relative <= relative_tol else "inconsistent"}
 
 
-def compare(reference, actual, shared, field_tolerances):
+def compare(reference, actual, shared, relative_tol=None, field_patterns=()):
     expected = shared.flatten_json(reference)
     observed = shared.flatten_json(actual)
-    rows = {key: compare_field(key, expected[key], observed[key], shared, field_tolerances.get(key))
-            for key in sorted(expected.keys() & observed.keys())}
+    rows = {}
+    for key in sorted(expected.keys() & observed.keys()):
+        tolerance = relative_tol if any(pattern.fullmatch(key) for pattern in field_patterns) else None
+        rows[key] = compare_field(key, expected[key], observed[key], shared, tolerance)
     missing = sorted(expected.keys() - observed.keys())
     extra = sorted(observed.keys() - expected.keys())
     failed = [key for key, row in rows.items() if row["status"] != "consistent"]
@@ -155,15 +160,15 @@ def main():
     parser.add_argument("--platform", choices=("Windows", "Linux", "macOS"), default="Windows")
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("smoke_tolerances.json"))
     args = parser.parse_args()
-    field_tolerances = {}
-    if args.platform in ("Linux", "macOS") and "s15" in args.study:
-        cross_platform = read_json(args.config)["study15_cross_platform"]
+    relative_tol = None
+    field_rules = []
+    if args.platform in ("Linux", "macOS") and {"s15", "s17", "s18", "s19"}.intersection(args.study):
+        cross_platform = read_json(args.config)["lavaan_cross_platform"]
         relative_tol = cross_platform["relative_tolerance"]
-        if relative_tol is not None:
-            if not 0 < relative_tol <= 1e-5:
-                raise ValueError("Invalid Study 15 cross-platform relative tolerance")
-            field_tolerances = {file: dict.fromkeys(keys, relative_tol)
-                                for file, keys in cross_platform["fields"].items()}
+        if relative_tol is not None and not 0 < relative_tol <= 1e-3:
+            raise ValueError("Invalid lavaan cross-platform relative tolerance")
+        field_rules = [(re.compile(rule["file"]), re.compile(rule["pattern"]))
+                       for rule in cross_platform["fields"]]
 
     spec = importlib.util.spec_from_file_location(
         "legacy_smoke_comparison", Path(__file__).resolve().with_name("compare_smoke.py"))
@@ -175,8 +180,9 @@ def main():
             rel = f"{study}/{name}"
             try:
                 reference = read_json(args.reference_dir / (rel + ".json"))
+                field_patterns = [pattern for file, pattern in field_rules if file.fullmatch(rel)]
                 results[rel] = compare(reference, read_output(args.actual_dir / rel), shared,
-                                       field_tolerances.get(rel, {}))
+                                       relative_tol, field_patterns)
             except (OSError, ValueError) as error:
                 results[rel] = {"passed": False, "error": str(error)}
     passed = all(row["passed"] for row in results.values())

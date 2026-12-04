@@ -1,56 +1,72 @@
 {
-  "study15_cross_platform": {
-    "relative_tolerance": 4e-06,
-    "fields": {
-      "s15/lavaan_lrt.csv": [
-        "[0].chisq_diff",
-        "[1].chisq_diff",
-        "[1].p",
-        "[2].chisq_diff",
-        "[2].p",
-        "[3].chisq_diff",
-        "[4].chisq_diff"
-      ],
-      "s15/lavaan_models.csv": [
-        "[0].cfi.robust",
-        "[0].cfi.scaled",
-        "[0].chisq.scaled",
-        "[0].rmsea.ci.lower.robust",
-        "[0].rmsea.ci.lower.scaled",
-        "[0].rmsea.ci.upper.robust",
-        "[0].rmsea.ci.upper.scaled",
-        "[0].rmsea.robust",
-        "[0].rmsea.scaled",
-        "[0].tli.robust",
-        "[0].tli.scaled",
-        "[1].cfi.robust",
-        "[1].chisq.scaled",
-        "[1].rmsea.ci.lower.robust",
-        "[1].rmsea.ci.upper.robust",
-        "[1].rmsea.robust",
-        "[1].tli.robust",
-        "[2].cfi.robust",
-        "[2].chisq.scaled",
-        "[2].rmsea.ci.lower.robust",
-        "[2].rmsea.ci.upper.robust",
-        "[2].rmsea.robust",
-        "[3].cfi.robust",
-        "[3].chisq.scaled",
-        "[3].rmsea.ci.lower.robust",
-        "[3].rmsea.ci.upper.robust",
-        "[3].rmsea.robust",
-        "[4].cfi.robust",
-        "[4].chisq.scaled",
-        "[4].rmsea.ci.lower.robust",
-        "[4].rmsea.ci.upper.robust",
-        "[4].rmsea.robust",
-        "[5].cfi.robust",
-        "[5].chisq.scaled",
-        "[5].rmsea.ci.lower.robust",
-        "[5].rmsea.ci.upper.robust",
-        "[5].rmsea.robust"
-      ]
-    },
-    "reason": "Allow the measured lavaan WLSMV differences against the Windows reference on macOS and Linux. The relative threshold is rounded up from ten times the largest calibration difference among the listed fields. Windows keeps the original comparison."
+  "lavaan_cross_platform": {
+    "relative_tolerance": 0.001,
+    "fields": [
+      {
+        "file": "s15/lavaan_models.csv",
+        "pattern": "\\[\\d+\\]\\.(?:chisq\\.scaled|pvalue\\.scaled|(?:cfi|tli)\\.(?:scaled|robust)|rmsea(?:\\.ci\\.(?:lower|upper))?\\.(?:scaled|robust)|srmr)"
+      },
+      {
+        "file": "s15/lavaan_lrt.csv",
+        "pattern": "\\[\\d+\\]\\.(?:chisq_diff|p|cfi_diff|rmsea_diff)"
+      },
+      {
+        "file": "s17/(Aw|B|Bpsi)_[12]_parameters.csv",
+        "pattern": "\\[\\d+\\]\\.(?:lambda|theta|intercept|psi|alpha|tau[1-5])"
+      },
+      {
+        "file": "s17/(Aw|B)_[12](_negative)?_(cov|th|delta).csv",
+        "pattern": "\\[\\d+\\]\\.(?:mapped|lavaan)"
+      },
+      {
+        "file": "s17/(Aw|B)_[12](_negative)?_mapping.csv",
+        "pattern": "\\[\\d+\\]\\.(?:alpha|psi|cov_max|th_max|delta_max)"
+      },
+      {
+        "file": "s17/score_[12].csv",
+        "pattern": "\\[\\d+\\]\\.(?:X2(?:\\.scaled)?|p\\.value(?:\\.scaled)?)"
+      },
+      {
+        "file": "s17/fit_summary.csv",
+        "pattern": "\\[\\d+\\]\\.(?:chisq\\.scaled|pvalue\\.scaled|cfi\\.robust|tli\\.robust|rmsea(?:\\.ci\\.(?:lower|upper))?\\.robust|srmr)"
+      },
+      {
+        "file": "s17/lrt_M[03].csv",
+        "pattern": "\\[\\d+\\]\\.(?:AIC|BIC|Chisq|Chisq diff|RMSEA|Pr\\(>Chisq\\))"
+      },
+      {
+        "file": "s17/negative_swapped_labels.csv",
+        "pattern": "\\[\\d+\\]\\.(?:chi|chi_swapped|alpha|alpha_swapped)"
+      },
+      {
+        "file": "s17/scenario_parameters.json",
+        "pattern": "scenarios\\.(?:Aw\\.[rf]|B\\.[rf]|Bpsi\\.[rf]|D\\.[rf]|C\\.[rf])\\.(?:lambda\\[\\d+\\]|tau\\[\\d+\\]\\[\\d+\\]|psi|fitted_alpha)|scenarios\\.(?:Aw\\.[rf]|B\\.[rf]|Bpsi\\.[rf]|D\\.r|C\\.r)\\.theta\\[\\d+\\]"
+      },
+      {
+        "file": "s17/analytic.json",
+        "pattern": "(?:Aw|B|Bpsi|D|C)\\.(?:[rf]\\.(?:mean|variance|k3)|D_s|original|corrected)"
+      },
+      {
+        "file": "s17/section_3_3.json",
+        "pattern": "Aw_public\\.(?:D_s|D_u|K|original|corrected|D_tol|baseline|delta_risk|diagnostics\\.(?:min_category_prob|var_r|var_f|skew_r|skew_f|E_min))|Aw_abs_diff\\.(?:original|corrected)|B\\.[rf]\\.(?:public_zero_based|per_group|swapped|abs_diff|swapped_abs_diff)\\.(?:mean|variance|k3)"
+      },
+      {
+        "file": "s17/mc_counts.json",
+        "pattern": "section_4_2\\.asymmetric\\.[rf]\\.(?:(?:probability|lower|upper)\\[\\d+\\]|mean_abs_se|variance_abs_se)"
+      },
+      {
+        "file": "s18/records.json",
+        "pattern": "\\[\\d+\\]\\.(?:params\\.[^.]+|D_s|corrected|interval_lower|interval_upper|interval_se)"
+      },
+      {
+        "file": "s18/summary.json",
+        "pattern": "\\[\\d+\\]\\.(?:parameter_bias_by_type\\.[^.]+\\.(?:mean_bias|rmse|max_abs_bias|max_abs_param_mean_bias)|parameter_bias_per_param\\.[^.]+\\.(?:mean_est|mean_bias|rmse|max_abs_bias)|risk\\.(?:mean_corrected|sd_corrected|mean_D_s|bias_i|rmse_i|bias_ii|rmse_ii)|interval\\.mean_width)"
+      },
+      {
+        "file": "s19/condition_01/records.json",
+        "pattern": "\\[\\d+\\]\\.(?:D1\\.(?:point|lower|upper|se_g)|D2\\.(?:point|lower|upper|c|v|tr_HV|tr_HV2)|PS\\.(?:point|lower|upper)|l_regression\\.(?:(?:pkg_interval|d1_interval)\\[\\d+\\]|max_abs_diff)|hessian_check\\.(?:tr_HV2?_[12]e4|rel_diff_tr_HV2?))"
+      }
+    ],
+    "reason": "The largest relative difference against Windows in CI run 6 R simulation smoke outputs on macOS and Linux was 0.000102190408 among the listed lavaan-derived fields with absolute reference at least 1e-6. The tolerance is five times that maximum rounded up to the next 1, 2 or 5 times a power of ten. References smaller than 1e-6 in absolute value use the original absolute tolerance of 1e-9. Windows uses the original comparison."
   }
 }
