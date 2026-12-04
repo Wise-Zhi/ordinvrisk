@@ -30,7 +30,7 @@ Tested with:
 - `pandas` 3.0.1
 - `matplotlib` 3.11.2
 
-Platform note: For this updated edition (607 numerical summaries), exact replay has been run on Windows only (verified byte-for-byte across two clean runs and checked against `reference_windows_numbers.csv` with `ci/compare_numbers.py`). Exact replay on macOS and Linux will be executed by the repository's GitHub Actions workflow after push and has not yet been run for this edition. The earlier three-platform replay (Windows, macOS, and Linux via GitHub Actions, 236 of 236 numbers within 1e-9) applies to the previous edition. Archived WLSMV results in `results/bfi/` were produced with `lavaan` 0.7-3 under R 4.6.2, and `data/bfi.csv` comes from `psychTools` 2.6.4. Keep the repository layout intact, including `ordinvrisk-app/`, when running the recomputation. The script uses the standard library and the packages listed above.
+Platform note: For this updated edition (607 numerical summaries), exact replay was verified byte-for-byte across two clean runs on Windows, and the repository's GitHub Actions workflow recomputed all 607 summaries on Windows, macOS and Linux runners (Python 3.12); all 607 agreed with `reference_windows_numbers.csv` within the 1e-9 tolerance of `ci/compare_numbers.py`. The earlier three-platform replay (Windows, macOS, and Linux via GitHub Actions, 236 of 236 numbers within 1e-9) applies to the previous edition. Archived WLSMV results in `results/bfi/` were produced with `lavaan` 0.7-3 under R 4.6.2, and `data/bfi.csv` comes from `psychTools` 2.6.4. Keep the repository layout intact, including `ordinvrisk-app/`, when running the recomputation. The script uses the standard library and the packages listed above.
 
 ## How to Run
 

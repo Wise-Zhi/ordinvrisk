@@ -4,7 +4,7 @@ This package contains the cleaned simulation, analytic approximation, calibratio
 
 ## Platform Verification Notice
 
-The original full-scale studies were run on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1). The first edition's reduced-scale runs of studies 02, 03, 04 and 06 agreed with the Windows references on Windows, macOS and Linux. In this edition, studies 13–19 and both compiled risk interfaces have been exercised on Windows only. Linux and macOS checks for these additions are scheduled by `.github/workflows/cross-platform.yml` after push.
+The original full-scale studies were run on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1). The first edition's reduced-scale runs of studies 02, 03, 04 and 06 agreed with the Windows references on Windows, macOS and Linux. In this edition, reduced-scale runs of studies 13–19 were executed on Windows, macOS and Linux by `.github/workflows/cross-platform.yml` (study 19 with the R backend), and both compiled risk interfaces passed fixed-point checks on all three platforms. Study 14 is checked for completion only; the other outputs are compared with the Windows references (tolerances in the root README).
 
 ## Directory Layout
 
@@ -42,7 +42,7 @@ python -B code/studies/study_11_plugin_coverage.py --out out/s11 --max-condition
 python -B code/studies/study_12_param_recovery.py --out out/s12 --shape-ids 0 --rep-indices 0 --n-starts 3
 ```
 
-### bash (macOS / Linux — studies 02, 03, 04, and 06 runtime-tested at reduced scale on macOS and Linux in `.github/workflows/cross-platform.yml`; remaining studies statically inspected only)
+### bash (macOS / Linux — studies 02, 03, 04, 06 and 13–19 runtime-tested at reduced scale on macOS and Linux in `.github/workflows/cross-platform.yml`; the remaining studies were not run on macOS or Linux)
 
 ```bash
 python3 -B code/studies/study_01_worst_case.py --out out/s01 --max-conditions 2 --replications 100
