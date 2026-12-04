@@ -1,0 +1,62 @@
+[
+  {
+    "model": "M0",
+    "n_r": 896,
+    "n_f": 1813,
+    "fit_check": "",
+    "chisq.scaled": 138.471227277405,
+    "df.scaled": 10,
+    "pvalue.scaled": 0,
+    "cfi.robust": 0.96163799740839,
+    "tli.robust": 0.923275994816781,
+    "rmsea.robust": 0.095092513509822,
+    "rmsea.ci.lower.robust": 0.0806176003220133,
+    "rmsea.ci.upper.robust": 0.110320456961274,
+    "srmr": 0.0364898075311584
+  },
+  {
+    "model": "M3",
+    "n_r": 896,
+    "n_f": 1813,
+    "fit_check": "",
+    "chisq.scaled": 167.471218962702,
+    "df.scaled": 34,
+    "pvalue.scaled": 0,
+    "cfi.robust": 0.967753367727803,
+    "tli.robust": 0.981031392781061,
+    "rmsea.robust": 0.0997382303093635,
+    "rmsea.ci.lower.robust": 0.0835560030826292,
+    "rmsea.ci.upper.robust": 0.116803822136644,
+    "srmr": 0.0390294087804904
+  },
+  {
+    "model": "B",
+    "n_r": 896,
+    "n_f": 1813,
+    "fit_check": "",
+    "chisq.scaled": 119.792679048232,
+    "df.scaled": 24,
+    "pvalue.scaled": 1.0547118733939e-14,
+    "cfi.robust": 0.963864618669505,
+    "tli.robust": 0.969887182224587,
+    "rmsea.robust": 0.0987416673663414,
+    "rmsea.ci.lower.robust": 0.0834026177621892,
+    "rmsea.ci.upper.robust": 0.114891239755279,
+    "srmr": 0.0373146801853531
+  },
+  {
+    "model": "Bpsi",
+    "n_r": 896,
+    "n_f": 1813,
+    "fit_check": "",
+    "chisq.scaled": 160.837735001784,
+    "df.scaled": 23,
+    "pvalue.scaled": 0,
+    "cfi.robust": 0.96425554922307,
+    "tli.robust": 0.968917868889626,
+    "rmsea.robust": 0.104194106843344,
+    "rmsea.ci.lower.robust": 0.087331559789493,
+    "rmsea.ci.upper.robust": 0.121991002506036,
+    "srmr": 0.0372671163722766
+  }
+]

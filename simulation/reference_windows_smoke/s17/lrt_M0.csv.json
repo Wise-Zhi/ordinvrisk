@@ -1,0 +1,24 @@
+[
+  {
+    "model": "fits[[model]]",
+    "Df": 10,
+    "AIC": null,
+    "BIC": null,
+    "Chisq": 72.2178301876459,
+    "Chisq diff": null,
+    "RMSEA": null,
+    "Df diff": null,
+    "Pr(>Chisq)": null
+  },
+  {
+    "model": "b",
+    "Df": 24,
+    "AIC": null,
+    "BIC": null,
+    "Chisq": 99.8234204370189,
+    "Chisq diff": 29.7871368021,
+    "RMSEA": 0.0267858338861589,
+    "Df diff": 14,
+    "Pr(>Chisq)": 0.0081637466331242
+  }
+]

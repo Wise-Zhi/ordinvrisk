@@ -1,0 +1,13 @@
+{
+  "R": 4,
+  "counts": {
+    "Aw": 0
+  },
+  "pair": {
+    "B_only": 0,
+    "C_only": 0,
+    "both": 0,
+    "neither": 0
+  },
+  "diagnostics": {}
+}

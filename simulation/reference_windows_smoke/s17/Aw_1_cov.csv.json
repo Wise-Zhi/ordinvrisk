@@ -1,0 +1,152 @@
+[
+  {
+    "row_item": "A1",
+    "column_item": "A1",
+    "mapped": 1,
+    "lavaan": 1
+  },
+  {
+    "row_item": "A2",
+    "column_item": "A1",
+    "mapped": 0.292133813937102,
+    "lavaan": 0.292133813937102
+  },
+  {
+    "row_item": "A3",
+    "column_item": "A1",
+    "mapped": 0.350467743001047,
+    "lavaan": 0.350467743001047
+  },
+  {
+    "row_item": "A4",
+    "column_item": "A1",
+    "mapped": 0.223581170055367,
+    "lavaan": 0.223581170055367
+  },
+  {
+    "row_item": "A5",
+    "column_item": "A1",
+    "mapped": 0.285558542294925,
+    "lavaan": 0.285558542294925
+  },
+  {
+    "row_item": "A1",
+    "column_item": "A2",
+    "mapped": 0.292133813937102,
+    "lavaan": 0.292133813937102
+  },
+  {
+    "row_item": "A2",
+    "column_item": "A2",
+    "mapped": 1,
+    "lavaan": 1
+  },
+  {
+    "row_item": "A3",
+    "column_item": "A2",
+    "mapped": 0.586320532936216,
+    "lavaan": 0.586320532936216
+  },
+  {
+    "row_item": "A4",
+    "column_item": "A2",
+    "mapped": 0.374043641388628,
+    "lavaan": 0.374043641388628
+  },
+  {
+    "row_item": "A5",
+    "column_item": "A2",
+    "mapped": 0.4777296628476,
+    "lavaan": 0.4777296628476
+  },
+  {
+    "row_item": "A1",
+    "column_item": "A3",
+    "mapped": 0.350467743001047,
+    "lavaan": 0.350467743001047
+  },
+  {
+    "row_item": "A2",
+    "column_item": "A3",
+    "mapped": 0.586320532936216,
+    "lavaan": 0.586320532936216
+  },
+  {
+    "row_item": "A3",
+    "column_item": "A3",
+    "mapped": 1,
+    "lavaan": 1
+  },
+  {
+    "row_item": "A4",
+    "column_item": "A3",
+    "mapped": 0.448733506794903,
+    "lavaan": 0.448733506794903
+  },
+  {
+    "row_item": "A5",
+    "column_item": "A3",
+    "mapped": 0.5731237834005,
+    "lavaan": 0.5731237834005
+  },
+  {
+    "row_item": "A1",
+    "column_item": "A4",
+    "mapped": 0.223581170055367,
+    "lavaan": 0.223581170055367
+  },
+  {
+    "row_item": "A2",
+    "column_item": "A4",
+    "mapped": 0.374043641388628,
+    "lavaan": 0.374043641388628
+  },
+  {
+    "row_item": "A3",
+    "column_item": "A4",
+    "mapped": 0.448733506794903,
+    "lavaan": 0.448733506794903
+  },
+  {
+    "row_item": "A4",
+    "column_item": "A4",
+    "mapped": 1,
+    "lavaan": 1
+  },
+  {
+    "row_item": "A5",
+    "column_item": "A4",
+    "mapped": 0.365624764727234,
+    "lavaan": 0.365624764727234
+  },
+  {
+    "row_item": "A1",
+    "column_item": "A5",
+    "mapped": 0.285558542294925,
+    "lavaan": 0.285558542294925
+  },
+  {
+    "row_item": "A2",
+    "column_item": "A5",
+    "mapped": 0.4777296628476,
+    "lavaan": 0.4777296628476
+  },
+  {
+    "row_item": "A3",
+    "column_item": "A5",
+    "mapped": 0.5731237834005,
+    "lavaan": 0.5731237834005
+  },
+  {
+    "row_item": "A4",
+    "column_item": "A5",
+    "mapped": 0.365624764727234,
+    "lavaan": 0.365624764727234
+  },
+  {
+    "row_item": "A5",
+    "column_item": "A5",
+    "mapped": 1,
+    "lavaan": 1
+  }
+]

@@ -668,19 +668,43 @@ jobs:
           python -B simulation/code/cpp/build_risk_core.py --out results_r_smoke/build
           python -B ci/compare_risk_core.py --build-dir results_r_smoke/build --out results_r_smoke/risk_core.json
 
-      - name: Run new R-backed simulation smoke commands
+      - name: Run R-backed simulation smoke s15
+        if: always()
         shell: bash
         run: |
-          (cd simulation && python -B code/studies/study_15_multigroup_invariance.py --out ../results_r_smoke/smoke_out/s15 --max-conditions 1 --replications 4)
-          (cd simulation && python -B code/studies/study_17_agreeableness_alternative_models.py --out ../results_r_smoke/smoke_out/s17 --smoke --replications 4)
-          (cd simulation && python -B code/studies/study_18_lavaan_plugin_coverage.py --out ../results_r_smoke/smoke_out/s18 --max-conditions 1 --replications 1)
-          (cd simulation && python -B code/studies/study_19_interval_comparison.py --out ../results_r_smoke/smoke_out/s19 --start-condition 1 --max-conditions 1 --replications 1)
+          set -o pipefail
+          mkdir -p results_r_smoke/logs
+          (cd simulation && python -B code/studies/study_15_multigroup_invariance.py --out ../results_r_smoke/smoke_out/s15 --max-conditions 1 --replications 4) 2>&1 | tee results_r_smoke/logs/s15.log
+
+      - name: Run R-backed simulation smoke s17
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results_r_smoke/logs
+          (cd simulation && python -B code/studies/study_17_agreeableness_alternative_models.py --out ../results_r_smoke/smoke_out/s17 --smoke --replications 4) 2>&1 | tee results_r_smoke/logs/s17.log
+
+      - name: Run R-backed simulation smoke s18
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results_r_smoke/logs
+          (cd simulation && python -B code/studies/study_18_lavaan_plugin_coverage.py --out ../results_r_smoke/smoke_out/s18 --max-conditions 1 --replications 1) 2>&1 | tee results_r_smoke/logs/s18.log
+
+      - name: Run R-backed simulation smoke s19
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results_r_smoke/logs
+          (cd simulation && python -B code/studies/study_19_interval_comparison.py --out ../results_r_smoke/smoke_out/s19 --start-condition 1 --max-conditions 1 --replications 1) 2>&1 | tee results_r_smoke/logs/s19.log
 
       - name: Compare R-backed smoke outputs
         if: always()
         shell: bash
         run: |
-          python -B ci/compare_new_smoke.py --study s15 s18 s19 --reference-dir simulation/reference_windows_smoke --actual-dir results_r_smoke/smoke_out --out results_r_smoke/compare_new_smoke.json
+          python -B ci/compare_new_smoke.py --study s15 s17 s18 s19 --platform "$RUNNER_OS" --reference-dir simulation/reference_windows_smoke --actual-dir results_r_smoke/smoke_out --out results_r_smoke/compare_new_smoke.json
 
       - name: Upload R simulation and risk core results
         if: always()
@@ -691,3 +715,4 @@ jobs:
             results_r_smoke/*.json
             results_r_smoke/*.csv
             results_r_smoke/smoke_out/
+            results_r_smoke/logs/

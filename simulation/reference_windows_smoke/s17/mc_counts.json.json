@@ -1,0 +1,92 @@
+{
+  "counts": {
+    "Aw": {
+      "R": 4,
+      "rejected": 0,
+      "rate": 0.0,
+      "interval": [
+        0.0,
+        0.6238797470192704
+      ],
+      "corrected_inside": true
+    },
+    "B": {
+      "R": 4,
+      "rejected": 1,
+      "rate": 0.25,
+      "interval": [
+        0.030065595548953106,
+        0.7818742779606822
+      ],
+      "corrected_inside": true
+    },
+    "C": {
+      "R": 4,
+      "rejected": 1,
+      "rate": 0.25,
+      "interval": [
+        0.030065595548953106,
+        0.7818742779606822
+      ],
+      "corrected_inside": true
+    },
+    "D": {
+      "R": 4,
+      "rejected": 0,
+      "rate": 0.0,
+      "interval": [
+        0.0,
+        0.6238797470192704
+      ],
+      "corrected_inside": true
+    },
+    "Bpsi": {
+      "R": 4,
+      "rejected": 1,
+      "rate": 0.25,
+      "interval": [
+        0.030065595548953106,
+        0.7818742779606822
+      ],
+      "corrected_inside": true
+    },
+    "published": {
+      "R": 4,
+      "rejected": 0,
+      "rate": 0.0,
+      "interval": [
+        0.0,
+        0.6238797470192704
+      ]
+    }
+  },
+  "paired": {
+    "B_only": 0,
+    "C_only": 0,
+    "both": 1,
+    "neither": 3,
+    "estimate": 0.0,
+    "se": 0.0
+  },
+  "complete": {
+    "Aw": true,
+    "B": true,
+    "Bpsi": true,
+    "C": true,
+    "D": true,
+    "published": true
+  },
+  "section_4_2": {
+    "symmetric": {
+      "status": "pass",
+      "difference": 0.0,
+      "limit": 0.0,
+      "our_rate": 0.0,
+      "public_rate": 0.0
+    },
+    "asymmetric": {
+      "status": "missing"
+    },
+    "eligible": false
+  }
+}

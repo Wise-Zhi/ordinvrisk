@@ -1,0 +1,89 @@
+{
+  "matches": true,
+  "Aw_public": {
+    "D_s": -0.01566901888140443,
+    "D_u": 0.021423882723386103,
+    "K": 0.06701785506998618,
+    "original": 0.06701958938658995,
+    "corrected": 0.06795989237446168,
+    "D_tol": 0.026649668233464967,
+    "baseline": 0.05000000000000001,
+    "delta_risk": 0.017959892374461668,
+    "diagnostics": {
+      "clipped": false,
+      "min_category_prob": 0.027272419003192883,
+      "var_r": 23.17762250258474,
+      "var_f": 23.241692926107998,
+      "skew_r": -0.613594769130482,
+      "skew_f": -0.5898228555860902,
+      "in_validated_range": false,
+      "out_of_range": [
+        "sample_size_ratio=0.494208 < 0.5",
+        "max(std_loading)=0.838688 > 0.707107"
+      ],
+      "warning": "Analytic approximation may be inaccurate (tail probability clipped or input outside the validated range); verify with mc_check()."
+    }
+  },
+  "Aw_abs_diff": {
+    "original": 0.0,
+    "corrected": 0.0
+  },
+  "B": {
+    "r": {
+      "public_zero_based": {
+        "mean": 16.895373782744436,
+        "variance": 21.984118626994327,
+        "k3": -61.528928101758005
+      },
+      "per_group": {
+        "mean": 16.895373782744436,
+        "variance": 21.984118626994256,
+        "k3": -61.528928101758005
+      },
+      "swapped": {
+        "mean": 16.89278242036551,
+        "variance": 22.374826834191033,
+        "k3": -63.18963570237909
+      },
+      "abs_diff": {
+        "mean": 0.0,
+        "variance": 7.105427357601002e-14,
+        "k3": 0.0
+      },
+      "swapped_abs_diff": {
+        "mean": 0.0025913623789257656,
+        "variance": 0.39070820719670607,
+        "k3": 1.6607076006210875
+      }
+    },
+    "f": {
+      "public_zero_based": {
+        "mean": 17.183156407711756,
+        "variance": 23.128267709268677,
+        "k3": -70.06824308318458
+      },
+      "per_group": {
+        "mean": 17.183156407711756,
+        "variance": 23.128267709268613,
+        "k3": -70.06824308318458
+      },
+      "swapped": {
+        "mean": 17.187800953732413,
+        "variance": 22.744075966050847,
+        "k3": -68.00433151902394
+      },
+      "abs_diff": {
+        "mean": 0.0,
+        "variance": 6.394884621840902e-14,
+        "k3": 0.0
+      },
+      "swapped_abs_diff": {
+        "mean": 0.004644546020657003,
+        "variance": 0.3841917432178299,
+        "k3": 2.063911564160648
+      }
+    }
+  },
+  "B_matches": true,
+  "swapped_detected": true
+}

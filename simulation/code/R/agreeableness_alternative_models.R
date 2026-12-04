@@ -42,7 +42,10 @@ m3_syntax <- syntax_for("M3")
 m3 <- fit_one(m3_syntax, data)
 m3_stats <- stats(m3)
 print(m3_stats, digits = 16)
-stopifnot(abs(m3_stats[["chisq.scaled"]] - 167.471218962702) <= 1e-6, m3_stats[["df.scaled"]] == 34)
+ref <- 167.471218962702
+tol <- 4e-06
+stopifnot(abs(m3_stats[["chisq.scaled"]] - ref) <= tol * abs(ref),
+          m3_stats[["df.scaled"]] == 34)
 stopifnot(identical(as.integer(lavInspect(m3, "nobs")), n_expected),
           identical(lavInspect(m3, "group.label"), c("1", "2")))
 

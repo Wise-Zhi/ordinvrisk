@@ -1,0 +1,18 @@
+[
+  {
+    "round": 1,
+    "item": "A1",
+    "parameter": "th1_5",
+    "lhs": ".p14.",
+    "rhs": ".p61.",
+    "status": "released"
+  },
+  {
+    "round": 2,
+    "item": "A4",
+    "parameter": "th4_5",
+    "lhs": ".p35.",
+    "rhs": ".p82.",
+    "status": "released"
+  }
+]

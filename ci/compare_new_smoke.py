@@ -4,6 +4,7 @@ import argparse
 import csv
 import importlib.util
 import json
+import math
 from pathlib import Path
 import re
 
@@ -12,6 +13,60 @@ FILES = {
     "s13": ("cells.json", "metrics.json"),
     "s15": ("hard_conditions.json", "lavaan_lrt.csv", "lavaan_models.csv"),
     "s16": ("failure_diagnostics.json",),
+    "s17": (
+        "Aw_000000.request.json",
+        "Aw_000000.result.json",
+        "Aw_1_cov.csv",
+        "Aw_1_delta.csv",
+        "Aw_1_mapping.csv",
+        "Aw_1_parameters.csv",
+        "Aw_1_th.csv",
+        "Aw_2_cov.csv",
+        "Aw_2_delta.csv",
+        "Aw_2_mapping.csv",
+        "Aw_2_parameters.csv",
+        "Aw_2_th.csv",
+        "BC_000000.request.json",
+        "BC_000000.result.json",
+        "B_1_cov.csv",
+        "B_1_delta.csv",
+        "B_1_mapping.csv",
+        "B_1_parameters.csv",
+        "B_1_th.csv",
+        "B_2_cov.csv",
+        "B_2_delta.csv",
+        "B_2_mapping.csv",
+        "B_2_negative_cov.csv",
+        "B_2_negative_delta.csv",
+        "B_2_negative_mapping.csv",
+        "B_2_negative_th.csv",
+        "B_2_parameters.csv",
+        "B_2_th.csv",
+        "Bpsi_000000.request.json",
+        "Bpsi_000000.result.json",
+        "Bpsi_1_parameters.csv",
+        "Bpsi_2_parameters.csv",
+        "Bpsi_status.csv",
+        "D_000000.request.json",
+        "D_000000.result.json",
+        "analytic.json",
+        "decisions.csv",
+        "fit_summary.csv",
+        "gate.csv",
+        "lrt_M0.csv",
+        "lrt_M3.csv",
+        "mc_counts.json",
+        "negative_swapped_labels.csv",
+        "published_000000.request.json",
+        "published_000000.result.json",
+        "release_1.lav",
+        "release_2.lav",
+        "scenario_parameters.json",
+        "score_1.csv",
+        "score_2.csv",
+        "section_3_3.json",
+        "selection.csv",
+    ),
     "s18": ("records.json", "summary.json"),
     "s19": ("backends.json", "condition_01/records.json"),
 }
@@ -51,6 +106,8 @@ def csv_value(cell):
 
 
 def read_output(path):
+    if path.suffix == ".lav":
+        return path.read_text(encoding="utf-8")
     if path.suffix == ".json":
         return without_timing(read_json(path))
     with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -65,10 +122,22 @@ def read_output(path):
         return rows
 
 
-def compare(reference, actual, shared):
+def compare_field(key, expected, observed, shared, relative_tol):
+    row = shared.compare_leaf(key, expected, observed)
+    if relative_tol is None or type(expected) not in (int, float) or type(observed) not in (int, float):
+        return row
+    if not (math.isfinite(expected) and math.isfinite(observed)):
+        return row
+    absolute = abs(observed - expected)
+    difference = absolute / abs(expected) if expected else absolute
+    return {**row, "rel_diff": difference if expected else None, "tolerance": relative_tol,
+            "status": "consistent" if difference <= relative_tol else "inconsistent"}
+
+
+def compare(reference, actual, shared, field_tolerances):
     expected = shared.flatten_json(reference)
     observed = shared.flatten_json(actual)
-    rows = {key: shared.compare_leaf(key, expected[key], observed[key])
+    rows = {key: compare_field(key, expected[key], observed[key], shared, field_tolerances.get(key))
             for key in sorted(expected.keys() & observed.keys())}
     missing = sorted(expected.keys() - observed.keys())
     extra = sorted(observed.keys() - expected.keys())
@@ -83,7 +152,18 @@ def main():
     parser.add_argument("--actual-dir", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--study", choices=FILES, nargs="+", required=True)
+    parser.add_argument("--platform", choices=("Windows", "Linux", "macOS"), default="Windows")
+    parser.add_argument("--config", type=Path, default=Path(__file__).with_name("smoke_tolerances.json"))
     args = parser.parse_args()
+    field_tolerances = {}
+    if args.platform in ("Linux", "macOS") and "s15" in args.study:
+        cross_platform = read_json(args.config)["study15_cross_platform"]
+        relative_tol = cross_platform["relative_tolerance"]
+        if relative_tol is not None:
+            if not 0 < relative_tol <= 1e-5:
+                raise ValueError("Invalid Study 15 cross-platform relative tolerance")
+            field_tolerances = {file: dict.fromkeys(keys, relative_tol)
+                                for file, keys in cross_platform["fields"].items()}
 
     spec = importlib.util.spec_from_file_location(
         "legacy_smoke_comparison", Path(__file__).resolve().with_name("compare_smoke.py"))
@@ -95,7 +175,8 @@ def main():
             rel = f"{study}/{name}"
             try:
                 reference = read_json(args.reference_dir / (rel + ".json"))
-                results[rel] = compare(reference, read_output(args.actual_dir / rel), shared)
+                results[rel] = compare(reference, read_output(args.actual_dir / rel), shared,
+                                       field_tolerances.get(rel, {}))
             except (OSError, ValueError) as error:
                 results[rel] = {"passed": False, "error": str(error)}
     passed = all(row["passed"] for row in results.values())

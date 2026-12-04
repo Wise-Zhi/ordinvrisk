@@ -1,0 +1,56 @@
+{
+  "study15_cross_platform": {
+    "relative_tolerance": 4e-06,
+    "fields": {
+      "s15/lavaan_lrt.csv": [
+        "[0].chisq_diff",
+        "[1].chisq_diff",
+        "[1].p",
+        "[2].chisq_diff",
+        "[2].p",
+        "[3].chisq_diff",
+        "[4].chisq_diff"
+      ],
+      "s15/lavaan_models.csv": [
+        "[0].cfi.robust",
+        "[0].cfi.scaled",
+        "[0].chisq.scaled",
+        "[0].rmsea.ci.lower.robust",
+        "[0].rmsea.ci.lower.scaled",
+        "[0].rmsea.ci.upper.robust",
+        "[0].rmsea.ci.upper.scaled",
+        "[0].rmsea.robust",
+        "[0].rmsea.scaled",
+        "[0].tli.robust",
+        "[0].tli.scaled",
+        "[1].cfi.robust",
+        "[1].chisq.scaled",
+        "[1].rmsea.ci.lower.robust",
+        "[1].rmsea.ci.upper.robust",
+        "[1].rmsea.robust",
+        "[1].tli.robust",
+        "[2].cfi.robust",
+        "[2].chisq.scaled",
+        "[2].rmsea.ci.lower.robust",
+        "[2].rmsea.ci.upper.robust",
+        "[2].rmsea.robust",
+        "[3].cfi.robust",
+        "[3].chisq.scaled",
+        "[3].rmsea.ci.lower.robust",
+        "[3].rmsea.ci.upper.robust",
+        "[3].rmsea.robust",
+        "[4].cfi.robust",
+        "[4].chisq.scaled",
+        "[4].rmsea.ci.lower.robust",
+        "[4].rmsea.ci.upper.robust",
+        "[4].rmsea.robust",
+        "[5].cfi.robust",
+        "[5].chisq.scaled",
+        "[5].rmsea.ci.lower.robust",
+        "[5].rmsea.ci.upper.robust",
+        "[5].rmsea.robust"
+      ]
+    },
+    "reason": "Allow the measured lavaan WLSMV differences against the Windows reference on macOS and Linux. The relative threshold is rounded up from ten times the largest calibration difference among the listed fields. Windows keeps the original comparison."
+  }
+}

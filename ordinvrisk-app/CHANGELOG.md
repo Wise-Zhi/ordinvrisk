@@ -1,6 +1,7 @@
 # OrdInvRisk 1.1.1
 
 - Updated the explanation of signed score impact (D_s) in the web application. Calculations are unchanged.
+- Package data files are included in built distributions.
 
 # OrdInvRisk 1.1.0
 

@@ -18,3 +18,6 @@ test = ["pytest", "pytest-playwright", "playwright"]
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["ordinvrisk*"]
+
+[tool.setuptools.package-data]
+ordinvrisk = ["validated_range.json"]

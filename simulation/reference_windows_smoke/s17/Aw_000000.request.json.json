@@ -1,0 +1,7 @@
+{
+  "phase": "smoke",
+  "kind": "Aw",
+  "start": 0,
+  "stop": 4,
+  "diagnostic_R": 200
+}
