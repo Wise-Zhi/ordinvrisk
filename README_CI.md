@@ -1,8 +1,8 @@
 # Cross-Platform CI Check for `ordinvrisk`
 
-This repository packages the release snapshots of `ordinvrisk-app` (Python) and `ordinvrisk-R` (R) together with a GitHub Actions workflow (`.github/workflows/cross-platform.yml`) for Python checks, R checks, cross-language comparisons, reproduction of numerical summaries and figure data, and simulation smoke runs across `windows-latest`, `macos-latest` (Apple silicon), and `ubuntu-latest`.
+This repository includes `ordinvrisk-app` (Python) and `ordinvrisk-R` (R) together with a GitHub Actions workflow (`.github/workflows/cross-platform.yml`) for Python checks, R checks, cross-language comparisons, reproduction of numerical summaries and figure data, and simulation smoke runs across `windows-latest`, `macos-latest` (Apple silicon), and `ubuntu-latest`.
 
-`fit_input.csv` contains simulated responses generated from `ordinvrisk-app/examples/parameters.json` with `n_r = n_f = 500`, `PCG64(20261126)`, and `_frozen/generator.draw`.
+`fit_input.csv` contains simulated responses generated from `ordinvrisk-app/examples/parameters.json` with `n_r = n_f = 500`, `PCG64(20261126)`, and `_numerics/generator.draw`.
 
 ## How to Run and Download Artifacts
 
@@ -22,7 +22,7 @@ This repository packages the release snapshots of `ordinvrisk-app` (Python) and 
 
 ## Runtime estimates per runner
 
-The estimates below use Windows execution times for the study commands, both risk-library builds and the paper replay, with allowance for setup, package installation, tests and artifact upload. Setup allowances are estimates. The current edition's new studies and both compiled interfaces have been run on Windows only. Results for macOS and Linux will come from GitHub Actions after push.
+The estimates below use Windows execution times for the study commands, both risk-library builds and the paper replay, with allowance for setup, package installation, tests and artifact upload. Setup allowances are estimates. 
 
 | Job | Estimated wall time | Timeout |
 |---|---:|---:|
@@ -33,7 +33,7 @@ The estimates below use Windows execution times for the study commands, both ris
 | `simulation-smoke` | 5–10 min | 30 min |
 | `simulation-smoke-r` | 10–20 min | 30 min |
 
-The five new Windows commands took about 2.3, 9.0, 2.7, 5.5 and 104.3 seconds per command at the slower of their two timings. The two simulation jobs compare structured results, omitting recorded CPU and wall-clock timings from the new outputs. For the fixed risk points, each compiled interface is compared to its own language reference. The maximum allowed absolute differences are `1e-12` for risk and `1e-9` for logit risk in the interior range `[1e-12, 1 - 1e-12]`.
+Five Windows smoke commands took about 2.3, 9.0, 2.7, 5.5 and 104.3 seconds per command at the slower of their two timings. The two simulation jobs compare structured results, omitting recorded CPU and wall-clock timings from the simulation outputs. For the fixed risk points, each compiled interface is compared to its own language reference. The maximum allowed absolute differences are `1e-12` for risk and `1e-9` for logit risk in the interior range `[1e-12, 1 - 1e-12]`.
 
 ## Label Rules
 
@@ -54,7 +54,7 @@ Each language job receives the first matching label in priority order:
 3. `tests_failed`: `pytest` failed or `R CMD check` produced an `ERROR`. (`R CMD check` `WARNING`/`NOTE` messages are recorded verbatim and do not change the label; optional `lavaan` unavailability is marked `not_run` and does not change the label.)
 4. `formula_consistent`: none of the above.
 
-A platform's combined label is the higher-priority (earlier in the list) of its Python and R labels. Both documented risk tests (`test_documented_parameter_risk` and `test_documented_csv_risk`) use floating-point tolerance comparison (`abs <= 1e-12` or `rel <= 1e-10`); if `pytest` fails only on those two tests, the summary annotates `exact_equality_only` together with the maximum numerical difference.
+A platform's combined label is the higher-priority of its Python and R labels. Both documented risk tests (`test_documented_parameter_risk` and `test_documented_csv_risk`) use floating-point tolerance comparison (`abs <= 1e-12` or `rel <= 1e-10`); if `pytest` fails only on those two tests, the summary annotates `exact_equality_only` together with the maximum numerical difference.
 
 ## Notes and Caveats
 

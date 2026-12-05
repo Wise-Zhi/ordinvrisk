@@ -1,16 +1,16 @@
 """Pooled two-sample t-test corrected approximations (candidates i, ii, iii).
 
 No fitted constants; inputs are population cumulants and sample sizes.
-Preserves frozen core.py, rate.py, cumulants.py untouched.
+Uses population moments and noncentral t tails.
 
 Candidates:
   - 'i'  : Satterthwaite normal part + 1st-order skewness Edgeworth correction C1.
-           Uses frozen cumulants.py (order=3).
+           Uses third-order cumulants.
   - 'ii' : Satterthwaite normal part + 1st-order C1 + 2nd-order non-normal
            (skewness^2 + excess kurtosis) Edgeworth correction C2.
            Uses standardized-cumulant GH doubling (order=4, absolute tol 1e-10).
   - 'iii': Exact Beta-nct 1D-quadrature normal part + 1st-order C1.
-           Uses frozen cumulants.py (order=3).
+           Uses third-order cumulants.
 
 Invalid-value & clipping rule:
   - Non-finite tail or rate -> rate=nan; comparator marks outside and |diff|=inf.
@@ -31,7 +31,7 @@ def _leggauss(n):
 
 
 def _nct_tails(core, crit, df, nc):
-    """Evaluate upper and lower tails of nct(df, nc) via frozen rate.py."""
+    """Evaluate upper and lower tails of nct(df, nc) with the noncentral t tail evaluator."""
     rate = core._rate
     before = len(rate.PATHS)
     _ = rate.two_sided_rate(float(crit), float(df), float(nc))
@@ -236,7 +236,7 @@ def evaluate_from_cumulants(core, mr, vr, k3r, k4r, mf, vf, k3f, k4f, nr, nf, ca
         raise ValueError('unknown candidate: ' + repr(candidate))
     base = core.rates_from_moments(mr, vr, mf, vf, nr, nf)
     orig_rate = float(base['rates']['pooled'])
-    orig_path = core._rate.PATHS[-1]  # pooled follows Welch in frozen core.py
+    orig_path = core._rate.PATHS[-1]  # select the pooled tail diagnostics
     orig_u = float(orig_path['upper']['value'])
     orig_l = float(orig_path['lower']['value'])
     v = vr / nr + vf / nf

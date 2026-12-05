@@ -21,17 +21,17 @@ def wilson_ci(k, n, z=WILSON_Z):
 
 def coverage_tier(cov_alpha, n_avail, avail_rate):
     if n_avail == 0 or cov_alpha is None:
-        return "无可用区间"
+        return "no interval available"
     if cov_alpha >= 0.93:
-        tier = "良好"
+        tier = "good"
     elif cov_alpha >= 0.90:
-        tier = "结合MCSE和宽度描述"
+        tier = "describe with MCSE and width"
     elif cov_alpha >= 0.85:
-        tier = "重点检查"
+        tier = "check closely"
     else:
-        tier = "严重不足"
+        tier = "severe undercoverage"
     if avail_rate is not None and avail_rate < 0.95:
-        tier += "（可用率低）"
+        tier += " (low availability)"
     return tier
 
 
@@ -158,7 +158,7 @@ def bootstrap_flag(method_summaries):
 
 
 def aggregate_formal(records_by_k, truths_by_k, settings):
-    """Full formal aggregation (Stage 2). Never called in smoke mode."""
+    """Aggregate the full interval comparison results."""
     out = {}
     for cond in settings["conditions"]:
         k = cond["k"]

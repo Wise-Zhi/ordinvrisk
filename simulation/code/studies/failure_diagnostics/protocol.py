@@ -18,9 +18,9 @@ def parameter_key(condition):
     )
 
 
-def independent(history, frozen_rule_sha):
-    if not frozen_rule_sha:
-        raise ValueError("Independent sampling requires a frozen rule SHA")
+def independent(history, rule_sha):
+    if not rule_sha:
+        raise ValueError("Independent sampling requires the diagnostic rule SHA-256")
     levels = (
         (3, 5, 10, 20), (2, 4, 7), ("rare", "alternating", "symmetric"),
         ("all_0.6", "all_1.5", "heterogeneous"),
@@ -64,7 +64,7 @@ def independent(history, frozen_rule_sha):
     if len(keys) != 160 or overlap:
         raise ValueError(f"Independent parameter check failed: unique={len(keys)}, overlap={overlap}")
     return dict(universe=1728, excluded=486, eligible=1242, overlap=overlap,
-                rule_sha=frozen_rule_sha, rows=rows)
+                rule_sha=rule_sha, rows=rows)
 
 
 def diagnostics(app, condition):
@@ -145,12 +145,12 @@ def worst(history):
         -abs(row["corrected"] - row["Welch"] / row["R"]), row["index"]))[:20]
 
 
-def consistency(historical, mc):
-    p1, n1 = historical["Welch"] / historical["R"], historical["R"]
+def consistency(reference_record, mc):
+    p1, n1 = reference_record["Welch"] / reference_record["R"], reference_record["R"]
     p2, n2 = mc["rate"], mc["R"]
     difference = abs(p1 - p2)
     limit = 3.29 * math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
-    return dict(index=historical["index"], p1=p1, n1=n1, p2=p2, n2=n2,
+    return dict(index=reference_record["index"], p1=p1, n1=n1, p2=p2, n2=n2,
                 difference=difference, limit=limit, passed=difference <= limit)
 
 
@@ -172,13 +172,13 @@ def evaluate_independent(rows, rule):
         p, n = row["mc"]["rate"], row["mc"]["R"]
         error = abs(values["corrected"] - p)
         row.update(error=error, near_boundary=abs(error - .02) <= 2 * math.sqrt(p * (1-p) / n),
-                   marks=dict(frozen=mark(rule, values), clipped=values["clipped"],
+                   marks=dict(rule=mark(rule, values), clipped=values["clipped"],
                               published=row["warning"] is not None))
     for bound in (.015, .02, .025):
         failures = [row for row in rows if row["error"] > bound]
         others = [row for row in rows if row["error"] <= bound]
         result[str(bound)] = {}
-        for name in ("frozen", "clipped", "published"):
+        for name in ("rule", "clipped", "published"):
             tp = sum(row["marks"][name] for row in failures)
             tn = sum(not row["marks"][name] for row in others)
             result[str(bound)][name] = dict(

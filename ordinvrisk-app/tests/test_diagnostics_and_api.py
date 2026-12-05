@@ -13,7 +13,7 @@ from ordinvrisk import (
     dmacs_scale,
     params_from_standardized,
 )
-from ordinvrisk._frozen import core
+from ordinvrisk._numerics import core
 from ordinvrisk.fitting import _truncate_du_interval
 
 

@@ -664,7 +664,7 @@ inline int risk_k3_group(
     return ERR_GH_NO_CONVERGE;
 }
 
-// Unified corrected risk kernel for both L part (ordinvrisk 1.1.1) and M part (M1).
+// Corrected risk kernel for both WLSMV and marginal-likelihood fits.
 // tau_r and tau_f are row-major J x n_thresh arrays.
 // psi is focal latent variance (> 0); lam_f_eff = lam_f * sqrt(psi) if psi != 1.
 // check_var_min: 1 for R ordinvrisk (vr <= 1e-12 || vf <= 1e-12 -> error),

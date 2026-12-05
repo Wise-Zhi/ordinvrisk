@@ -11,7 +11,7 @@ ITEMS = ["A1", "A2", "A3", "A4", "A5"]
 
 def draw_replication_data(api, condition: dict[str, Any], seed, truth_params: dict[str, Any],
                           n_r_override: int | None = None, n_f_override: int | None = None) -> tuple[np.ndarray, np.ndarray]:
-    """Generate reference then focal group data using frozen generator.draw with one PCG64 stream."""
+    """Generate reference then focal group data using generator.draw with one PCG64 stream."""
     cond = condition
     p = truth_params[cond["truth_name"]]
     nr = cond["n_r"] if n_r_override is None else n_r_override

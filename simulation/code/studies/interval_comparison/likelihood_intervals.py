@@ -25,7 +25,7 @@ def _load(path, name):
     return mod
 
 
-core = _load(HERE / "core_intervals.py", "historical_core_intervals")
+core = _load(HERE / "core_intervals.py", "core_intervals_module")
 
 
 def load_cpp_dll(dll_path, expected_sha=None):
@@ -114,7 +114,7 @@ def run_one_m(cell, est, gen, num, lib, parameters, res, settings):
         "hessian_check": None,
     }
 
-    # Reconstruct historical dataset from saved seed
+    # Reconstruct the dataset from its recorded seed
     seed = np.random.SeedSequence(res["root"], spawn_key=tuple(res["spawn_key"]))
     rng_data = np.random.Generator(np.random.PCG64(seed))
     data = [gen.draw(p_true, rng_data, nr, False), gen.draw(p_true, rng_data, nf, True)]
@@ -145,7 +145,7 @@ def run_one_m(cell, est, gen, num, lib, parameters, res, settings):
         return out
     out["cpu_cov"] = time.process_time() - t0
 
-    # 2. Recompute historical interval a using historical frozen numerical.delta (unchanged)
+    # 2. Recompute interval a with the delta method
     try:
         a_res = num.delta(diagnosis, nr, nf)
         if "outputs" in a_res and "corrected" in a_res["outputs"]:
@@ -166,7 +166,7 @@ def run_one_m(cell, est, gen, num, lib, parameters, res, settings):
     except Exception as exc:
         out["interval_a"] = {"status": "unavailable", "reason": f"interval_a_error: {exc}"}
 
-    # M-part regression check against historical saved interval a (must be <= 1e-8)
+    # Check the marginal-likelihood interval a against its recorded value (tolerance 1e-8)
     saved_a = res.get("a")
     if saved_a is not None and out["interval_a"]["status"] == "available":
         saved_ci = saved_a["interval"]
@@ -264,7 +264,7 @@ def run_one_m(cell, est, gen, num, lib, parameters, res, settings):
         out["D1"] = {"status": "unavailable", "reason": d1["reason"]}
         grad_g_cached = None
 
-    # Combined time limit for D2 + PS (600s per prior section 2.3; overridable for timeout fixture)
+    # Combined time limit for D2 + PS (600 seconds by default)
     d2_ps_deadline = time.perf_counter() + d2_ps_timeout
 
     # 4. D2
@@ -290,7 +290,7 @@ def run_one_m(cell, est, gen, num, lib, parameters, res, settings):
         else:
             out["D2"] = {"status": "unavailable", "reason": d2["reason"]}
 
-    # 5. PS (Section 2.6: if budget expired during D2, PS is recorded as timeout_not_started)
+    # 5. PS (record timeout_not_started if D2 exhausted the time budget)
     if run_ps:
         if (out["D2"].get("status") == "unavailable" and out["D2"].get("reason") == "timeout") or (
             time.perf_counter() > d2_ps_deadline

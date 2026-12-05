@@ -43,7 +43,7 @@ def measure(call, notify, method, repetitions, clear):
         now = perf_counter()
         if now - last_notify >= 55:
             cpu_start = process_time()
-            notify(f"{method} {context['stage']} {context['measurement']}，MC {done}/{total}")
+            notify(f"{method} {context['stage']} {context['measurement']}, MC {done}/{total}")
             context["cpu_overhead"] += process_time() - cpu_start
             last_notify = perf_counter()
             context["wall_overhead"] += last_notify - now
@@ -108,7 +108,7 @@ def one_design(api, design, *, smoke, mc10_repetitions, elapsed, progress, proce
         return call
 
     def clear_diagnostics():
-        # Public calls append frozen rate diagnostics. Release them outside the clocks.
+        # Clear the accumulated rate diagnostics outside the timed region.
         api.api.rate.PATHS.clear()
 
     short = 1 if smoke else 10

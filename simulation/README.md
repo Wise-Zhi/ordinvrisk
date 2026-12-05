@@ -1,10 +1,10 @@
 # Simulation and General (J, C) Estimation Reproducibility Package
 
-This package contains the cleaned simulation, analytic approximation, calibration, robustness, empirical analysis, and general `(J, C)` marginal maximum-likelihood estimation code accompanying the manuscript.
+This package contains the simulation, analytic approximation, calibration, robustness, empirical analysis, and general `(J, C)` marginal maximum-likelihood estimation code accompanying the manuscript.
 
 ## Platform Verification Notice
 
-The original full-scale studies were run on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1). The first edition's reduced-scale runs of studies 02, 03, 04 and 06 agreed with the Windows references on Windows, macOS and Linux. In this edition, reduced-scale runs of studies 13–19 were executed on Windows, macOS and Linux by `.github/workflows/cross-platform.yml` (study 19 with the R backend), and both compiled risk interfaces passed fixed-point checks on all three platforms. Study 14 is checked for completion only; the other outputs are compared with the Windows references (tolerances in the root README).
+The full-scale studies ran on Windows 11 (x64, Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, pandas 3.0.1). The workflow runs studies 02, 03, 04, 06, and 13–19 at reduced scale on Windows, macOS, and Linux (study 19 with the R backend). Both compiled risk interfaces passed fixed-point checks on all three platforms. Study 14 is checked for completion. The remaining smoke outputs are compared with the Windows references using the tolerances documented in the root README.
 
 ## Directory Layout
 
@@ -59,7 +59,7 @@ python3 -B code/studies/study_11_plugin_coverage.py --out out/s11 --max-conditio
 python3 -B code/studies/study_12_param_recovery.py --out out/s12 --shape-ids 0 --rep-indices 0 --n-starts 3
 ```
 
-## New simulation entries
+## Studies 13–19
 
 Run from the `simulation/` directory with Python 3.12 and the packages listed above. Studies 15, 17, 18 and 19 also require R 4.6.2, lavaan 0.7-3 and Rscript on PATH. Install the bundled ordinvrisk R package before running studies 18 and 19. The commands use a fresh output directory. Select a new directory before repeating them.
 
@@ -73,7 +73,7 @@ Run from the `simulation/` directory with Python 3.12 and the packages listed ab
 | 18 | lavaan WLSMV plug-in risk and interval coverage |
 | 19 | Comparison of three interval methods |
 
-### New studies in PowerShell (Windows)
+### Studies 13–19 in PowerShell (Windows)
 
 ```powershell
 $env:SMOKE_OUT = 'out/new-smoke'
@@ -86,7 +86,7 @@ python -B code/studies/study_18_lavaan_plugin_coverage.py --out "$env:SMOKE_OUT/
 python -B code/studies/study_19_interval_comparison.py --out "$env:SMOKE_OUT/s19" --start-condition 1 --max-conditions 1 --replications 1
 ```
 
-### New studies in bash (macOS and Linux)
+### Studies 13–19 in bash (macOS and Linux)
 
 ```bash
 export SMOKE_OUT=out/new-smoke
@@ -121,7 +121,7 @@ python3 -B code/studies/study_19_interval_comparison.py --out out/s19-cpp --star
 
 For studies 01–12, the default JSON files under `code/configs/` give the full paper settings. For the newer studies, see the entry point's `--help` and default configuration before selecting full-size ranges. Study 19 defaults to the first eight conditions. Its full design also includes six likelihood conditions, which require the saved fitting inputs.
 
-The original full-size runs of the newer studies used a 20-logical-processor Windows workstation. The times below describe those runs with their original process counts. The standalone scripts can take longer.
+The timings below are for full-scale runs on a Windows workstation with 20 logical processors and the listed process counts. The standalone scripts can take longer.
 
 | Study | Approximate full-size Windows wall time | CPU and process count |
 |---|---:|---|

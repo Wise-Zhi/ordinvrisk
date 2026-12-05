@@ -171,7 +171,7 @@ def main():
                        for rule in cross_platform["fields"]]
 
     spec = importlib.util.spec_from_file_location(
-        "legacy_smoke_comparison", Path(__file__).resolve().with_name("compare_smoke.py"))
+        "smoke_comparison_module", Path(__file__).resolve().with_name("compare_smoke.py"))
     shared = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(shared)
     results = {}

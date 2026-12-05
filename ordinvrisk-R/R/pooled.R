@@ -116,9 +116,10 @@
   if (is.finite(raw_u) && is.finite(raw_l)) {
     u <- min(1, max(0, raw_u))
     l <- min(1, max(0, raw_l))
-    min(1, u + l)
+    rate <- min(1, u + l)
+    list(rate = rate, clipped = (u != raw_u) || (l != raw_l) || (rate != u + l))
   } else {
-    NaN
+    list(rate = NaN, clipped = NULL)
   }
 }
 
@@ -132,14 +133,10 @@ pooled_risk <- function(params, n_r, n_f) {
   f <- .group_moments_alpha(lam_f, tau_f, tf, 0)
   mr <- r$mean; vr <- r$variance
   mf <- f$mean; vf <- f$variance
+  .check_variances(vr, vf)
   v <- vr / nr + vf / nf
   nu <- nr + nf - 2
   critical <- qt(.975, nu)
-  if (v == 0) {
-    val <- as.numeric(mf != mr)
-    return(list(original = val, rescaled = val, edgeworth = val,
-                h = 1, df_effective = as.double(nu)))
-  }
   vp <- ((nr - 1) * vr + (nf - 1) * vf) / nu
   v_p <- vp * (1 / nr + 1 / nf)
   nc_orig <- (mf - mr) / sqrt(v_p)
@@ -153,17 +150,21 @@ pooled_risk <- function(params, n_r, n_f) {
   l0 <- .tail_rate(y, df_eff, -delta)
   rescaled <- if (is.finite(u0) && is.finite(l0)) min(1, max(0, u0) + max(0, l0)) else NaN
   edgeworth_note <- NULL
-  edgeworth <- tryCatch(
+  correction <- tryCatch(
     .pooled_edgeworth(lam, lam_f, tau, tau_f, tr, tf, vr, vf, nr, nf, nu, vp, v, y, delta, u0, l0),
     error = function(e) {
       edgeworth_note <<- conditionMessage(e)
-      NaN
+      list(rate = NaN, clipped = NULL)
     }
   )
-  if (!is.finite(edgeworth) && is.null(edgeworth_note))
+  if (!is.finite(correction$rate) && is.null(edgeworth_note))
     edgeworth_note <- "Edgeworth returned a non-finite rate."
-  out <- list(original = orig_rate, rescaled = rescaled, edgeworth = edgeworth,
-              h = h, df_effective = df_eff)
+  diagnostics <- .build_diagnostics(
+    lam, tau, tr, tf, p$psi, nr, nf, vr, vf, NULL, NULL, correction$clipped,
+    focal = if (.group_specific(p)) .focal_parameters(p, scale_loading = FALSE) else NULL
+  )
+  out <- list(original = orig_rate, rescaled = rescaled, edgeworth = correction$rate,
+              h = h, df_effective = df_eff, diagnostics = diagnostics)
   if (!is.null(edgeworth_note)) out$edgeworth_note <- edgeworth_note
   out
 }

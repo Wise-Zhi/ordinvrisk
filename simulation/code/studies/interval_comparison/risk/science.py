@@ -1,4 +1,4 @@
-"""prior symmetric/asymmetric scientific candidate. Import has no computation or grid side effects."""
+"""Symmetric and asymmetric approximations for score risk."""
 import itertools
 import numpy as np
 from scipy.special import ndtr, ndtri
@@ -7,7 +7,7 @@ from scipy.stats import rankdata, spearmanr, t, nct
 
 import importlib.util as _ilu
 from pathlib import Path as _Path
-_rs = _ilu.spec_from_file_location('prior_rate', (_Path(__file__).resolve().parent/'rate.py').resolve())
+_rs = _ilu.spec_from_file_location('rate_module', (_Path(__file__).resolve().parent/'rate.py').resolve())
 _rate = _ilu.module_from_spec(_rs)
 _rs.loader.exec_module(_rate)
 two_sided_rate = _rate.two_sided_rate

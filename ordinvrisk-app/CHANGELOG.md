@@ -1,6 +1,13 @@
+# OrdInvRisk 1.1.2
+
+- Diagnostics now always report `E_min`, the smallest expected category count, and a `failure_flag` that is set when `E_min` < 2 or the corrected approximation is truncated; a warning recommends `mc_check()` in these cases.
+- A focal latent variance other than 1 is reported as outside the validated range.
+- `pooled_risk()` and `dmacs_scale()` raise the same error as `evaluate()` when a sum-score variance is zero.
+- Internal module names and code comments were revised.
+
 # OrdInvRisk 1.1.1
 
-- Updated the explanation of signed score impact (D_s) in the web application. Calculations are unchanged.
+- Updated the explanation of signed score impact (D_s) in the web application.
 - Package data files are included in built distributions.
 
 # OrdInvRisk 1.1.0

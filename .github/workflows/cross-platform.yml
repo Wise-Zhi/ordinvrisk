@@ -165,7 +165,7 @@ jobs:
                       failed.append(tc.attrib.get("name", ""))
               eq_tests = ("test_documented_parameter_risk", "test_documented_csv_risk")
               if failed and all(any(name.startswith(t) for t in eq_tests) for name in failed):
-                  # Documented risk tests now use tolerance (abs <= 1e-12 or rel <= 1e-10); retained for legacy annotation if only those two tests fail.
+                  # Annotate discrepancies if only these two documented risk tests fail (absolute tolerance 1e-12 or relative tolerance 1e-10).
                   note = "exact_equality_only"
                   cmp_path = Path("results/compare_${{ matrix.os }}_python.json")
                   if cmp_path.is_file():
@@ -655,7 +655,7 @@ jobs:
             install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source")
           }
           stopifnot(getRversion() == "4.6.2", packageVersion("lavaan") == "0.7.3",
-                    packageVersion("ordinvrisk") == "1.1.1")
+                    packageVersion("ordinvrisk") == "1.1.2")
           RS
 
       - name: Build and compare both risk core interfaces

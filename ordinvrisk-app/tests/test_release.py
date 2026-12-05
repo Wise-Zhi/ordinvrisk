@@ -77,7 +77,7 @@ def test_singular_delta_has_reason():
 
 @pytest.mark.parametrize('kind',['singular','negative'])
 def test_delta_bad_information_is_unavailable(params,kind):
-    from ordinvrisk._frozen import estimation
+    from ordinvrisk._numerics import estimation
     matrix=np.zeros((36,36)) if kind=='singular' else -np.eye(36)
     d={'convergence':True,'usable':True,'wrong_curvature':False,'near_singular':False,
        'parameters':params,'information':matrix.tolist(),'best':{'x':estimation.pack(params).tolist()}}

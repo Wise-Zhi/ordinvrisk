@@ -72,7 +72,7 @@ def main():
             for row in history
         ])
         if training["selected"] != rule:
-            raise ValueError("Reconstructed rule differs from the frozen rule.")
+            raise ValueError("Reconstructed rule differs from the recorded diagnostic rule.")
     rows = [compute(app, protocol, design, config["seed"], args.replications or config["replications"])
             for design in designs[args.start_condition:stop]]
     output = protocol.evaluate_independent(rows, rule)

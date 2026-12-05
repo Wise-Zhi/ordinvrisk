@@ -1,10 +1,10 @@
-# Ports of frozen rate.py, calibration.py, science.dmacs, core.group_moments,
-# core.rates_from_moments, corrected.tails, and public api.py adapters.
+# Score moments, score differences, calibration, and rejection probabilities.
+
 .VAR_MIN <- 1e-12
 .VAR_ERR <- "The sum-score variance is zero or not finite; risk is undefined."
-.DIAG_WARNING <- paste0(
+.RANGE_WARNING <- paste0(
   "Analytic approximation may be inaccurate (tail probability clipped or ",
-  "input outside the validated range); verify with mc_check()."
+  "input outside the validated range)"
 )
 
 .sample_size <- function(n, name) {
@@ -135,14 +135,13 @@ tolerable_D <- function(n_r, n_f, e) {
   ratio <- min(nr, nf) / max(nr, nf)
   std_l <- lam / sqrt(lam^2 + tr)
   th_ratio <- tf / tr
-  if (is.null(focal)) {
-    min_prob <- .min_category_prob(lam, tau, tr, tf, psi)
-  } else {
-    lam_f <- if (psi == 1) focal$lambda else focal$lambda * sqrt(psi)
-    prob_r <- .group_min_prob(lam, tau, tr)
-    prob_f <- .group_min_prob(lam_f, focal$tau, tf)
-    min_prob <- min(prob_r, prob_f)
-  }
+  raw_lam_f <- if (is.null(focal)) lam else focal$lambda
+  tau_f <- if (is.null(focal)) tau else focal$tau
+  lam_f <- if (psi == 1) raw_lam_f else raw_lam_f * sqrt(psi)
+  prob_r <- .group_min_prob(lam, tau, tr)
+  prob_f <- .group_min_prob(lam_f, tau_f, tf)
+  min_prob <- min(prob_r, prob_f)
+  e_min <- min(nr * prob_r, nf * prob_f)
 
   out_of_range <- character(0)
   if (J < bounds$J[1]) {
@@ -195,25 +194,36 @@ tolerable_D <- function(n_r, n_f, e) {
       preset_reasons <- c(preset_reasons, sprintf("standardized tau_f difference exceeds %g", maximum))
     out_of_range <- c(out_of_range, preset_reasons)
   }
+  if (psi != 1)
+    out_of_range <- c(out_of_range,
+                      "psi != 1 (focal latent variance checked only in the empirical example)")
   in_range <- length(out_of_range) == 0L
-  skew_r <- kr / (vr^1.5)
-  skew_f <- kf / (vf^1.5)
-  warning_msg <- if (isTRUE(clipped) || !in_range) .DIAG_WARNING else NULL
+  failure_flag <- isTRUE(clipped) || e_min < 2
+  reasons <- character(0)
+  if (e_min < 2)
+    reasons <- c(reasons, "smallest expected category count is below 2")
+  if (isTRUE(clipped))
+    reasons <- c(reasons, "corrected approximation clipped")
+  if (!in_range && (!length(preset_reasons) || failure_flag || psi != 1))
+    reasons <- c(reasons, .RANGE_WARNING)
   if (length(preset_reasons))
-    warning_msg <- paste0("Preset warning bounds for group-specific parameters exceeded (",
-                          paste(preset_reasons, collapse = "; "), "); verify with mc_check().")
+    reasons <- c(reasons, paste0("Preset warning bounds for group-specific parameters exceeded (",
+                                paste(preset_reasons, collapse = "; "), ")"))
   diagnostics <- list(
-    clipped = isTRUE(clipped),
     min_category_prob = as.double(min_prob),
     var_r = as.double(vr),
     var_f = as.double(vf),
-    skew_r = as.double(skew_r),
-    skew_f = as.double(skew_f),
     in_validated_range = in_range,
     out_of_range = out_of_range,
-    warning = warning_msg
+    warning = if (length(reasons)) paste(c(reasons, "verify with mc_check()."), collapse = "; ") else NULL,
+    E_min = e_min,
+    failure_flag = failure_flag
   )
-  if (!is.null(focal)) diagnostics$E_min <- min(nr * prob_r, nf * prob_f)
+  if (!is.null(kr) && !is.null(kf)) {
+    diagnostics$skew_r <- as.double(kr / (vr^1.5))
+    diagnostics$skew_f <- as.double(kf / (vf^1.5))
+  }
+  if (!is.null(clipped)) diagnostics$clipped <- isTRUE(clipped)
   diagnostics
 }
 
@@ -247,11 +257,12 @@ tolerable_D <- function(n_r, n_f, e) {
 dmacs_scale <- function(params) {
   p <- validate_params(params)
   group_specific <- .group_specific(p)
-  if (p$psi == 1 && !group_specific)
-    return(.dmacs(p, .baseline_moments(p, p$theta_r), .baseline_moments(p, p$theta_f)))
-  p_f <- .focal_parameters(p)
+  common <- p$psi == 1 && !group_specific
+  p_f <- if (common) p else .focal_parameters(p)
   r <- .baseline_moments(p, p$theta_r)
   f <- .baseline_moments(p_f, p$theta_f)
+  .check_variances(r$variance, f$variance)
+  if (common) return(.dmacs(p, r, f))
   list(D_s = (f$mean - r$mean) / sqrt((r$variance + f$variance) / 2),
        D_u = NA_real_, D_u_note = if (group_specific) .GROUP_D_U_NOTE else .D_U_NOTE)
 }

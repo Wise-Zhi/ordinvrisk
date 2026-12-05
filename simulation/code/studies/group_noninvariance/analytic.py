@@ -1,4 +1,4 @@
-"""Separate-group moments, approximations and frozen acceptance checks."""
+"""Group-specific score moments, risk approximations, and acceptance checks."""
 from copy import deepcopy
 from math import isfinite, sqrt
 

@@ -25,8 +25,11 @@ def base_params():
 
 def test_pooled_risk_keys_and_values(base_params):
     res = pooled_risk(base_params, 120, 60)
-    assert set(res.keys()) == {'original', 'rescaled', 'edgeworth', 'h', 'df_effective'}
-    for k, v in res.items():
+    numeric_keys = {'original', 'rescaled', 'edgeworth', 'h', 'df_effective'}
+    assert set(res) == numeric_keys | {'diagnostics'}
+    assert {'E_min', 'failure_flag', 'in_validated_range', 'warning'} <= res['diagnostics'].keys()
+    for k in numeric_keys:
+        v = res[k]
         assert isinstance(v, float) and math.isfinite(v), k
     assert 0.0 <= res['original'] <= 1.0
     assert 0.0 <= res['rescaled'] <= 1.0

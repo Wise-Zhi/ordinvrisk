@@ -1,4 +1,4 @@
-"""PN generator: unchanged RNG draws, alter residual 2 only."""
+"""Probit-normal generator with local dependence in the second residual."""
 import math
 import numpy as np
 def draws(core,c,rng,n,focal,rho):

@@ -1,4 +1,4 @@
-"""Marginal ordinal probit likelihood, independent of frozen risk modules."""
+"""Marginal likelihood for the ordinal probit model."""
 import functools
 import numpy as np
 from scipy.special import ndtr, roots_hermitenorm, logsumexp

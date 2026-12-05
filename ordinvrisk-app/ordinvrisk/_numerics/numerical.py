@@ -72,14 +72,14 @@ def information_columns(d, data):
             if i == j:
                 column[i] = (fun(x+eye[i])-2*f0+fun(x-eye[i]))/h**2
             else:
-                # Match frozen diagnose's order of floating-point additions.
+                # Apply the higher-index perturbation first.
                 hi, lo = max(i, j), min(i, j)
                 column[i] = (fun(x+eye[hi]+eye[lo])-fun(x+eye[hi]-eye[lo])-
                              fun(x-eye[hi]+eye[lo])+fun(x-eye[hi]-eye[lo]))/(4*h*h)
         relative = float(np.linalg.norm(column-previous[:, j])/np.linalg.norm(previous[:, j]))
-        columns[name] = dict(index=j, actual=column.tolist(), inherited=previous[:, j].tolist(),
+        columns[name] = dict(index=j, actual=column.tolist(), stored=previous[:, j].tolist(),
                              relative_L2=relative, passed=relative <= 1e-3)
-    # The inherited matrix is already in est.pack coordinates; J=I. Were
+    # The stored matrix is already in est.pack coordinates; J=I. Were
     # coordinates y=g(x) different, H_x=J.T H_y J + sum_k score_y[k] Hessian(g_k).
     # No conversion is applied: the three independently recomputed columns agree.
     return dict(passed=all(c['passed'] for c in columns.values()), columns=columns,

@@ -66,7 +66,7 @@ def assemble(study, grid, published, replayed):
         delta_k = ds * math.sqrt(nr * nf / (nr + nf))
         delta_w = delta / math.sqrt(a + b)
         k = rate_at(study.rate, df_k, delta_k)
-        frozen_k = study.calibration.K(study.rate, ds, nr, nf)
+        package_k = study.calibration.K(study.rate, ds, nr, nf)
         original = rate_at(study.rate, df_w, delta_w)
         ratio_formula = math.sqrt((1 + variance_ratio) * (1 + q) / (2 * (variance_ratio + q)))
         count, repetitions = int(csv_row["mc_welch_rejected"]), int(csv_row["mc_R"])
@@ -77,8 +77,8 @@ def assemble(study, grid, published, replayed):
             "q": q, "delta_K": delta_k, "delta_W": delta_w, "df_K": df_k, "df_W": df_w,
             "K": k, "K_delta": rate_at(study.rate, df_k, delta_w), "original": original,
             "corrected": previous["corrected"], "K_Welch_df": rate_at(study.rate, df_w, delta_k),
-            "frozen_K": frozen_k, "published_original": float(csv_row["original_welch"]),
-            "diff_frozen_K": abs(k - frozen_k),
+            "package_K": package_k, "published_original": float(csv_row["original_welch"]),
+            "diff_package_K": abs(k - package_k),
             "diff_replayed_K": abs(k - previous["K"]),
             "diff_published_original": abs(original - float(csv_row["original_welch"])),
             "ncp_ratio_relative_diff": abs(delta_w / delta_k / ratio_formula - 1) if delta else None,
@@ -164,7 +164,7 @@ def run(study, grid, csv_path, limit, write_csv):
         return {**result, "status": "replay failed"}
     rows = assemble(study, grid, published, replayed)
     write_csv("assembly.csv", rows)
-    checks = ("diff_frozen_K", "diff_replayed_K", "diff_published_original", "ncp_ratio_relative_diff")
+    checks = ("diff_package_K", "diff_replayed_K", "diff_published_original", "ncp_ratio_relative_diff")
     failures = [row["ordinal"] for row in rows
                 if any(failed(row[key]) for key in checks
                        if key != "ncp_ratio_relative_diff" or row["delta"] != 0)]

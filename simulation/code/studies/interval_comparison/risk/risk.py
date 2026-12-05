@@ -1,10 +1,10 @@
-"""Array adapter around unchanged prior and prior scientific functions."""
+"""Array interface for score moments and risk approximations."""
 import importlib.util
 from pathlib import Path
 import numpy as np
 
 def local(name):
-    spec=importlib.util.spec_from_file_location('prior_risk_'+name,Path(__file__).resolve().parent/(name+'.py'))
+    spec=importlib.util.spec_from_file_location('risk_module_'+name,Path(__file__).resolve().parent/(name+'.py'))
     m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 core=local('core'); science=local('science'); corrected=local('corrected')

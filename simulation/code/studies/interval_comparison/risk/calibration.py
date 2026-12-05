@@ -1,4 +1,4 @@
-"""prior fixed calibration, inverse curve and informative-condition comparator."""
+"""Risk calibration, inverse curve, and informative-condition comparison."""
 import math
 import traceback
 from scipy.stats import t

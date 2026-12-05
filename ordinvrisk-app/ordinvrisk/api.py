@@ -1,4 +1,4 @@
-"""Validation and public adapters; numerical formulas remain in _frozen."""
+"""Validate inputs and expose numerical routines through the public API."""
 from collections.abc import Mapping
 import functools
 import json
@@ -7,19 +7,19 @@ from pathlib import Path
 from threading import RLock
 import numpy as np
 from scipy.special import ndtr
-from ._frozen import (
+from ._numerics import (
     risk, core, cumulants, corrected, cumulants_general,
     calibration, rate, generator, pooled as pooled_mod,
 )
 
-_lock = RLock()  # Frozen rate.PATHS stores the most recent tail diagnostics.
+_lock = RLock()  # rate.PATHS stores the most recent tail diagnostics.
 _D_U_NOTE = 'D_u is not uniquely defined when focal latent variance psi != 1.'
 _GROUP_D_U_NOTE = 'Loadings or thresholds differ between groups; D_u is not reported.'
 _VAR_MIN = 1e-12
 _VAR_ERR = 'The sum-score variance is zero or not finite; risk is undefined.'
-_DIAG_WARNING = (
+_RANGE_WARNING = (
     'Analytic approximation may be inaccurate (tail probability clipped or '
-    'input outside the validated range); verify with mc_check().'
+    'input outside the validated range)'
 )
 
 
@@ -97,7 +97,7 @@ def params_from_standardized(std_loading, thresholds, theta_ratio, psi=1.):
     Reference group has latent variance 1 and total latent response variance 1.
     Conversion: lambda = std_loading / sqrt(1 - std_loading^2),
     tau = thresholds / sqrt(1 - std_loading^2), theta_r = 1, theta_f = theta_ratio.
-    psi is the focal latent variance and is passed through unchanged.
+    psi is the focal latent variance.
     """
     try:
         sl = np.asarray(std_loading, dtype=float)
@@ -169,14 +169,12 @@ def _build_diagnostics(lam, tau, tr, tf, psi, nr, nf, vr, vf, kr, kf, clipped, f
     ratio = min(nr, nf) / max(nr, nf)
     std_l = lam / np.sqrt(lam * lam + tr)
     th_ratio = tf / tr
-    if focal is None:
-        min_prob = _min_category_prob(lam, tau, tr, tf, psi)
-    else:
-        lam_f, tau_f = focal
-        effective_lam_f = lam_f if psi == 1.0 else lam_f * math.sqrt(psi)
-        prob_r = _group_min_prob(lam, tau, tr)
-        prob_f = _group_min_prob(effective_lam_f, tau_f, tf)
-        min_prob = min(prob_r, prob_f)
+    lam_f, tau_f = (lam, tau) if focal is None else focal
+    effective_lam_f = lam_f if psi == 1.0 else lam_f * math.sqrt(psi)
+    prob_r = _group_min_prob(lam, tau, tr)
+    prob_f = _group_min_prob(effective_lam_f, tau_f, tf)
+    min_prob = min(prob_r, prob_f)
+    e_min = min(nr * prob_r, nf * prob_f)
 
     out_of_range = []
     j_lo, j_hi = bounds['J']
@@ -231,26 +229,35 @@ def _build_diagnostics(lam, tau, tr, tf, psi, nr, nf, vr, vf, kr, kf, clipped, f
         if np.any(threshold_shift > maximum):
             preset_reasons.append(f'standardized tau_f difference exceeds {maximum}')
         out_of_range.extend(preset_reasons)
+    if psi != 1.0:
+        out_of_range.append('psi != 1 (focal latent variance checked only in the empirical example)')
     in_range = len(out_of_range) == 0
-    skew_r = float(kr / (vr ** 1.5))
-    skew_f = float(kf / (vf ** 1.5))
-    warning = _DIAG_WARNING if (bool(clipped) or not in_range) else None
+    failure_flag = bool(clipped) or e_min < 2
+    reasons = []
+    if e_min < 2:
+        reasons.append('smallest expected category count is below 2')
+    if clipped:
+        reasons.append('corrected approximation clipped')
+    if not in_range and (not preset_reasons or failure_flag or psi != 1.0):
+        reasons.append(_RANGE_WARNING)
     if preset_reasons:
-        warning = ('Preset warning bounds for group-specific parameters exceeded ('
-                   + '; '.join(preset_reasons) + '); verify with mc_check().')
+        reasons.append('Preset warning bounds for group-specific parameters exceeded ('
+                       + '; '.join(preset_reasons) + ')')
     diagnostics = {
-        'clipped': bool(clipped),
         'min_category_prob': float(min_prob),
         'var_r': float(vr),
         'var_f': float(vf),
-        'skew_r': skew_r,
-        'skew_f': skew_f,
         'in_validated_range': in_range,
         'out_of_range': out_of_range,
-        'warning': warning,
+        'warning': '; '.join([*reasons, 'verify with mc_check().']) if reasons else None,
+        'E_min': e_min,
+        'failure_flag': failure_flag,
     }
-    if focal is not None:
-        diagnostics['E_min'] = min(nr * prob_r, nf * prob_f)
+    if kr is not None and kf is not None:
+        diagnostics['skew_r'] = float(kr / (vr ** 1.5))
+        diagnostics['skew_f'] = float(kf / (vf ** 1.5))
+    if clipped is not None:
+        diagnostics['clipped'] = bool(clipped)
     return diagnostics
 
 
@@ -286,6 +293,11 @@ def evaluate(params, n_r, n_f):
     Accepts optional focal latent variance params['psi'] > 0 (default 1).
     When psi != 1, focal loadings are scaled by sqrt(psi), D_u is None, and
     D_u_note explains that D_u has no unique definition.
+
+    Diagnostics always include E_min, the smallest expected category count
+    across items, categories and groups. The stress-test failure_flag is true
+    when E_min < 2 or the corrected approximation is clipped.
+    in_validated_range independently checks each validation-grid dimension.
     """
     p = validate_params(params)
     nr = sample_size(n_r, 'n_r'); nf = sample_size(n_f, 'n_f')
@@ -371,7 +383,10 @@ def pooled_risk(params, n_r, n_f):
         (for reference only; NaN with edgeworth_note if Edgeworth fails);
       - h: ratio of the pooled-variance standard error to the actual standard
         error of the mean difference;
-      - df_effective: Satterthwaite effective degrees of freedom.
+      - df_effective: Satterthwaite effective degrees of freedom;
+      - diagnostics: E_min and the stress-test failure_flag (E_min < 2 or the
+        Edgeworth approximation is clipped), with in_validated_range checking
+        each validation-grid dimension independently.
 
     Accepts optional focal latent variance params['psi'] > 0 (default 1).
     Supplied alpha is ignored (set to 0).
@@ -385,6 +400,7 @@ def pooled_risk(params, n_r, n_f):
         try:
             mr, vr, _, _ = core.group_moments(lam, tau, tr, 0.)
             mf, vf, _, _ = core.group_moments(lam_f, tau_f, tf, 0.)
+            _check_variances(vr, vf)
             base = core.rates_from_moments(mr, vr, mf, vf, nr, nf)
             orig_rate = float(base['rates']['pooled'])
             norm_part = pooled_mod.normal_satterthwaite(core, mr, vr, mf, vf, nr, nf)
@@ -392,6 +408,7 @@ def pooled_risk(params, n_r, n_f):
             h_val = float(norm_part['k'])
             df_eff = float(norm_part['df_eff'])
             edgeworth_note = None
+            clipped = None
             try:
                 r_m4 = pooled_mod.std_cumulants_group(core, lam, tau, tr, 0., vr)
                 f_m4 = pooled_mod.std_cumulants_group(core, lam_f, tau_f, tf, 0., vf)
@@ -402,6 +419,8 @@ def pooled_risk(params, n_r, n_f):
                 if not math.isfinite(edgeworth):
                     edgeworth = float('nan')
                     edgeworth_note = 'Edgeworth returned a non-finite rate.'
+                else:
+                    clipped = ev['clipped']
             except Exception as exc:
                 edgeworth = float('nan')
                 edgeworth_note = str(exc) or type(exc).__name__
@@ -411,6 +430,10 @@ def pooled_risk(params, n_r, n_f):
                 'edgeworth': edgeworth,
                 'h': h_val,
                 'df_effective': df_eff,
+                'diagnostics': _build_diagnostics(
+                    lam, tau, tr, tf, p['psi'], nr, nf, vr, vf, None, None, clipped,
+                    focal=(raw_lam_f, tau_f) if _group_specific(p) else None,
+                ),
             }
             if edgeworth_note is not None:
                 out['edgeworth_note'] = edgeworth_note
@@ -422,19 +445,20 @@ def pooled_risk(params, n_r, n_f):
 def dmacs_scale(params):
     p = validate_params(params)
     group_specific = _group_specific(p)
+    lam, tau, tr, tf = _arrays(p)
+    raw_lam_f, tau_f = _focal_arrays(p, lam, tau)
+    lam_f = raw_lam_f if p['psi'] == 1. else raw_lam_f * math.sqrt(p['psi'])
+    mr, vr, _, _ = core.group_moments(lam, tau, tr, 0.)
+    mf, vf, _, _ = core.group_moments(lam_f, tau_f, tf, 0.)
+    _check_variances(vr, vf)
     if p['psi'] == 1. and not group_specific:
-        adapter = risk.ArrayCore(*_arrays(p))
+        adapter = risk.ArrayCore(lam, tau, tr, tf)
         with _lock:
             try:
                 raw = risk.science.dmacs(adapter, dict(alpha=0., nr=30, ratio=1.))
             finally:
                 core._rate.PATHS.clear()
         return dict(D_s=raw['signed_integral'], D_u=raw['unsigned'])
-    lam, tau, tr, tf = _arrays(p)
-    raw_lam_f, tau_f = _focal_arrays(p, lam, tau)
-    lam_f = raw_lam_f if p['psi'] == 1. else raw_lam_f * math.sqrt(p['psi'])
-    mr, vr, _, _ = core.group_moments(lam, tau, tr, 0.)
-    mf, vf, _, _ = core.group_moments(lam_f, tau_f, tf, 0.)
     return dict(D_s=(mf - mr) / math.sqrt((vr + vf) / 2.), D_u=None,
                 D_u_note=_GROUP_D_U_NOTE if group_specific else _D_U_NOTE)
 
@@ -467,7 +491,7 @@ def mc_check(params, n_r, n_f, R, seed, *, heartbeat=None):
     """Two-sided .05 Welch rejection rate at alpha=0, with 99% Wilson CI.
 
     Integer/SeedSequence: spawn R independent repeats. A sequence of exactly
-    R SeedSequences can reproduce a frozen subtree or a shard of it.
+    R SeedSequences sets the stream for each replication, including a shard.
     Accepts optional focal latent variance params['psi'] > 0 (default 1).
     """
     p = validate_params(params); nr = sample_size(n_r, 'n_r'); nf = sample_size(n_f, 'n_f')
@@ -480,7 +504,7 @@ def mc_check(params, n_r, n_f, R, seed, *, heartbeat=None):
     else:
         parent = seed if isinstance(seed, np.random.SeedSequence) else np.random.SeedSequence(seed)
         seeds = parent.spawn(int(R))
-    # Residual-unit normalization expresses arbitrary theta_r through frozen draw.
+    # Normalize each item by its reference residual standard deviation before drawing responses.
     lam, tau, tr, tf = _arrays(p)
     residual_sd = np.sqrt(tr)
     normalized = {'lambda': lam / residual_sd, 'tau': tau / residual_sd[:, None],

@@ -1,6 +1,6 @@
 # OrdInvRisk
 
-Probit–normal ordinal total-score noninvariance risk. Version **1.1.1**.
+Probit–normal ordinal total-score noninvariance risk. Version **1.1.2**.
 
 The Python package and its release tests were run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12); the web application interface was run on Windows 11 only.
 
@@ -44,9 +44,14 @@ thresholds and latent variances. `delta_risk` subtracts that baseline from
 `corrected`, isolating the contribution of the residual variance difference.
 To assess a loading or threshold difference, specify a separate counterfactual.
 
-The diagnostic `E_min` for group-specific parameters is the smallest expected
-category count across both groups and all items. Two preset warning bounds
-apply item by item: `lambda_f / lambda` must be within [0.7, 1.3], and
+Both `evaluate()` and `pooled_risk()` report `E_min`, the smallest expected
+category count across items, categories and groups. The stress-test diagnostic
+`failure_flag` is true when `E_min < 2` or the corrected approximation is clipped.
+`in_validated_range` independently checks each dimension of the validation grid.
+A focal latent variance other than 1 is outside that range. A warning recommends
+`mc_check()` when the failure flag is true.
+
+Two preset warning bounds apply item by item: `lambda_f / lambda` must be within [0.7, 1.3], and
 `abs(tau_f - tau) / sqrt(lambda**2 + theta_r)` must be at most 0.4.
 Exceeding either bound triggers a recommendation to verify with `mc_check()`.
 
@@ -307,7 +312,7 @@ D_tol solves K(D)=e and is not a separately MC-validated boundary at every point
 D_u does not share D_s's calibration interpretation.
 
 The model assumes local independence, probit links and normal latent variables.
-The historical validation grids used equal loadings and thresholds across groups.
+The validation grids for the equal-measurement model used common loadings and thresholds across groups.
 Misspecifying the link or latent distribution can change risk. This software does not correct or
 diagnose misspecification. Plug-in point estimates ignore parameter uncertainty.
 Delta-method intervals invert the full 36-coordinate observed information before
@@ -320,7 +325,7 @@ included in the package.
 
 ## Citation
 
-Cite OrdInvRisk 1.1.1 and the associated manuscript.
+Cite OrdInvRisk 1.1.2 and the associated manuscript.
 
 ## License
 

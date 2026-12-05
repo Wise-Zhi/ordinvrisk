@@ -1,6 +1,6 @@
 # OrdInvRisk for R
 
-Version **1.1.1**. This package estimates the rejection probability of a total-score t test under equal latent means. It reports D_u when both groups share loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance baseline and a risk difference, with diagnostics for tail clipping, category probabilities, group variance and skewness, and range warnings. The package also provides a Monte Carlo check.
+Version **1.1.2**. This package estimates the rejection probability of a total-score t test under equal latent means. It reports D_u when both groups share loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance baseline and a risk difference, with diagnostics for tail clipping, category probabilities, group variance and skewness, and range warnings. The package also provides a Monte Carlo check.
 
 Use this package for locally independent ordinal items with a probit link,
 normal latent variables, positive loadings and positive residual variances. The reference latent variance is one. The package calculates risk from model parameters and can extract them from an identified two-group lavaan fit.
@@ -10,7 +10,7 @@ normal latent variables, positive loadings and positive residual variances. The 
 | Starting point | Items and response options | Risk point estimate | Interval |
 |---|---|---|---|
 | Parameters: Python `evaluate`, R `evaluate`, or Manual entry in the web application | any number of items and response options, with the same number of options for every item (web form: 1–40 items, 2–10 options) | yes | no (no estimation) |
-| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | 95% delta interval for equal-measurement fits when available |
+| A two-group, single-factor lavaan fit (R) | any number of items and response options, with the same number of options for every item and all options observed in both groups; the model must be identified | yes | 95% delta interval (equal or group-specific loadings and thresholds) when available |
 
 The calculations accept these inputs.
 
@@ -19,9 +19,9 @@ R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub A
 ## Install a local source archive
 
 From the source directory's parent, create the archive with `R CMD build ordinvrisk-R`
-and install it with `R CMD INSTALL ordinvrisk_1.1.1.tar.gz`. On Windows, use
+and install it with `R CMD INSTALL ordinvrisk_1.1.2.tar.gz`. On Windows, use
 `R.exe` in these commands. From an R session, install the local archive with
-`install.packages("ordinvrisk_1.1.1.tar.gz", repos = NULL, type = "source")`.
+`install.packages("ordinvrisk_1.1.2.tar.gz", repos = NULL, type = "source")`.
 
 The core uses only packages supplied with R. The lavaan interface is optional;
 install lavaan separately in your own environment if you need it.
@@ -44,9 +44,14 @@ loadings, thresholds and latent variances. `delta_risk` subtracts `baseline`
 from `corrected` and measures the residual variance difference's contribution.
 Specify a separate counterfactual to assess a loading or threshold difference.
 
-With group-specific inputs, `diagnostics$E_min` is the smallest expected
-category count across both groups and all items. The preset warning bounds
-check each `lambda_f / lambda` against [0.7, 1.3] and each
+Both `evaluate()` and `pooled_risk()` report `E_min`, the smallest expected
+category count across items, categories and groups. The stress-test diagnostic
+`failure_flag` is true when `E_min < 2` or the corrected approximation is clipped.
+`in_validated_range` independently checks each dimension of the validation grid.
+A focal latent variance other than 1 is outside that range. A warning recommends
+`mc_check()` when the failure flag is true.
+
+The preset warning bounds check each `lambda_f / lambda` against [0.7, 1.3] and each
 `abs(tau_f - tau) / sqrt(lambda^2 + theta_r)` against a maximum of 0.4.
 Exceeding either bound triggers a recommendation to verify with `mc_check()`.
 
@@ -208,7 +213,7 @@ approximation and a design-specific MC check.
 `K` is a calibration approximation; `D_tol` solves K(D)=e and is not an
 independently MC-validated boundary at every value. `D_u` has no such calibration
 interpretation. Misspecified links, latent distributions and residual dependence
-fall outside the model. The historical grids used equal loadings and thresholds
+fall outside the model. The equal-measurement grids used common loadings and thresholds
 across groups. The calculations neither
 diagnose nor correct misspecification. Plug-in estimates ignore parameter
 uncertainty and numerical agreement alone does not validate a model.

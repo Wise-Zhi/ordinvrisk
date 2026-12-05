@@ -19,8 +19,8 @@ def tails(core, mr, vr, k3r, mf, vf, k3f, nr, nf):
     delta = (mf-mr)/math.sqrt(v)
     df = base['dfs']['Welch']
     critical = float(t.ppf(.975,df))
-    # Use exactly the stable frozen baseline tail implementation, including A.
-    path = core._rate.PATHS[-2]  # Welch precedes pooled in frozen core.
+    # Evaluate the baseline tails with the integral A fallback.
+    path = core._rate.PATHS[-2]  # Select the Welch tail diagnostics.
     upper0 = path['upper']['value']
     lower0 = path['lower']['value']
     a = (k3f/nf**2-k3r/nr**2)/v**1.5

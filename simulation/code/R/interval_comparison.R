@@ -30,7 +30,7 @@ suppressPackageStartupMessages({
 stopifnot(
   as.character(getRversion()) == "4.6.2",
   as.character(packageVersion("lavaan")) == "0.7.3",
-  as.character(packageVersion("ordinvrisk")) == "1.1.1"
+  as.character(packageVersion("ordinvrisk")) == "1.1.2"
 )
 
 # Load C++ R DLL by absolute path and verify SHA-256 from getLoadedDLLs() before any computation
@@ -305,7 +305,7 @@ run_one_L <- function(row, mat, Z_mat) {
     return(out)
   }
 
-  # Extract 1.1.1 internal coordinates and mapper (unchanged)
+  # Extract free-parameter coordinates and the parameter mapper
   pt <- lavaan::parTable(fit)
   if (!ns$.lavaan_direct_equalities(pt)) {
     for (m in c("D1", "D2", "PS")) out[[m]] <- list(status = "unavailable", reason = "unsupported_equality_constraint")
@@ -436,7 +436,7 @@ run_one_L <- function(row, mat, Z_mat) {
     out$cpu_d2 <- cpu_now() - t0
   }
 
-  # 4. PS (Section 2.6: if budget expired during D2, PS is recorded as timeout_not_started)
+  # 4. PS (record timeout_not_started if D2 exhausted the time budget)
   if (run_ps) {
     if ((identical(out$D2$status, "unavailable") && identical(out$D2$reason, "timeout")) ||
         wall_now() > d2_ps_deadline) {

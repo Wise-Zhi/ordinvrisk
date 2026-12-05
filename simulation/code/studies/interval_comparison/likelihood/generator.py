@@ -1,7 +1,7 @@
 """Independent probit generator; categories 1..6, arbitrary item parameters.
 
-prior's generator uses core.arrays, which cannot express itemwise focal variances
-and arbitrary itemwise thresholds; thus cell 4.2 requires this new generator.
+Accepts item-specific thresholds and focal residual variances.
+
 """
 import numpy as np
 

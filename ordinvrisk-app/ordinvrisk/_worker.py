@@ -1,10 +1,10 @@
-"""One unchanged optimization start. Imported only by fit subprocesses."""
+"""Run one optimization start in a fit subprocess."""
 import json
 from pathlib import Path
 import sys
 import time
 import numpy as np
-from ._frozen import estimation
+from ._numerics import estimation
 from .storage import atomic_json
 
 def main():

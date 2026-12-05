@@ -1,4 +1,4 @@
-"""prior prescribed two-tail survival formula and integral A fallback."""
+"""Two-tail survival formula with integral A fallback."""
 import numpy as np
 from scipy.integrate import quad
 from scipy.special import ndtr

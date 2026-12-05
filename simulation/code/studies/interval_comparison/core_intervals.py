@@ -1,4 +1,4 @@
-"""prior shared interval computation (D1, D2, PS), atomic I/O, SHA, and Windows memory."""
+"""Interval computation (D1, D2, PS), atomic I/O, SHA-256, and Windows memory use."""
 
 from datetime import datetime, timezone
 import hashlib

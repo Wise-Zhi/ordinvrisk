@@ -10,6 +10,8 @@
     "baseline": 0.05000000000000001,
     "delta_risk": 0.017959892374461668,
     "diagnostics": {
+      "E_min": 27.16306342781418,
+      "failure_flag": false,
       "clipped": false,
       "min_category_prob": 0.027272419003192883,
       "var_r": 23.17762250258474,

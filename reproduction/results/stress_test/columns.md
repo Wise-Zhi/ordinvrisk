@@ -38,7 +38,7 @@
 
 ## `independent_conditions.csv`
 
-- **Row unit**: One independently sampled stress-test condition used to evaluate the frozen failure diagnostic rule (E_min < 2 or clipped; 160 rows).
+- **Row unit**: One independently sampled stress-test condition used to evaluate the prespecified failure diagnostic rule (E_min < 2 or clipped; 160 rows).
 - **Missing values**: Represented as empty string (none present).
 
 | Column | Type | Description |
@@ -59,7 +59,7 @@
 | `cat_prob_min_r` | `float` | Minimum marginal category probability in the reference group. |
 | `cat_prob_min_f` | `float` | Minimum marginal category probability in the focal group. |
 | `E_min` | `float` | Minimum expected category count across items, categories, and groups. |
-| `diagnostic_flag` | `bool` | Whether the frozen failure diagnostic (E_min < 2 or clipped) flagged the condition. |
+| `diagnostic_flag` | `bool` | Whether the prespecified failure diagnostic (E_min < 2 or clipped) flagged the condition. |
 | `published_warning` | `bool` | Whether the package out-of-range/clipping warning flagged the condition. |
 | `mc_welch_rejected` | `int` | Monte Carlo Welch rejections at nominal level .05. |
 | `mc_R` | `int` | Total Monte Carlo replications (20,000). |

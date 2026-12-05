@@ -1,4 +1,4 @@
-"""Data handling and unchanged ten-start M1 estimation."""
+"""Data preparation and ten-start M1 estimation."""
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -9,7 +9,7 @@ import tempfile
 import numpy as np
 import pandas as pd
 from .api import evaluate, sample_size, _lock
-from ._frozen import core, estimation as est, numerical
+from ._numerics import core, estimation as est, numerical
 
 def prepare_data(data,items,group,*,reference=None,reverse=(),keying=None,categories=6):
     if len(items)!=5 or categories!=6:

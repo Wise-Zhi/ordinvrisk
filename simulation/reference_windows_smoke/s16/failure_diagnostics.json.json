@@ -1,7 +1,7 @@
 {
   "summary": {
     "0.015": {
-      "frozen": {
+      "rule": {
         "n": 1,
         "flagged": 1,
         "failures": 1,
@@ -44,7 +44,7 @@
       }
     },
     "0.02": {
-      "frozen": {
+      "rule": {
         "n": 1,
         "flagged": 1,
         "failures": 1,
@@ -87,7 +87,7 @@
       }
     },
     "0.025": {
-      "frozen": {
+      "rule": {
         "n": 1,
         "flagged": 1,
         "failures": 1,
@@ -247,11 +247,11 @@
         "E_min": 0.5892091669864947,
         "magnitude": 0.0
       },
-      "warning": "Analytic approximation may be inaccurate (tail probability clipped or input outside the validated range); verify with mc_check().",
+      "warning": "smallest expected category count is below 2; Analytic approximation may be inaccurate (tail probability clipped or input outside the validated range); verify with mc_check().",
       "error": 0.04999999999999998,
       "near_boundary": false,
       "marks": {
-        "frozen": true,
+        "rule": true,
         "clipped": false,
         "published": true
       }

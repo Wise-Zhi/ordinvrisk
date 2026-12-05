@@ -128,7 +128,7 @@ read_binary_data <- function(data_path, n_r, n_f, model_type) {
 }
 
 is_timeout_message <- function(msg) {
-  grepl("elapsed time limit|cpu time limit|流逝时间限制|CPU时间限制", msg, ignore.case = TRUE)
+  grepl("elapsed time limit|cpu time limit|\u6d41\u901d\u65f6\u95f4\u9650\u5236|CPU\u65f6\u95f4\u9650\u5236", msg, ignore.case = TRUE)
 }
 
 run_one_replication <- function(row, equal_syntax_str, partial_syntax_str) {
@@ -306,7 +306,7 @@ main <- function() {
   stopifnot(
     as.character(getRversion()) == "4.6.2",
     as.character(packageVersion("lavaan")) == "0.7.3",
-    as.character(packageVersion("ordinvrisk")) == "1.1.1"
+    as.character(packageVersion("ordinvrisk")) == "1.1.2"
   )
   message("lavaan ", packageVersion("lavaan"), " loaded from ", find.package("lavaan"))
   message("ordinvrisk ", packageVersion("ordinvrisk"), " loaded from ", find.package("ordinvrisk"))

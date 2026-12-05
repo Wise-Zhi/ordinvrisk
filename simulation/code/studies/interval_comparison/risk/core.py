@@ -1,4 +1,4 @@
-"""prior candidate: deterministic moments and ordinal Monte Carlo; NOT YET FROZEN."""
+"""Deterministic score moments and Monte Carlo sampling for ordinal responses."""
 import functools
 import itertools
 import numpy as np
@@ -7,7 +7,7 @@ from scipy.stats import t, nct, norm
 
 import importlib.util as _ilu
 from pathlib import Path as _Path
-_rs = _ilu.spec_from_file_location('prior_rate', (_Path(__file__).resolve().parent/'rate.py').resolve())
+_rs = _ilu.spec_from_file_location('rate_module', (_Path(__file__).resolve().parent/'rate.py').resolve())
 _rate = _ilu.module_from_spec(_rs)
 _rs.loader.exec_module(_rate)
 two_sided_rate = _rate.two_sided_rate

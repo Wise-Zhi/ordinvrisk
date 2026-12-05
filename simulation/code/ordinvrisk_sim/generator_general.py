@@ -1,6 +1,6 @@
 """Variance-matched logistic/probit residuals and skew-normal latent draws.
 
-PN reproduces frozen core RNG call order exactly. Tests remain in frozen core.
+Probit-normal draws sample the latent variable before item residuals.
 """
 import math
 import numpy as np

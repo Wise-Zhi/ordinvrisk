@@ -25,11 +25,11 @@ def load_package():
     namespace = ModuleType("_group_risk")
     namespace.__path__ = [str(PACKAGE)]
     sys.modules[namespace.__name__] = namespace
-    frozen = PACKAGE / "_frozen"
-    load("_group_risk._frozen", frozen / "__init__.py")
-    for path in sorted(frozen.glob("*.py")):
+    numerics_dir = PACKAGE / "_numerics"
+    load("_group_risk._numerics", numerics_dir / "__init__.py")
+    for path in sorted(numerics_dir.glob("*.py")):
         if path.name != "__init__.py":
-            name = "_group_risk._frozen." + path.stem
+            name = "_group_risk._numerics." + path.stem
             if name not in sys.modules:
                 load(name, path)
     return load("_group_risk.api", PACKAGE / "api.py")

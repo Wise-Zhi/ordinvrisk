@@ -89,7 +89,7 @@
 |---|---|---|
 | `full_design_size` | `int` | Total number of conditions in the full factorial design space. |
 | `calibration_pool_size` | `int` | Number of eligible conditions for the calibration grid (alpha = 0, .06 <= K <= .20). |
-| `pooled_remaining_size` | `int` | Number of conditions remaining in the full design after excluding all earlier grids and development sets. |
+| `pooled_remaining_size` | `int` | Number of conditions remaining in the full design after excluding conditions in the other grids and development sets. |
 
 ## `pooled_conditions.csv`
 

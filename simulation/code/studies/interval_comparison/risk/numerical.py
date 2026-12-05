@@ -1,10 +1,10 @@
-"""prior frozen-candidate scientific adapter and delta calculations."""
+"""Risk evaluation and delta-method intervals."""
 import importlib.util
 from pathlib import Path
 import numpy as np
 from scipy.special import expit, logit
 
-_spec = importlib.util.spec_from_file_location('prior_numeric_io', Path(__file__).resolve().with_name('io08.py'))
+_spec = importlib.util.spec_from_file_location('numeric_io_module', Path(__file__).resolve().with_name('numeric_io.py'))
 io = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(io)
 est, risk = io.load('estimation'), io.load('risk')
@@ -13,7 +13,7 @@ Z = 1.959964
 
 
 def values(parameters, nr, nf):
-    # The same function is used for prior points and every fitted bootstrap point.
+    # Evaluate risk at the input parameters or a fitted bootstrap estimate.
     # alpha is intentionally omitted and evaluate_arrays explicitly receives 0.
     raw = risk.evaluate_arrays(parameters['lambda'], parameters['tau'], np.ones(5),
                                parameters['theta_f'], nr, nf, 0.)
@@ -78,14 +78,14 @@ def information_columns(d, data):
             if i == j:
                 column[i] = (fun(x+eye[i])-2*f0+fun(x-eye[i]))/h**2
             else:
-                # Match frozen diagnose's order of floating-point additions.
+                # Apply the higher-index perturbation first.
                 hi, lo = max(i, j), min(i, j)
                 column[i] = (fun(x+eye[hi]+eye[lo])-fun(x+eye[hi]-eye[lo])-
                              fun(x-eye[hi]+eye[lo])+fun(x-eye[hi]-eye[lo]))/(4*h*h)
         relative = float(np.linalg.norm(column-previous[:, j])/np.linalg.norm(previous[:, j]))
-        columns[name] = dict(index=j, actual=column.tolist(), inherited=previous[:, j].tolist(),
+        columns[name] = dict(index=j, actual=column.tolist(), stored=previous[:, j].tolist(),
                              relative_L2=relative, passed=relative <= 1e-3)
-    # The inherited matrix is already in est.pack coordinates; J=I. Were
+    # The stored matrix is already in est.pack coordinates; J=I. Were
     # coordinates y=g(x) different, H_x=J.T H_y J + sum_k score_y[k] Hessian(g_k).
     # No conversion is applied: the three independently recomputed columns agree.
     return dict(passed=all(c['passed'] for c in columns.values()), columns=columns,
@@ -96,7 +96,7 @@ def information_columns(d, data):
 def delta(d, nr, nf):
     point = values(d['parameters'], nr, nf)
     if d['near_singular']:
-        return dict(label='不可用', reason='prior observed information near singular', point=point)
+        return dict(label='unavailable', reason='observed information near singular', point=point)
     try:
         # Invert ALL 36 coordinates before removing alpha; a conditional inverse
         # of the 35x35 information block is not the requested covariance.
@@ -127,7 +127,7 @@ def delta(d, nr, nf):
                              gradient_1e5=g[i].tolist(), gradient_1e4=g4[i].tolist(),
                              step_difference=(g[i]-g4[i]).tolist(),
                              max_abs_step_difference=float(np.max(np.abs(g[i]-g4[i]))))
-        return dict(label='可用', point=point, outputs=result, full_inverse_eigenvalues=eig.tolist(),
+        return dict(label='available', point=point, outputs=result, full_inverse_eigenvalues=eig.tolist(),
                     covariance=covariance.tolist(), inverse_then_remove_alpha=True)
     except (np.linalg.LinAlgError, ValueError) as exc:
-        return dict(label='不可用', reason=str(exc), point=point)
+        return dict(label='unavailable', reason=str(exc), point=point)

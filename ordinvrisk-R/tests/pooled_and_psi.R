@@ -10,8 +10,12 @@ p <- list(
 
 # pooled_risk contract
 pr <- pooled_risk(p, 120, 60)
-stopifnot(identical(names(pr), c("original", "rescaled", "edgeworth", "h", "df_effective")))
-stopifnot(all(vapply(pr, function(x) is.numeric(x) && length(x) == 1 && is.finite(x), logical(1))))
+numeric_keys <- c("original", "rescaled", "edgeworth", "h", "df_effective")
+stopifnot(identical(names(pr), c(numeric_keys, "diagnostics")))
+stopifnot(all(vapply(pr[numeric_keys], function(x) is.numeric(x) && length(x) == 1 &&
+                     is.finite(x), logical(1))))
+stopifnot(all(c("E_min", "failure_flag", "in_validated_range", "warning") %in%
+              names(pr$diagnostics)))
 stopifnot(pr$original >= 0 && pr$original <= 1)
 stopifnot(pr$rescaled >= 0 && pr$rescaled <= 1)
 stopifnot(pr$edgeworth >= 0 && pr$edgeworth <= 1)
