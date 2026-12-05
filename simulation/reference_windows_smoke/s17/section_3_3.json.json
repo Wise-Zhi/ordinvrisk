@@ -20,7 +20,7 @@
       "skew_f": -0.5898228555860902,
       "in_validated_range": false,
       "out_of_range": [
-        "sample_size_ratio=0.494208 < 0.5",
+        "n_f/n_r=2.02344 > 1: focal group larger than reference group",
         "max(std_loading)=0.838688 > 0.707107"
       ],
       "warning": "Analytic approximation may be inaccurate (tail probability clipped or input outside the validated range); verify with mc_check()."

@@ -25,6 +25,8 @@ def main() -> int:
     parser.add_argument("--replications", type=int, default=None)
     parser.add_argument("--mc-blocks", type=int, default=None)
     parser.add_argument("--n-starts", type=int, default=None)
+    parser.add_argument("--export-checkpoints", type=Path,
+                        help="Write the likelihood fitting inputs for study 19 as JSON.")
     args = parser.parse_args()
     t0 = time.perf_counter()
     cfg_path = Path(args.config).resolve()
@@ -37,6 +39,7 @@ def main() -> int:
     n_blocks = cfg["mc_blocks"] if args.mc_blocks is None else args.mc_blocks
     n_starts = cfg["n_starts"] if args.n_starts is None else args.n_starts
     rows = []
+    checkpoints = {} if args.export_checkpoints is not None else None
     for cond in conds:
         cid = cond["id"]
         p = cond_data["parameters"][cond["truth"]]
@@ -53,6 +56,10 @@ def main() -> int:
         for rep in range(n_reps):
             data = plugin_coverage.draw_dataset(p, nr, nf, cfg["replication_root"], cid, rep)
             runs = [est.fit_start(data, "M1", i) for i in range(n_starts)]
+            if checkpoints is not None:
+                checkpoints[f"{cid}:{rep}"] = {
+                    "root": cfg["replication_root"], "spawn_key": [cid, rep], "fit_starts": runs
+                }
             diag = est.diagnose(data, "M1", runs)
             est_res = plugin_coverage.estimate(diag, nr, nf) if diag["usable"] else None
             rep_out.append({"rep": rep, "usable": diag["usable"],
@@ -65,6 +72,9 @@ def main() -> int:
     (out_dir / "study_11_output.json").write_text(
         json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary))
+    if checkpoints is not None:
+        args.export_checkpoints.write_text(json.dumps(checkpoints, separators=(",", ":")),
+                                           encoding="utf-8")
     return 0
 
 

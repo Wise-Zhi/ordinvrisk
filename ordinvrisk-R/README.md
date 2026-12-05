@@ -1,6 +1,6 @@
 # OrdInvRisk for R
 
-Version **1.1.2**. This package estimates the rejection probability of a total-score t test under equal latent means. It reports D_u when both groups share loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance baseline and a risk difference, with diagnostics for tail clipping, category probabilities, group variance and skewness, and range warnings. The package also provides a Monte Carlo check.
+Version **1.1.3**. This package estimates the rejection probability of a total-score t test under equal latent means. It reports D_u when both groups share loadings and thresholds and the focal latent variance is one. The Welch result includes a residual-invariance baseline and a risk difference, with diagnostics for tail clipping, category probabilities, group variance and skewness, and range warnings. The package also provides a Monte Carlo check.
 
 Use this package for locally independent ordinal items with a probit link,
 normal latent variables, positive loadings and positive residual variances. The reference latent variance is one. The package calculates risk from model parameters and can extract them from an identified two-group lavaan fit.
@@ -19,9 +19,9 @@ R CMD check passes with and without lavaan on Windows, macOS and Linux (GitHub A
 ## Install a local source archive
 
 From the source directory's parent, create the archive with `R CMD build ordinvrisk-R`
-and install it with `R CMD INSTALL ordinvrisk_1.1.2.tar.gz`. On Windows, use
+and install it with `R CMD INSTALL ordinvrisk_1.1.3.tar.gz`. On Windows, use
 `R.exe` in these commands. From an R session, install the local archive with
-`install.packages("ordinvrisk_1.1.2.tar.gz", repos = NULL, type = "source")`.
+`install.packages("ordinvrisk_1.1.3.tar.gz", repos = NULL, type = "source")`.
 
 The core uses only packages supplied with R. The lavaan interface is optional;
 install lavaan separately in your own environment if you need it.
@@ -41,7 +41,7 @@ reference counterpart. The effective focal loading is `lambda_f * sqrt(psi)`.
 
 The Welch `baseline` sets `theta_f = theta_r` while retaining both groups'
 loadings, thresholds and latent variances. `delta_risk` subtracts `baseline`
-from `corrected` and measures the residual variance difference's contribution.
+from `corrected`. When loadings and thresholds are equal across groups, both groups' latent responses share one scale and `delta_risk` can be read as the contribution of the unique-variance difference. With group-specific loadings or thresholds, the scale of the focal latent responses is set by the identification constraints, and `delta_risk` is a counterfactual difference under the parameterization supplied rather than a unique decomposition.
 Specify a separate counterfactual to assess a loading or threshold difference.
 
 Both `evaluate()` and `pooled_risk()` report `E_min`, the smallest expected

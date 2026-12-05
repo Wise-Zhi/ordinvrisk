@@ -166,7 +166,7 @@ def _build_diagnostics(lam, tau, tr, tf, psi, nr, nf, vr, vf, kr, kf, clipped, f
     tol = float(bounds.get('tolerance', 1e-9))
     J = int(len(lam))
     C = int(tau.shape[1] + 1)
-    ratio = min(nr, nf) / max(nr, nf)
+    ratio = nf / nr
     std_l = lam / np.sqrt(lam * lam + tr)
     th_ratio = tf / tr
     lam_f, tau_f = (lam, tau) if focal is None else focal
@@ -199,7 +199,7 @@ def _build_diagnostics(lam, tau, tr, tf, psi, nr, nf, vr, vf, kr, kf, clipped, f
     if ratio < r_lo - tol:
         out_of_range.append(f'sample_size_ratio={ratio:.6g} < {r_lo}')
     elif ratio > r_hi + tol:
-        out_of_range.append(f'sample_size_ratio={ratio:.6g} > {r_hi}')
+        out_of_range.append(f'n_f/n_r={ratio:.6g} > {r_hi:g}: focal group larger than reference group')
 
     sl_lo, sl_hi = bounds['std_loading']
     if float(np.min(std_l)) < sl_lo - tol:

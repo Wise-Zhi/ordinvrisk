@@ -1,6 +1,6 @@
 # ordinvrisk
 
-Version **1.1.2**.
+Version **1.1.3**.
 
 Public repository accompanying the manuscript on the error risk of sum-score group comparisons under partial measurement invariance in ordinal factor models.
 
@@ -40,7 +40,7 @@ python -B -m shiny run ordinvrisk-app/app.py
 # Install and check the R package
 R CMD INSTALL ordinvrisk-R
 R CMD build ordinvrisk-R
-R CMD check --no-manual ordinvrisk_1.1.2.tar.gz
+R CMD check --no-manual ordinvrisk_1.1.3.tar.gz
 ```
 
 #### bash (macOS / Linux)
@@ -56,7 +56,7 @@ python3 -B -m shiny run ordinvrisk-app/app.py
 # Install and check the R package
 R CMD INSTALL ordinvrisk-R
 R CMD build ordinvrisk-R
-R CMD check --no-manual ordinvrisk_1.1.2.tar.gz
+R CMD check --no-manual ordinvrisk_1.1.3.tar.gz
 ```
 
 See `ordinvrisk-app/README.md`, `ordinvrisk-R/README.md`, and `README_CI.md` for detailed usage and cross-platform CI instructions.

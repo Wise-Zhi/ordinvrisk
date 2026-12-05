@@ -655,7 +655,7 @@ jobs:
             install.packages("https://cran.r-project.org/src/contrib/Archive/lavaan/lavaan_0.7-3.tar.gz", repos = NULL, type = "source")
           }
           stopifnot(getRversion() == "4.6.2", packageVersion("lavaan") == "0.7.3",
-                    packageVersion("ordinvrisk") == "1.1.2")
+                    packageVersion("ordinvrisk") == "1.1.3")
           RS
 
       - name: Build and compare both risk core interfaces

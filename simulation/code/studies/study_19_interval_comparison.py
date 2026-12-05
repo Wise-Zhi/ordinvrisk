@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import importlib.util
 import json
 import os
@@ -26,6 +27,9 @@ def load(path, name):
 
 
 def read(path):
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as source:
+            return json.load(source)
     return json.loads(path.read_text(encoding="utf-8"))
 
 

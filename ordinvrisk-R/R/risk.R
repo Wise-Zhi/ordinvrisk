@@ -132,7 +132,7 @@ tolerable_D <- function(n_r, n_f, e) {
   tol <- bounds$tolerance
   J <- length(lam)
   C <- ncol(tau) + 1L
-  ratio <- min(nr, nf) / max(nr, nf)
+  ratio <- nf / nr
   std_l <- lam / sqrt(lam^2 + tr)
   th_ratio <- tf / tr
   raw_lam_f <- if (is.null(focal)) lam else focal$lambda
@@ -162,7 +162,7 @@ tolerable_D <- function(n_r, n_f, e) {
   if (ratio < bounds$sample_size_ratio[1] - tol) {
     out_of_range <- c(out_of_range, sprintf("sample_size_ratio=%.6g < %.6g", ratio, bounds$sample_size_ratio[1]))
   } else if (ratio > bounds$sample_size_ratio[2] + tol) {
-    out_of_range <- c(out_of_range, sprintf("sample_size_ratio=%.6g > %.6g", ratio, bounds$sample_size_ratio[2]))
+    out_of_range <- c(out_of_range, sprintf("n_f/n_r=%.6g > %.6g: focal group larger than reference group", ratio, bounds$sample_size_ratio[2]))
   }
   if (min(std_l) < bounds$std_loading[1] - tol) {
     out_of_range <- c(out_of_range, sprintf("min(std_loading)=%.6g < %.6g", min(std_l), bounds$std_loading[1]))

@@ -17,6 +17,21 @@ for (name in names(cases)) {
 diagnose <- function(case, fun = evaluate, changes = list()) {
   fun(utils::modifyList(case$params, changes), case$n_r, case$n_f)$diagnostics
 }
+sizes <- data.frame(nr = c(1000, 2000, 1000, 500, 30, 20),
+                    nf = c(2000, 1000, 500, 1000, 15, 20),
+                    inside = c(FALSE, FALSE, TRUE, FALSE, TRUE, FALSE))
+for (i in seq_len(nrow(sizes))) {
+  nr <- sizes$nr[i]
+  nf <- sizes$nf[i]
+  for (fun in list(evaluate, pooled_risk)) {
+    diag <- fun(cases$regular$params, nr, nf)$diagnostics
+    stopifnot(identical(diag$in_validated_range, sizes$inside[i]))
+    if (nf > nr)
+      stopifnot("n_f/n_r=2 > 1: focal group larger than reference group" %in% diag$out_of_range)
+    if (nr < 30 || nr > 1000)
+      stopifnot(any(startsWith(diag$out_of_range, sprintf("n_r=%d ", nr))))
+  }
+}
 for (name in names(cases)) {
   case <- cases[[name]]
   for (fun in list(evaluate, pooled_risk)) {

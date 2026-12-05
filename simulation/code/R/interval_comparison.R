@@ -30,7 +30,7 @@ suppressPackageStartupMessages({
 stopifnot(
   as.character(getRversion()) == "4.6.2",
   as.character(packageVersion("lavaan")) == "0.7.3",
-  as.character(packageVersion("ordinvrisk")) == "1.1.2"
+  as.character(packageVersion("ordinvrisk")) == "1.1.3"
 )
 
 # Load C++ R DLL by absolute path and verify SHA-256 from getLoadedDLLs() before any computation

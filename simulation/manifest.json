@@ -1,6 +1,6 @@
 {
   "file_count": 198,
-  "total_bytes": 2983114,
+  "total_bytes": 2985184,
   "files": {
     "code/configs/agreeableness_alternative_models.json": {
       "sha256": "98198bdcc5a83e8a844e72f846d5f0e398af5f8a8a2853fe7cba6ed63ef4335a",
@@ -287,7 +287,7 @@
       "bytes": 13448
     },
     "code/R/interval_comparison.R": {
-      "sha256": "4e1bac2b311399791c702468835e9da67bb8812141b7df64122ec09f8f9c7a55",
+      "sha256": "c82e2168016addd08e010ad5d11c44e697ee20932d25c6595996327476f1b9e5",
       "bytes": 20116
     },
     "code/R/interval_partial.lav": {
@@ -323,7 +323,7 @@
       "bytes": 5275
     },
     "code/R/plugin_coverage.R": {
-      "sha256": "2c6eabcfc63034916850b4fed7919767e969ea6db8cfac20f8b4a39ec5df45fc",
+      "sha256": "f394401ca39161c3116aaa5ea732cb3f18532291cc03373b1ab2ffa7273b388a",
       "bytes": 10982
     },
     "code/R/plugin_coverage_partial.lav": {
@@ -491,8 +491,8 @@
       "bytes": 2979
     },
     "code/studies/study_11_plugin_coverage.py": {
-      "sha256": "d9b6a914421ea8d60a901024b249ac17129679be7954f1a954ea63401785f15b",
-      "bytes": 3498
+      "sha256": "ab9bb6c110117aa0c8ee180811802565e95f09e92d3f1a052749177c6f79e4f0",
+      "bytes": 4104
     },
     "code/studies/study_12_param_recovery.py": {
       "sha256": "a3029754d710b4c9fb58fdf220c2b22f61f74b3c5f0f628c8e9be1014ebab53e",
@@ -523,12 +523,12 @@
       "bytes": 4566
     },
     "code/studies/study_19_interval_comparison.py": {
-      "sha256": "c8ff6f11a4dc9b0f805a60da344ae7a388b5b50ea5cefd3bcb6841f1be5e6ea2",
-      "bytes": 8467
+      "sha256": "5b9e7e50119bfae618606233a4c978eb11834813a0f57f1140a026fad580d141",
+      "bytes": 8609
     },
     "README.md": {
-      "sha256": "b68c186b47ef2ac135e216c9da9b3a3382cf59202f2fbba5b8429e9da70d22c6",
-      "bytes": 14104
+      "sha256": "9200bbff768cab6d3c34ad72c533c0432a27c474516f4eed58b95be620985fac",
+      "bytes": 15398
     },
     "reference_windows_smoke/s02/study_02_output.json": {
       "sha256": "a2f1af2246db39da1eed3b625c32bec77937813f4de8d4a581f69f8f92f1ec12",
@@ -771,8 +771,8 @@
       "bytes": 6252
     },
     "reference_windows_smoke/s17/section_3_3.json.json": {
-      "sha256": "3b9ed0ad1a53c6c3dba02bd6e86ac68bf0c506483bc8aad04e470adf2fc91a35",
-      "bytes": 2468
+      "sha256": "acd8681a05c8c1d7c223fabb6b5a792a8c5c25561abc6df297cf388e8247e4b8",
+      "bytes": 2496
     },
     "reference_windows_smoke/s17/selection.csv.json": {
       "sha256": "f430a9443bdd24a5a446d6897a1030afef1a8bbef9a7b11f8af9d2698f7f5214",

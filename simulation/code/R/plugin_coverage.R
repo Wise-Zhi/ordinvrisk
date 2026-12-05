@@ -306,7 +306,7 @@ main <- function() {
   stopifnot(
     as.character(getRversion()) == "4.6.2",
     as.character(packageVersion("lavaan")) == "0.7.3",
-    as.character(packageVersion("ordinvrisk")) == "1.1.2"
+    as.character(packageVersion("ordinvrisk")) == "1.1.3"
   )
   message("lavaan ", packageVersion("lavaan"), " loaded from ", find.package("lavaan"))
   message("ordinvrisk ", packageVersion("ordinvrisk"), " loaded from ", find.package("ordinvrisk"))

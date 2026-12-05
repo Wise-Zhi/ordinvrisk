@@ -8,6 +8,7 @@
   "J": [5, 20],
   "C": [2, 7],
   "n_r": [30, 1000],
+  "sample_size_ratio_definition": "n_f/n_r",
   "sample_size_ratio": [0.5, 1.0],
   "std_loading": [0.37139067635410367, 0.7071067811865475],
   "theta_ratio": [0.25, 4.0],

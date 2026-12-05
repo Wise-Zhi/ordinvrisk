@@ -22,6 +22,20 @@ def _evaluate(case, function=evaluate, **changes):
     return function(dict(case["params"], **changes), case["n_r"], case["n_f"])["diagnostics"]
 
 
+@pytest.mark.parametrize("nr,nf,inside", [
+    (1000, 2000, False), (2000, 1000, False), (1000, 500, True),
+    (500, 1000, False), (30, 15, True), (20, 20, False),
+])
+def test_directed_sample_size_range(cases, nr, nf, inside):
+    for function in (evaluate, pooled_risk):
+        diag = function(cases["regular"]["params"], nr, nf)["diagnostics"]
+        assert diag["in_validated_range"] is inside
+        if nf > nr:
+            assert "n_f/n_r=2 > 1: focal group larger than reference group" in diag["out_of_range"]
+        if nr < 30 or nr > 1000:
+            assert any(reason.startswith(f"n_r={nr} ") for reason in diag["out_of_range"])
+
+
 @pytest.mark.parametrize("function", [evaluate, pooled_risk])
 @pytest.mark.parametrize("name", ["sparse", "regular"])
 def test_expected_counts(cases, name, function):

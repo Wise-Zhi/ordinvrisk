@@ -1,5 +1,9 @@
 # Column Definitions: `bfi/`
 
+## `interval_comparison_likelihood_checkpoints.json.gz`
+
+Each JSON key has the form `source_condition:replication`. Source conditions 0 through 5 correspond to interval-comparison conditions 8 through 13. Each has 500 replications numbered from 0. `root` is the integer seed and `spawn_key` is the ordered pair of source condition and replication used to regenerate the dataset. `fit_starts` holds the ten optimizer results in start order, including parameter vectors, log likelihoods, convergence flags and quadrature histories.
+
 ## `scale_estimates.csv`
 
 - **Row unit**: One bfi personality scale (Agreeableness, Conscientiousness, Extraversion, Neuroticism, Openness; 5 rows).

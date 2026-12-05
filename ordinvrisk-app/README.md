@@ -1,6 +1,6 @@
 # OrdInvRisk
 
-Probit–normal ordinal total-score noninvariance risk. Version **1.1.2**.
+Probit–normal ordinal total-score noninvariance risk. Version **1.1.3**.
 
 The Python package and its release tests were run on Windows, macOS and Linux (GitHub Actions runners, Python 3.12); the web application interface was run on Windows 11 only.
 
@@ -41,7 +41,7 @@ and validation rules. Each omitted key defaults to its reference counterpart.
 The effective focal loading is `lambda_f * sqrt(psi)`. The Welch
 `baseline` sets `theta_f = theta_r` while retaining both groups' loadings,
 thresholds and latent variances. `delta_risk` subtracts that baseline from
-`corrected`, isolating the contribution of the residual variance difference.
+`corrected`. When loadings and thresholds are equal across groups, both groups' latent responses share one scale and `delta_risk` can be read as the contribution of the unique-variance difference. With group-specific loadings or thresholds, the scale of the focal latent responses is set by the identification constraints, and `delta_risk` is a counterfactual difference under the parameterization supplied rather than a unique decomposition.
 To assess a loading or threshold difference, specify a separate counterfactual.
 
 Both `evaluate()` and `pooled_risk()` report `E_min`, the smallest expected
@@ -325,7 +325,7 @@ included in the package.
 
 ## Citation
 
-Cite OrdInvRisk 1.1.2 and the associated manuscript.
+Cite OrdInvRisk 1.1.3 and the associated manuscript.
 
 ## License
 

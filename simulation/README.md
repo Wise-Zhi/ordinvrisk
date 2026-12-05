@@ -120,6 +120,23 @@ python3 -B code/studies/study_19_interval_comparison.py --out out/s19-cpp --star
 ## Full-Scale Paper Runs and Approximate Runtime
 
 For studies 01–12, the default JSON files under `code/configs/` give the full paper settings. For the newer studies, see the entry point's `--help` and default configuration before selecting full-size ranges. Study 19 defaults to the first eight conditions. Its full design also includes six likelihood conditions, which require the saved fitting inputs.
+The archive at `../reproduction/results/bfi/interval_comparison_likelihood_checkpoints.json.gz` supplies the fits for conditions 8 through 13. Study 19 reads it directly. To regenerate the fits and replay those six conditions with the compiled evaluator used for the archived tables, run the following commands from `simulation/`. Study 11 can skip the separate Monte Carlo risk calculation when exporting fits.
+
+PowerShell
+
+```powershell
+python -B code/cpp/build_risk_core.py --interface c --cxx g++ --out out/risk-core
+python -B code/studies/study_11_plugin_coverage.py --out out/s11 --mc-blocks 0 --export-checkpoints out/s11/fits.json
+python -B code/studies/study_19_interval_comparison.py --out out/s19-ml --start-condition 8 --max-conditions 6 --likelihood-inputs out/s11/fits.json --risk-backend cpp --c-library out/risk-core/ordinvrisk_core_c.dll
+```
+
+bash (Linux)
+
+```bash
+python3 -B code/cpp/build_risk_core.py --interface c --out out/risk-core
+python3 -B code/studies/study_11_plugin_coverage.py --out out/s11 --mc-blocks 0 --export-checkpoints out/s11/fits.json
+python3 -B code/studies/study_19_interval_comparison.py --out out/s19-ml --start-condition 8 --max-conditions 6 --likelihood-inputs out/s11/fits.json --risk-backend cpp --c-library out/risk-core/ordinvrisk_core_c.so
+```
 
 The timings below are for full-scale runs on a Windows workstation with 20 logical processors and the listed process counts. The standalone scripts can take longer.
 
